@@ -3,6 +3,8 @@ import { app } from "./app.js";
 import { connectDatabase } from "./config/database.js";
 import { environment } from "./config/environment.js";
 
+export default app;
+
 async function startServer(): Promise<void> {
   await connectDatabase(environment.MONGODB_URI);
 
@@ -11,7 +13,12 @@ async function startServer(): Promise<void> {
   });
 }
 
-startServer().catch((error: unknown) => {
-  console.error("Failed to start the API server:", error);
-  process.exitCode = 1;
-});
+if (process.env.VERCEL !== "1") {
+  startServer().catch((error: unknown) => {
+    console.error(
+      "Failed to start the API server:",
+      error instanceof Error ? error.name : "UnknownError",
+    );
+    process.exitCode = 1;
+  });
+}
