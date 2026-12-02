@@ -10,7 +10,9 @@ export async function connectDatabase(uri: string): Promise<void> {
   if (!connectionAttempt) {
     connectionAttempt = mongoose
       .connect(uri, { serverSelectionTimeoutMS: 10_000 })
-      .then(() => undefined)
+      .then(() => {
+        console.info("MongoDB connection established");
+      })
       .finally(() => {
         connectionAttempt = undefined;
       });
