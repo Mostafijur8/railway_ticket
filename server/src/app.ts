@@ -2,7 +2,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import mongoose from "mongoose";
-import pinoHttp from "pino-http";
+import { pinoHttp } from "pino-http";
 import { environment } from "./config/environment.js";
 
 export const app = express();
