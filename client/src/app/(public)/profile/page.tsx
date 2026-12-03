@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, TrainFront, UserRound, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, UserRound, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Brand } from "@/components/brand";
 
 const profileSections = [
   { icon: UserRound, title: "Personal information", detail: "Your name and account details" },
@@ -12,10 +13,7 @@ export default function ProfilePage() {
   return (
     <main className="profile-page">
       <header className="profile-header">
-        <Link className="brand" href="/" aria-label="Railway home">
-          <span className="brand-mark" aria-hidden="true"><TrainFront size={19} strokeWidth={2.2} /></span>
-          <span className="brand-name">railway<span>.</span></span>
-        </Link>
+        <Brand href="/" />
         <Link className="profile-back-link" href="/"><ArrowLeft size={15} /> Back to home</Link>
       </header>
 

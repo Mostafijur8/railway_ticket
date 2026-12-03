@@ -10,11 +10,11 @@ import {
   Search,
   Sparkles,
   TicketCheck,
-  TrainFront,
   Users,
   WalletCards,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Brand } from '@/components/brand';
 import { DesktopNavigation } from '@/components/desktop-navigation';
 import { MobileNavigation } from '@/components/mobile-navigation';
 import { Input } from '@/components/ui/input';
@@ -90,14 +90,7 @@ export default function Home() {
         <span className="announcement-arrow">↗</span>
       </div>
       <header className="site-header">
-        <a className="brand" href="#home" aria-label="Railway home">
-          <span className="brand-mark" aria-hidden="true">
-            <TrainFront size={19} strokeWidth={2.2} />
-          </span>
-          <span className="brand-name">
-            railway<span>.</span>
-          </span>
-        </a>
+        <Brand href="#home" />
         <DesktopNavigation />
         <MobileNavigation />
       </header>
@@ -277,14 +270,7 @@ export default function Home() {
 
       <footer className="site-footer" id="help">
         <div className="footer-main">
-          <a className="brand footer-brand" href="#home">
-            <span className="brand-mark" aria-hidden="true">
-              <TrainFront size={19} strokeWidth={2.2} />
-            </span>
-            <span className="brand-name">
-              railway<span>.</span>
-            </span>
-          </a>
+          <Brand href="#home" className="footer-brand" />
           <p>
             Take the scenic route.
             <br />
