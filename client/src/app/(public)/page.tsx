@@ -53,6 +53,10 @@ export default function Home() {
           <a href="#search">Find a train</a>
           <a href="#how-it-works">How it works</a>
           <a href="#help">Help</a>
+          <div className="mobile-auth-actions">
+            <Button asChild size="sm" variant="outline"><a href="/login">Sign in</a></Button>
+            <Button asChild size="sm"><a href="/register">Sign up <ArrowUpRight size={15} /></a></Button>
+          </div>
         </nav>
         <button className="mobile-menu-button" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
         <div className="header-actions">
