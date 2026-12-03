@@ -8,8 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 const steps = [
   { number: "01", title: "Find your route", text: "Choose where you’re going and when you’d like to travel." },
-  { number: "02", title: "Choose your seats", text: "Compare available journeys and pick the option that suits you." },
-  { number: "03", title: "Travel with ease", text: "Keep your booking details close, all the way to your destination." },
+  { number: "02", title: "Book and pay", text: "Review your journey and complete payment through the available booking flow." },
+  { number: "03", title: "Get your ticket", text: "Once your booking is confirmed, access your app-issued ticket in one place." },
 ];
 
 const features = [
@@ -55,7 +55,10 @@ export default function Home() {
           <a href="#help">Help</a>
         </nav>
         <button className="mobile-menu-button" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
-        <div className="header-actions"><a className="login-link" href="/login">Log in</a><Button asChild size="sm"><a href="/register">Create account <ArrowUpRight size={15} /></a></Button></div>
+        <div className="header-actions">
+          <Button asChild size="sm" variant="outline"><a href="/login">Sign in</a></Button>
+          <Button asChild size="sm"><a href="/register">Sign up <ArrowUpRight size={15} /></a></Button>
+        </div>
       </header>
 
       <section className="hero" id="home">
