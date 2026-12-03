@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Railway Ticket",
-  description: "Railway ticket booking application",
+  title: "Railway — your journey, your way",
+  description: "Find your next train journey and plan a smoother trip with Railway.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

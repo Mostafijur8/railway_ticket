@@ -1,69 +1,107 @@
-import Image from "next/image";
+"use client";
+
+import { FormEvent, useState } from "react";
+import { ArrowDown, ArrowUpRight, CalendarDays, Compass, MapPin, Menu, Search, Sparkles, TicketCheck, TrainFront, Users, WalletCards, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const steps = [
+  { number: "01", title: "Find your route", text: "Choose where you’re going and when you’d like to travel." },
+  { number: "02", title: "Choose your seats", text: "Compare available journeys and pick the option that suits you." },
+  { number: "03", title: "Travel with ease", text: "Keep your booking details close, all the way to your destination." },
+];
+
+const features = [
+  { icon: <Search size={19} />, title: "Simple search", text: "Find a journey with just a few details." },
+  { icon: <TicketCheck size={19} />, title: "Your trips, together", text: "Keep track of bookings in one convenient place." },
+  { icon: <WalletCards size={19} />, title: "A smoother journey", text: "Clear steps and useful updates from search to travel." },
+];
 
 export default function Home() {
+  const [message, setMessage] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const from = String(form.get("from") ?? "").trim();
+    const to = String(form.get("to") ?? "").trim();
+    const date = String(form.get("date") ?? "");
+
+    if (!from || !to) {
+      setMessage("Please enter both your starting point and destination.");
+    } else if (from.toLowerCase() === to.toLowerCase()) {
+      setMessage("Choose two different stations for your journey.");
+    } else if (!date) {
+      setMessage("Choose a date for your journey.");
+    } else {
+      setMessage("Your search details are ready. Train search will be available soon.");
+    }
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <div className="announcement"><span className="announcement-dot" /> A better way to plan your next journey <span className="announcement-arrow">↗</span></div>
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="Railway home">
+          <span className="brand-mark" aria-hidden="true"><TrainFront size={19} strokeWidth={2.2} /></span>
+          <span className="brand-name">railway<span>.</span></span>
+        </a>
+        <nav className={`main-nav${menuOpen ? " main-nav-open" : ""}`} aria-label="Main navigation">
+          <a className="nav-active" href="#home">Home</a>
+          <a href="#search">Find a train</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#help">Help</a>
+        </nav>
+        <button className="mobile-menu-button" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
+        <div className="header-actions"><a className="login-link" href="/login">Log in</a><Button asChild size="sm"><a href="/register">Create account <ArrowUpRight size={15} /></a></Button></div>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-line" /> THE JOURNEY IS YOURS</div>
+          <h1>Go somewhere<br />good <span>today.</span></h1>
+          <p className="hero-description">A little less planning. A lot more looking out the window. Find your next train journey, all in one place.</p>
+          <div className="hero-note"><span className="note-icon"><Sparkles size={18} /></span><span>Good journeys start with a<br /><strong>simple plan.</strong></span></div>
+          <a className="text-link" href="#search">Plan your journey <ArrowDown size={15} /></a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-art" aria-label="Illustration of a train passing through green countryside" role="img">
+          <div className="art-sun" /><div className="art-hill art-hill-back" /><div className="art-hill art-hill-front" />
+          <div className="art-cloud cloud-one" /><div className="art-cloud cloud-two" />
+          <div className="art-station"><span>RIVER VALLEY</span><i /></div>
+          <div className="train-scene"><div className="train-front"><div className="train-window" /><div className="train-light" /></div><div className="train-car"><i /><i /><i /></div><div className="train-car train-car-last"><i /><i /><i /></div><div className="train-wheel wheel-one" /><div className="train-wheel wheel-two" /><div className="train-wheel wheel-three" /><div className="train-wheel wheel-four" /></div>
+          <div className="track track-one" /><div className="track track-two" />
+          <div className="art-caption"><span>01 / THE OPEN ROAD</span><span>TAKE THE SCENIC ROUTE ↗</span></div>
+          <div className="art-stamp">TAKE<br />IT SLOW<span>✳</span></div>
         </div>
-      </main>
-    </div>
+        <div className="hero-index">01 <span>—</span> 04</div>
+      </section>
+
+      <section className="search-wrap" id="search" aria-labelledby="search-title">
+        <div className="search-heading"><div><span className="section-kicker">READY WHEN YOU ARE</span><h2 id="search-title">Where to next?</h2></div><span className="search-sparkle"><Sparkles size={20} /></span></div>
+        <form className="search-form" onSubmit={handleSearch}>
+          <label className="search-field"><MapPin className="field-icon" size={18} /><span className="field-content"><span className="field-label">FROM</span><Input name="from" placeholder="Starting station" autoComplete="off" aria-label="Starting station" /></span></label>
+          <button className="swap-button" type="button" aria-label="Swap stations" onClick={(event) => { const form = event.currentTarget.form; if (!form) return; const from = form.elements.namedItem("from") as HTMLInputElement; const to = form.elements.namedItem("to") as HTMLInputElement; [from.value, to.value] = [to.value, from.value]; }}><span>⇄</span></button>
+          <label className="search-field"><Compass className="field-icon destination-icon" size={18} /><span className="field-content"><span className="field-label">TO</span><Input name="to" placeholder="Your destination" autoComplete="off" aria-label="Destination station" /></span></label>
+          <label className="search-field date-field"><CalendarDays className="field-icon" size={17} /><span className="field-content"><span className="field-label">WHEN</span><Input name="date" type="date" aria-label="Journey date" required /></span></label>
+          <div className="search-field passenger-field"><Users className="field-icon" size={18} /><span className="field-content"><span className="field-label">TRAVELLERS</span><Select name="passengers" defaultValue="1"><SelectTrigger aria-label="Number of travellers"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="1">1 passenger</SelectItem><SelectItem value="2">2 passengers</SelectItem><SelectItem value="3">3 passengers</SelectItem><SelectItem value="4">4 passengers</SelectItem></SelectContent></Select></span></div>
+          <Button className="search-button" variant="green" type="submit">Find a train <ArrowUpRight size={16} /></Button>
+        </form>
+        <div className="search-foot"><span><Sparkles size={13} /> &nbsp;A little planning goes a long way.</span><span className="form-message" aria-live="polite">{message}</span><span>Flexible plans. Better days.</span></div>
+      </section>
+
+      <section className="features-section" id="how-it-works">
+        <div className="section-top"><div><span className="section-kicker">THE GOOD PART STARTS HERE</span><h2>Travel, made<br />a little <em>lighter.</em></h2></div><p>From the first search to the final stop, we make it easier to focus on the part that matters: the journey.</p></div>
+        <div className="feature-grid">{features.map((feature, index) => <article className="feature-card" key={feature.title}><div className={`feature-icon feature-icon-${index + 1}`}>{feature.icon}</div><span className="feature-number">0{index + 1}</span><h3>{feature.title}</h3><p>{feature.text}</p><a href="#search" aria-label={`Learn more about ${feature.title}`}>↗</a></article>)}</div>
+      </section>
+
+      <section className="steps-section">
+        <div className="steps-heading"><span className="section-kicker">THREE LITTLE STEPS</span><h2>And you’re <em>on your way.</em></h2></div>
+        <div className="steps-grid">{steps.map((step) => <article className="step-card" key={step.number}><span className="step-number">{step.number}</span><div className="step-rule" /><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
+      </section>
+
+      <footer className="site-footer" id="help"><div className="footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark" aria-hidden="true"><TrainFront size={19} strokeWidth={2.2} /></span><span className="brand-name">railway<span>.</span></span></a><p>Take the scenic route.<br />We’ll help you get there.</p><a className="footer-contact" href="#help">Need a hand? Visit our help center ↗</a></div><div className="footer-links"><div><span>EXPLORE</span><a href="#search">Find a train</a><a href="#how-it-works">How it works</a><a href="/my-bookings">My bookings</a></div><div><span>THE DETAILS</span><a href="#help">Help center</a><a href="#help">Privacy</a><a href="#help">Terms</a></div></div><div className="footer-bottom"><span>© 2026 Railway. Made for the journey.</span><span>YOUR JOURNEY, YOUR WAY <b>✳</b></span></div></footer>
+    </main>
   );
 }
