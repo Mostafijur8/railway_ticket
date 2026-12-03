@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { FormEvent, useState } from 'react';
 import {
@@ -129,55 +129,14 @@ export default function Home() {
             Plan your journey <ArrowDown size={15} />
           </a>
         </div>
-        <div
-          className="hero-art"
-          aria-label="Illustration of a train passing through green countryside"
-          role="img"
+        <a
+          className="hero-photo-credit"
+          href="https://unsplash.com/photos/a-train-station-with-a-train-on-the-tracks-sCjuBdsDtjQ"
+          target="_blank"
+          rel="noreferrer"
         >
-          <div className="art-sun" />
-          <div className="art-hill art-hill-back" />
-          <div className="art-hill art-hill-front" />
-          <div className="art-cloud cloud-one" />
-          <div className="art-cloud cloud-two" />
-          <div className="art-station">
-            <span>RIVER VALLEY</span>
-            <i />
-          </div>
-          <div className="train-scene">
-            <div className="train-front">
-              <div className="train-window" />
-              <div className="train-light" />
-            </div>
-            <div className="train-car">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="train-car train-car-last">
-              <i />
-              <i />
-              <i />
-            </div>
-            <div className="train-wheel wheel-one" />
-            <div className="train-wheel wheel-two" />
-            <div className="train-wheel wheel-three" />
-            <div className="train-wheel wheel-four" />
-          </div>
-          <div className="track track-one" />
-          <div className="track track-two" />
-          <div className="art-caption">
-            <span>01 / THE OPEN ROAD</span>
-            <span>TAKE THE SCENIC ROUTE ↗</span>
-          </div>
-          <div className="art-stamp">
-            TAKE
-            <br />
-            IT SLOW<span>✳</span>
-          </div>
-        </div>
-        <div className="hero-index">
-          01 <span>—</span> 04
-        </div>
+          Photo by David Sam on Unsplash
+        </a>
       </section>
 
       <section className="search-wrap" id="search" aria-labelledby="search-title">
@@ -359,3 +318,4 @@ export default function Home() {
     </main>
   );
 }
+
