@@ -1,7 +1,7 @@
 ﻿# Project Work Status
 
 **Last reviewed:** December 3, 2026  
-**Status:** Frontend/backend foundations and API health endpoint are prepared; authentication and booking features have not been implemented.
+**Status:** Frontend/backend foundations and passenger authentication are implemented; auth runtime verification, admin provisioning, and booking features remain.
 
 > This status is based on the files currently present in the project folder. A local MongoDB connection example is configured, but the MongoDB service itself still needs to be installed or started. Update this checklist as implementation progresses.
 
@@ -14,6 +14,9 @@
 - [x] Initialized the Next.js + TypeScript frontend in `client/` and preserved the planned route/module folders.
 - [x] Initialized the Express + TypeScript backend in `server/` with MongoDB connection configuration and a health endpoint.
 - [x] Added a local MongoDB environment example, reusable Zod request validation, and centralized API error responses.
+- [x] Started local MongoDB and verified the API health endpoint reports `database: connected`.
+- [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
+- [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
 
 ## Remaining
 
@@ -21,11 +24,12 @@
 
 - [ ] Build the passenger and admin frontend features in the prepared `client/` structure.
 - [ ] Implement backend feature modules in the prepared `server/` structure.
-- [ ] Install or start a local MongoDB instance and verify the API health endpoint reports the database as connected.
+- [ ] Verify registration, login, current-user lookup, and logout against the local database.
 
 ### Accounts and administration
 
-- [ ] Implement registration, login, authentication, and role-based access control.
+- [ ] Define a safe first-admin provisioning process; public registration creates passenger accounts only.
+- [ ] Add password reset and optional refresh-token/session renewal.
 - [ ] Build admin access and the management dashboard.
 - [ ] Implement admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares.
 

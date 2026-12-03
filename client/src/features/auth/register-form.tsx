@@ -1,7 +1,8 @@
 'use client';
 
-import { FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { FormEvent, useId, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,6 +18,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
+import { AuthApiError, getFieldError, submitAuth } from './api';
 
 type FieldName = 'fullName' | 'email' | 'phone' | 'password' | 'confirmPassword';
 
@@ -28,6 +30,7 @@ const LETTER_PATTERN = /\p{L}/u;
 const FIELD_ORDER: FieldName[] = ['fullName', 'email', 'phone', 'password', 'confirmPassword'];
 
 export function RegisterForm() {
+  const router = useRouter();
   const fullNameId = useId();
   const emailId = useId();
   const phoneId = useId();
@@ -39,7 +42,6 @@ export function RegisterForm() {
   const phoneRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const confirmPasswordRef = useRef<HTMLInputElement>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [values, setValues] = useState<Record<FieldName, string>>({
     fullName: '',
@@ -53,12 +55,6 @@ export function RegisterForm() {
   const [pending, setPending] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
 
   const password = values.password;
   const hasLength = password.length >= 8;
@@ -134,7 +130,7 @@ export function RegisterForm() {
     return nextErrors;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validate();
 
@@ -157,12 +153,33 @@ export function RegisterForm() {
     }
 
     setPending(true);
-    timerRef.current = setTimeout(() => {
+    try {
+      await submitAuth('register', {
+        fullName: values.fullName.trim(),
+        email: values.email.trim(),
+        phone: values.phone,
+        password: values.password,
+      });
+      router.push('/profile');
+    } catch (error) {
+      const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not create your account. Please try again.');
+      const serverErrors: FieldErrors = {};
+      for (const field of FIELD_ORDER.slice(0, 4)) {
+        const message = getFieldError(apiError, field);
+        if (message) serverErrors[field] = message;
+      }
+      if (Object.keys(serverErrors).length) {
+        setErrors((current) => ({ ...current, ...serverErrors }));
+        setNotice('');
+      } else if (apiError.code === 'DUPLICATE_RESOURCE') {
+        setErrors((current) => ({ ...current, email: 'An account already uses this email or mobile number.' }));
+        setNotice('');
+      } else {
+        setNotice(apiError.message);
+      }
+    } finally {
       setPending(false);
-      setNotice(
-        'Account creation is being connected. Your details stayed on this page and were not sent anywhere.',
-      );
-    }, 900);
+    }
   }
 
   return (
@@ -394,8 +411,8 @@ export function RegisterForm() {
       <div className="auth-assurance">
         <ShieldCheck size={14} aria-hidden="true" />
         <span>
-          Your details stay on this page while account access is being connected. Railway will never
-          ask for your payment PIN.
+          Your password is sent to the account service over the app connection and stored only as
+          a one-way hash. Railway will never ask for your payment PIN.
         </span>
       </div>
     </>

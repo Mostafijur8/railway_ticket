@@ -6,6 +6,7 @@ import { pinoHttp } from "pino-http";
 import { connectDatabase } from "./config/database.js";
 import { environment } from "./config/environment.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export const app = express();
 
@@ -49,6 +50,8 @@ app.use("/api", async (request, response, next) => {
     });
   }
 });
+
+app.use("/api/v1/auth", authRouter);
 
 app.get("/api/v1/health", (_request, response) => {
   const databaseConnected = mongoose.connection.readyState === 1;

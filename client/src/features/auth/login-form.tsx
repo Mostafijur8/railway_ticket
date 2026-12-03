@@ -1,7 +1,8 @@
 'use client';
 
-import { FormEvent, useEffect, useId, useRef, useState } from 'react';
+import { FormEvent, useId, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,6 +14,7 @@ import {
   Mail,
   Sparkles,
 } from 'lucide-react';
+import { AuthApiError, getFieldError, submitAuth } from './api';
 
 type FieldErrors = {
   email?: string;
@@ -22,21 +24,15 @@ type FieldErrors = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm() {
+  const router = useRouter();
   const emailId = useId();
   const passwordId = useId();
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [notice, setNotice] = useState('');
   const [pending, setPending] = useState(false);
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
 
   function showRecoveryNotice() {
     setErrors({});
@@ -45,7 +41,7 @@ export function LoginForm() {
     );
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const email = String(form.get('email') ?? '').trim();
@@ -76,12 +72,16 @@ export function LoginForm() {
     }
 
     setPending(true);
-    timerRef.current = setTimeout(() => {
+    try {
+      await submitAuth('login', { email, password });
+      router.push('/profile');
+    } catch (error) {
+      const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not sign in. Please try again.');
+      setErrors({ email: getFieldError(apiError, 'email'), password: getFieldError(apiError, 'password') });
+      setNotice(apiError.code === 'INVALID_CREDENTIALS' ? 'Email or password is incorrect.' : apiError.issues.length ? '' : apiError.message);
+    } finally {
       setPending(false);
-      setNotice(
-        'Account access is being connected. Your details stayed on this page and were not sent.',
-      );
-    }, 850);
+    }
   }
 
   return (
@@ -207,8 +207,8 @@ export function LoginForm() {
       <div className="auth-assurance">
         <LockKeyhole size={14} aria-hidden="true" />
         <span>
-          Your details stay on this page while account access is being connected. Railway will never
-          ask for your payment PIN or one-time code.
+          Your password is sent to the account service over the app connection and is never stored
+          in your browser. Railway will never ask for your payment PIN or one-time code.
         </span>
       </div>
     </>

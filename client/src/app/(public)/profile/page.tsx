@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, UserRound, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/brand";
@@ -9,7 +10,29 @@ const profileSections = [
   { icon: ShieldCheck, title: "Account security", detail: "Password and sign-in settings" },
 ];
 
-export default function ProfilePage() {
+type ProfileUser = { id: string; name: string; email: string; phone: string; role: string };
+
+async function getProfileUser(): Promise<ProfileUser | null> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("railway_access")?.value;
+  if (!token) return null;
+
+  const apiBaseUrl = (process.env.RAILWAY_API_URL ?? "http://localhost:5000/api/v1").replace(/\/$/, "");
+  try {
+    const response = await fetch(`${apiBaseUrl}/auth/me`, {
+      headers: { Cookie: `railway_access=${token}` },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const result = await response.json() as { data?: { user?: ProfileUser } };
+    return result.data?.user ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function ProfilePage() {
+  const user = await getProfileUser();
   return (
     <main className="profile-page">
       <header className="profile-header">
@@ -23,7 +46,7 @@ export default function ProfilePage() {
           <div>
             <span className="section-kicker">YOUR RAILWAY</span>
             <h1>Your profile</h1>
-            <p>Personal details and preferences for your journeys.</p>
+            <p>{user ? `Signed in as ${user.name}. Manage your account details here.` : "Personal details and preferences for your journeys."}</p>
           </div>
           <div className="profile-avatar" aria-hidden="true"><UserRound size={26} /></div>
         </div>
@@ -31,11 +54,11 @@ export default function ProfilePage() {
         <section className="profile-access-card" aria-labelledby="profile-access-title">
           <div className="profile-lock-icon"><LockKeyhole size={19} /></div>
           <div className="profile-access-copy">
-            <span className="profile-status">ACCOUNT SETUP IN PROGRESS</span>
-            <h2 id="profile-access-title">Your account details stay private.</h2>
-            <p>Authentication is not connected yet, so profile details cannot be shown or changed. Once account access is ready, your saved passengers and security settings will appear here.</p>
+            <span className="profile-status">{user ? `${user.role} ACCOUNT` : "SIGN IN REQUIRED"}</span>
+            <h2 id="profile-access-title">{user ? user.name : "Your account details stay private."}</h2>
+            <p>{user ? `${user.email} · ${user.phone}` : "Sign in to see your account details and manage your saved passengers and security settings."}</p>
             <div className="profile-actions">
-              <Button asChild variant="green"><Link href="/">Return home <ArrowUpRight size={15} /></Link></Button>
+              {user ? <Button asChild variant="green"><Link href="/logout">Sign out <ArrowUpRight size={15} /></Link></Button> : <Button asChild variant="green"><Link href="/login">Sign in <ArrowUpRight size={15} /></Link></Button>}
               <Link className="profile-create-link" href="/#search">Plan a journey</Link>
             </div>
           </div>
@@ -48,11 +71,11 @@ export default function ProfilePage() {
             <article className="profile-setting-row" key={title} aria-disabled="true">
               <span className="profile-setting-icon"><Icon size={18} /></span>
               <span className="profile-setting-text"><strong>{title}</strong><small>{detail}</small></span>
-              <span className="profile-setting-lock"><LockKeyhole size={15} /><span>Sign in to manage</span></span>
+              <span className="profile-setting-lock"><LockKeyhole size={15} /><span>{user ? "Available in a future update" : "Sign in to manage"}</span></span>
             </article>
           ))}
         </div>
-        <p className="profile-footer-note">We only show information saved to your Railway account. No profile data is available in this session.</p>
+        <p className="profile-footer-note">We only show information saved to your Railway account. Sensitive account changes will be available in a later update.</p>
       </div>
     </main>
   );
