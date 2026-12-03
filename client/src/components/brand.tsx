@@ -11,7 +11,7 @@ export function Brand({ href = '/', className = '' }: BrandProps) {
       <span className="brand-mark" aria-hidden="true">
         <img src="/icon.svg" width="36" height="36" alt="" />
       </span>
-      <span className="brand-name">railway<span>.</span></span>
+      <span className="brand-name"><span className="brand-blue">rail</span><span className="brand-orange">way.</span></span>
     </Link>
   );
 }
