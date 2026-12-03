@@ -8,6 +8,8 @@ import { environment } from "./config/environment.js";
 
 export const app = express();
 
+export default app;
+
 app.use(helmet());
 app.use(cors({ origin: environment.CLIENT_ORIGIN }));
 app.use(express.json());
