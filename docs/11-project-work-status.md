@@ -1,9 +1,9 @@
 ﻿# Project Work Status
 
-**Last reviewed:** December 2, 2026  
-**Status:** Documentation, frontend/backend project foundations, and a basic API health endpoint are prepared; booking features have not been implemented.
+**Last reviewed:** December 3, 2026  
+**Status:** Frontend/backend foundations and API health endpoint are prepared; authentication and booking features have not been implemented.
 
-> This status is based on the files currently present in the project folder. The workspace contains project documents only; no frontend, backend, database setup, tests, or deployment configuration is present. Update this checklist as implementation progresses.
+> This status is based on the files currently present in the project folder. A local MongoDB connection example is configured, but the MongoDB service itself still needs to be installed or started. Update this checklist as implementation progresses.
 
 ## Completed
 
@@ -13,6 +13,7 @@
 - [x] Renamed documentation files to use the `.md` extension.
 - [x] Initialized the Next.js + TypeScript frontend in `client/` and preserved the planned route/module folders.
 - [x] Initialized the Express + TypeScript backend in `server/` with MongoDB connection configuration and a health endpoint.
+- [x] Added a local MongoDB environment example, reusable Zod request validation, and centralized API error responses.
 
 ## Remaining
 
@@ -20,8 +21,7 @@
 
 - [ ] Build the passenger and admin frontend features in the prepared `client/` structure.
 - [ ] Implement backend feature modules in the prepared `server/` structure.
-- [ ] Configure and run a local MongoDB instance; copy `server/.env.example` to `server/.env` and set local values.
-- [ ] Expand request validation, logging, and error handling across the API.
+- [ ] Install or start a local MongoDB instance and verify the API health endpoint reports the database as connected.
 
 ### Accounts and administration
 

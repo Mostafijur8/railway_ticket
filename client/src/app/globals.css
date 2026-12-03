@@ -208,3 +208,25 @@
 .auth-terms a:hover{color:#344b36;border-color:#778a68}
 .auth-terms a:focus-visible{outline:2px solid #68815a;outline-offset:3px}
 @media(max-width:600px){.auth-register-form{margin-top:22px;gap:14px}.auth-strength{padding:10px 11px}.auth-password-rules{grid-template-columns:1fr}}
+
+/* Blue, orange, black and white text palette */
+:root{--foreground:#111820;--green:#2166a5;--green-dark:#174b78;--muted:#454b53;--line:#dce3e9}
+body{color:#111820}
+.announcement{background:#174b78;color:#fff}.announcement-dot{background:#ffad62}.announcement-arrow{color:#ffad62}
+.main-nav a,.login-link{color:#414852}.main-nav a:hover,.login-link:hover,.main-nav .nav-active{color:#2166a5}
+.ui-button-default{background:#2166a5;color:#fff}.ui-button-default:hover{background:#174b78}.ui-button-green{background:#b45309;color:#fff}.ui-button-green:hover{background:#9a3412}
+.eyebrow,.section-kicker,.profile-status{color:#2166a5}.hero-copy .eyebrow{color:#a9d5ff}.hero-copy .eyebrow-line{background:#ffad62}
+.hero h1 span,.section-top h2 em,.steps-heading h2 em{color:#ffad62}.hero-note strong{color:#ffbd7c}.text-link{color:#2166a5;border-color:#e1843a}.hero .text-link{color:#fff;border-color:#ffad62}
+.section-top>p,.hero-description,.feature-card p,.step-card p,.profile-title-row p,.profile-access-copy p,.profile-setting-text small{color:#303840}
+.search-sparkle,.field-icon,.search-foot svg,.feature-icon,.step-number,.profile-lock-icon,.profile-setting-icon,.profile-private-note svg{color:#2166a5}.feature-icon-2,.feature-icon-3{color:#e1843a}.step-rule:after{background:#e1843a}
+.site-footer{background:#111820;color:#fff}.footer-main>p,.footer-links a,.footer-bottom{color:#f2f4f6}.footer-contact,.footer-links a:hover,.footer-bottom b{color:#ffad62}.footer-brand .brand-name .brand-blue{color:#a9d5ff}.footer-brand .brand-name .brand-orange{color:#ffad62}
+.profile-status,.profile-back-link:hover,.profile-breadcrumb a:hover,.profile-create-link{color:#2166a5}
+.auth-page{--auth-ink:#111820;--auth-body:#414852;--auth-green:#2166a5;--auth-green-deep:#174b78;--auth-sage:#ffad62;--auth-cream:#fff}
+.auth-visual .brand-name .brand-blue{color:#a9d5ff}.auth-visual .brand-name .brand-orange{color:#ffad62}.auth-visual-kicker,.auth-visual-title em,.auth-route-foot strong span{color:#ffbd7c}.auth-visual-rule,.auth-route-line .auth-track-fill{background:#ffad62}
+.auth-form-head h1 em,.auth-logout-success h1 em,.auth-kicker,.auth-kicker svg,.auth-kicker-rule,.auth-back:hover,.auth-forgot,.auth-switch a,.auth-terms a,.auth-logout-help a{color:#2166a5}
+.auth-back:hover,.auth-forgot:hover,.auth-switch a:hover,.auth-terms a:hover,.auth-logout-help a:hover{color:#e1843a}
+.auth-input,.auth-input:-webkit-autofill{color:#111820}.auth-submit{background:#2166a5;color:#fff}.auth-submit:hover{background:#174b78}
+.auth-field label,.auth-check,.auth-session-copy strong{color:#20262d}.auth-field-error,.auth-terms a:hover{color:#c96c25}
+.auth-strength-head strong[data-score="1"],.auth-strength-head strong[data-score="2"]{color:#b45309}.auth-strength-bars span.is-on[data-score="1"],.auth-strength-bars span.is-on[data-score="2"]{background:#b45309}
+.auth-strength-head strong[data-score="3"],.auth-strength-head strong[data-score="4"],.auth-password-rules li.is-met{color:#2166a5}.auth-strength-bars span.is-on{background:#2166a5}.auth-password-rules li.is-met svg{color:#2166a5}
+.auth-check input:checked+.auth-check-box{border-color:#2166a5;background:#2166a5;color:#fff}.auth-session-icon,.auth-success-mark{color:#2166a5}.auth-session-status{color:#2166a5}.auth-session-dot{background:#2166a5}.auth-success-train,.auth-success-note svg{color:#e1843a}

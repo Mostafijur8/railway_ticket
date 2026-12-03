@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { pinoHttp } from "pino-http";
 import { connectDatabase } from "./config/database.js";
 import { environment } from "./config/environment.js";
+import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 
 export const app = express();
 
@@ -12,7 +13,7 @@ export default app;
 
 app.use(helmet());
 app.use(cors({ origin: environment.CLIENT_ORIGIN }));
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
 app.use(
   pinoHttp({
     redact: {
@@ -35,19 +36,16 @@ app.get("/", (_request, response) => {
   });
 });
 
-app.use("/api", async (_request, response, next) => {
+app.use("/api", async (request, response, next) => {
   try {
     await connectDatabase(environment.MONGODB_URI);
     next();
   } catch (error) {
-    console.error(
-      "Database connection failed:",
-      error instanceof Error ? error.name : "UnknownError",
-    );
+    request.log.error({ err: error }, "Database connection failed");
     response.status(503).json({
       status: "unavailable",
       service: "railway-ticket-api",
-      error: "DATABASE_UNAVAILABLE",
+      error: { code: "DATABASE_UNAVAILABLE", message: "The service is temporarily unavailable" },
     });
   }
 });
@@ -62,14 +60,5 @@ app.get("/api/v1/health", (_request, response) => {
   });
 });
 
-app.use((error: unknown, _request: express.Request, response: express.Response, _next: express.NextFunction) => {
-  console.error(
-    "Unhandled API error:",
-    error instanceof Error ? error.name : "UnknownError",
-  );
-  response.status(500).json({
-    status: "error",
-    service: "railway-ticket-api",
-    error: "INTERNAL_SERVER_ERROR",
-  });
-});
+app.use(notFoundHandler);
+app.use(errorHandler);
