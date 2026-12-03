@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AuthApiError, getFieldError, submitAuth } from './api';
+import { useToast } from '@/components/toast-provider';
 
 type FieldErrors = {
   email?: string;
@@ -25,6 +26,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginForm() {
   const router = useRouter();
+  const toast = useToast();
   const emailId = useId();
   const passwordId = useId();
   const emailRef = useRef<HTMLInputElement>(null);
@@ -36,9 +38,9 @@ export function LoginForm() {
 
   function showRecoveryNotice() {
     setErrors({});
-    setNotice(
-      'Password recovery will open once secure account access is connected. No details were sent.',
-    );
+    const message = 'Password recovery is not available yet. No details were sent.';
+    setNotice(message);
+    toast('info', message);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -62,11 +64,13 @@ export function LoginForm() {
     setNotice('');
 
     if (nextErrors.email) {
+      toast('error', nextErrors.email);
       emailRef.current?.focus();
       return;
     }
 
     if (nextErrors.password) {
+      toast('error', nextErrors.password);
       passwordRef.current?.focus();
       return;
     }
@@ -74,11 +78,14 @@ export function LoginForm() {
     setPending(true);
     try {
       await submitAuth('login', { email, password });
+      toast('success', 'You are signed in.');
       router.push('/profile');
     } catch (error) {
       const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not sign in. Please try again.');
       setErrors({ email: getFieldError(apiError, 'email'), password: getFieldError(apiError, 'password') });
-      setNotice(apiError.code === 'INVALID_CREDENTIALS' ? 'Email or password is incorrect.' : apiError.issues.length ? '' : apiError.message);
+      const message = apiError.code === 'INVALID_CREDENTIALS' ? 'Email or password is incorrect.' : apiError.message;
+      setNotice(message);
+      toast('error', message);
     } finally {
       setPending(false);
     }

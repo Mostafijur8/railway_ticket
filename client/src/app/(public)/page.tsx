@@ -14,6 +14,7 @@ import {
   WalletCards,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/toast-provider';
 import { Brand } from '@/components/brand';
 import { DesktopNavigation } from '@/components/desktop-navigation';
 import { MobileNavigation } from '@/components/mobile-navigation';
@@ -63,6 +64,7 @@ const features = [
 ];
 
 export default function Home() {
+  const toast = useToast();
   const [message, setMessage] = useState('');
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
@@ -73,13 +75,21 @@ export default function Home() {
     const date = String(form.get('date') ?? '');
 
     if (!from || !to) {
-      setMessage('Please enter both your starting point and destination.');
+      const notice = 'Please enter both your starting point and destination.';
+      setMessage(notice);
+      toast('error', notice);
     } else if (from.toLowerCase() === to.toLowerCase()) {
-      setMessage('Choose two different stations for your journey.');
+      const notice = 'Choose two different stations for your journey.';
+      setMessage(notice);
+      toast('error', notice);
     } else if (!date) {
-      setMessage('Choose a date for your journey.');
+      const notice = 'Choose a date for your journey.';
+      setMessage(notice);
+      toast('error', notice);
     } else {
-      setMessage('Your search details are ready. Train search will be available soon.');
+      const notice = 'Your search details are ready. Train search is not available yet.';
+      setMessage(notice);
+      toast('info', notice);
     }
   }
 
@@ -165,6 +175,7 @@ export default function Home() {
               const from = form.elements.namedItem('from') as HTMLInputElement;
               const to = form.elements.namedItem('to') as HTMLInputElement;
               [from.value, to.value] = [to.value, from.value];
+              toast('success', 'Starting point and destination swapped.');
             }}
           >
             <span>⇄</span>
@@ -185,7 +196,7 @@ export default function Home() {
             <CalendarDays className="field-icon" size={17} />
             <span className="field-content">
               <span className="field-label">WHEN</span>
-              <Input name="date" type="date" aria-label="Journey date" required />
+              <Input name="date" type="date" aria-label="Journey date" />
             </span>
           </label>
           <div className="search-field passenger-field">

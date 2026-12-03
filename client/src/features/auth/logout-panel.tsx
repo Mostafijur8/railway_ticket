@@ -14,8 +14,10 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { endSession, type LogoutActionState } from '@/features/auth/actions';
+import { useToast } from '@/components/toast-provider';
 
 export function LogoutPanel() {
+  const toast = useToast();
   const successTitleRef = useRef<HTMLHeadingElement>(null);
   const [state, formAction, pending] = useActionState<LogoutActionState | null, FormData>(
     endSession,
@@ -23,8 +25,14 @@ export function LogoutPanel() {
   );
 
   useEffect(() => {
-    if (state?.signedOut) successTitleRef.current?.focus();
-  }, [state?.signedOut]);
+    if (!state?.signedOut) return;
+    successTitleRef.current?.focus();
+    if (state.remoteLogoutFailed) {
+      toast('error', 'Signed out on this device, but the session could not be revoked by the account service.');
+    } else {
+      toast('success', 'You have signed out successfully.');
+    }
+  }, [state?.signedOut, state?.remoteLogoutFailed, toast]);
 
   if (state?.signedOut) {
     return (

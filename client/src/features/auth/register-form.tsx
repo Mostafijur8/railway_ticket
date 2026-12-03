@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { AuthApiError, getFieldError, submitAuth } from './api';
+import { useToast } from '@/components/toast-provider';
 
 type FieldName = 'fullName' | 'email' | 'phone' | 'password' | 'confirmPassword';
 
@@ -31,6 +32,7 @@ const FIELD_ORDER: FieldName[] = ['fullName', 'email', 'phone', 'password', 'con
 
 export function RegisterForm() {
   const router = useRouter();
+  const toast = useToast();
   const fullNameId = useId();
   const emailId = useId();
   const phoneId = useId();
@@ -149,6 +151,7 @@ export function RegisterForm() {
       };
 
       fieldRefs[firstInvalidField].current?.focus();
+      toast('error', nextErrors[firstInvalidField] ?? 'Please check the highlighted fields.');
       return;
     }
 
@@ -160,6 +163,7 @@ export function RegisterForm() {
         phone: values.phone,
         password: values.password,
       });
+      toast('success', 'Your account was created successfully.');
       router.push('/profile');
     } catch (error) {
       const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not create your account. Please try again.');
@@ -171,11 +175,14 @@ export function RegisterForm() {
       if (Object.keys(serverErrors).length) {
         setErrors((current) => ({ ...current, ...serverErrors }));
         setNotice('');
+        toast('error', Object.values(serverErrors).find(Boolean) ?? 'Please check your details.');
       } else if (apiError.code === 'DUPLICATE_RESOURCE') {
         setErrors((current) => ({ ...current, email: 'An account already uses this email or mobile number.' }));
         setNotice('');
+        toast('error', 'An account already uses this email or mobile number.');
       } else {
         setNotice(apiError.message);
+        toast('error', apiError.message);
       }
     } finally {
       setPending(false);
