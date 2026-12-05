@@ -140,6 +140,7 @@ export function LoginForm() {
               id={passwordId}
               name="password"
               type={showPassword ? 'text' : 'password'}
+              maxLength={1024}
               placeholder="Enter your password"
               autoComplete="current-password"
               aria-invalid={Boolean(errors.password)}

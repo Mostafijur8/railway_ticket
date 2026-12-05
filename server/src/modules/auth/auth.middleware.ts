@@ -2,6 +2,8 @@ import type { RequestHandler } from 'express';
 import { environment } from '../../config/environment.js';
 import { User, type UserRole } from '../users/user.model.js';
 import { verifyToken } from './auth.security.js';
+import { betterAuthInstance } from './auth.better.js';
+import { fromNodeHeaders } from 'better-auth/node';
 
 export const AUTH_COOKIE = 'railway_access';
 const authAttempts = new Map<string, { count: number; resetAt: number }>();
@@ -9,12 +11,30 @@ const authAttempts = new Map<string, { count: number; resetAt: number }>();
 declare global {
   namespace Express {
     interface Request {
-      authUser?: { id: string; role: UserRole };
+      authUser?: { id: string; role: UserRole; email?: string; name?: string; phone?: string };
     }
   }
 }
 
 export const requireAuth: RequestHandler = async (request, response, next) => {
+  try {
+    const session = await betterAuthInstance.api.getSession({ headers: fromNodeHeaders(request.headers) });
+    if (session) {
+      const { user } = session;
+      const role = String(user.role);
+      if (user.status !== 'ACTIVE' || !['PASSENGER', 'ADMIN', 'SUPER_ADMIN'].includes(role)) {
+        response.status(401).json({ error: 'UNAUTHENTICATED' });
+        return;
+      }
+      request.authUser = { id: user.id, role: role as UserRole, email: user.email, name: user.name, phone: user.phone };
+      next();
+      return;
+    }
+  } catch (error) {
+    next(error);
+    return;
+  }
+
   const token = request.headers.cookie
     ?.split(';')
     .map((part) => part.trim())

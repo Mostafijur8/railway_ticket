@@ -1,4 +1,5 @@
-const AUTH_PROXY = '/api/auth';
+const LEGACY_API_PROXY = '/api/railway';
+import { authClient } from '@/lib/auth-client';
 
 export type AuthUser = {
   id: string;
@@ -23,26 +24,60 @@ export async function submitAuth(
   action: 'login' | 'register',
   payload: Record<string, string>,
 ): Promise<AuthUser> {
-  let response: Response;
   try {
-    response = await fetch(`${AUTH_PROXY}/${action}`, {
+    if (action === 'register') {
+      const { data, error } = await authClient.signUp.email({
+        name: payload.fullName,
+        email: payload.email,
+        password: payload.password,
+        phone: payload.phone,
+        callbackURL: '/profile',
+      });
+      if (error || !data?.user) throw toAuthApiError(error, 'Could not create your account.');
+      return normalizeUser(data.user);
+    }
+
+    const { data, error } = await authClient.signIn.email({
+      email: payload.email,
+      password: payload.password,
+      callbackURL: '/profile',
+    });
+    if (!error && data?.user) return normalizeUser(data.user);
+
+    // Existing accounts still use the previous scrypt/JWT credential store.
+    const legacyResponse = await fetch(`${LEGACY_API_PROXY}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-  } catch {
+    const legacyResult = await legacyResponse.json() as { data?: { user?: AuthUser } } & ApiError;
+    if (legacyResponse.ok && legacyResult.data?.user) return legacyResult.data.user;
+    throw toAuthApiError(error ?? legacyResult.error, 'Email or password is incorrect.');
+  } catch (error) {
+    if (error instanceof AuthApiError) throw error;
     throw new AuthApiError('Could not reach the account service. Check that the API server is running.');
   }
+}
 
-  const result = await response.json() as { data?: { user?: AuthUser } } & ApiError;
-  if (!response.ok || !result.data?.user) {
-    throw new AuthApiError(
-      result.error?.message ?? 'Could not complete your request.',
-      result.error?.code,
-      result.error?.issues ?? [],
-    );
-  }
-  return result.data.user;
+function normalizeUser(user: { id: string; name: string; email: string; phone?: string | null; role?: string | null }): AuthUser {
+  const role = user.role;
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone ?? '',
+    role: role === 'ADMIN' || role === 'SUPER_ADMIN' ? role : 'PASSENGER',
+  };
+}
+
+function toAuthApiError(error: unknown, fallback: string): AuthApiError {
+  if (!error || typeof error !== 'object') return new AuthApiError(fallback);
+  const detail = error as { message?: string; code?: string; status?: number; issues?: Array<{ path: string | string[]; message: string }> };
+  const issues = detail.issues?.map((issue) => ({
+    path: Array.isArray(issue.path) ? issue.path.join('.') : issue.path,
+    message: issue.message,
+  })) ?? [];
+  return new AuthApiError(detail.message || fallback, detail.code || String(detail.status ?? ''), issues);
 }
 
 export function getFieldError(error: AuthApiError, field: string): string | undefined {

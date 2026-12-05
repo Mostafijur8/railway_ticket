@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 
-const API_BASE_URL = (process.env.RAILWAY_API_URL ?? 'http://localhost:5000/api/v1').replace(/\/$/, '');
+const AUTH_BASE_URL = (process.env.BETTER_AUTH_URL ?? 'http://localhost:5000').replace(/\/$/, '');
 
 async function proxyAuth(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
@@ -15,7 +15,7 @@ async function proxyAuth(request: NextRequest, context: { params: Promise<{ path
   }
 
   try {
-    const upstream = await fetch(`${API_BASE_URL}/auth/${path.map(encodeURIComponent).join('/')}`, {
+    const upstream = await fetch(`${AUTH_BASE_URL}/api/auth/${path.map(encodeURIComponent).join('/')}`, {
       method: request.method,
       headers,
       body: request.method === 'GET' || request.method === 'HEAD' ? undefined : await request.arrayBuffer(),

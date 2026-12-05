@@ -14,15 +14,26 @@ type ProfileUser = { id: string; name: string; email: string; phone: string; rol
 
 async function getProfileUser(): Promise<ProfileUser | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get("railway_access")?.value;
-  if (!token) return null;
+  const cookieHeader = cookieStore.getAll().map(({ name, value }) => `${name}=${value}`).join("; ");
+  if (!cookieHeader) return null;
+
+  const authBaseUrl = (process.env.BETTER_AUTH_URL ?? "http://localhost:5000").replace(/\/$/, "");
+  try {
+    const response = await fetch(`${authBaseUrl}/api/auth/get-session`, {
+      headers: { Cookie: cookieHeader },
+      cache: "no-store",
+    });
+    if (response.ok) {
+      const result = await response.json() as { user?: ProfileUser } | null;
+      if (result?.user) return result.user;
+    }
+  } catch {
+    // Fall back to the legacy session endpoint while existing JWT sessions remain supported.
+  }
 
   const apiBaseUrl = (process.env.RAILWAY_API_URL ?? "http://localhost:5000/api/v1").replace(/\/$/, "");
   try {
-    const response = await fetch(`${apiBaseUrl}/auth/me`, {
-      headers: { Cookie: `railway_access=${token}` },
-      cache: "no-store",
-    });
+    const response = await fetch(`${apiBaseUrl}/auth/me`, { headers: { Cookie: cookieHeader }, cache: "no-store" });
     if (!response.ok) return null;
     const result = await response.json() as { data?: { user?: ProfileUser } };
     return result.data?.user ?? null;

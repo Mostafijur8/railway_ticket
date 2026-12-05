@@ -7,6 +7,8 @@ import { connectDatabase } from "./config/database.js";
 import { environment } from "./config/environment.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { betterAuthInstance } from "./modules/auth/auth.better.js";
+import { toNodeHandler } from "better-auth/node";
 
 export const app = express();
 
@@ -14,7 +16,6 @@ export default app;
 
 app.use(helmet());
 app.use(cors({ origin: environment.CLIENT_ORIGIN }));
-app.use(express.json({ limit: "1mb" }));
 app.use(
   pinoHttp({
     redact: {
@@ -28,6 +29,9 @@ app.use(
     },
   }),
 );
+
+app.all("/api/auth/*splat", toNodeHandler(betterAuthInstance.handler));
+app.use(express.json({ limit: "1mb" }));
 
 app.get("/", (_request, response) => {
   response.json({

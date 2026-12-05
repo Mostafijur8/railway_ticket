@@ -270,6 +270,7 @@ export function RegisterForm() {
               id={passwordId}
               name="password"
               type={showPassword ? 'text' : 'password'}
+              maxLength={1024}
               placeholder="Create a password"
               autoComplete="new-password"
               value={values.password}
