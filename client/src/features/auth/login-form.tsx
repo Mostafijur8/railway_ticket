@@ -73,9 +73,7 @@ export function LoginForm() {
     try {
       await submitAuth('login', { email, password }, { rememberMe });
       toast('success', 'You are signed in.');
-      const requestedPath = new URLSearchParams(window.location.search).get('next');
-      const safeNextPath = requestedPath?.startsWith('/') && !requestedPath.startsWith('//') ? requestedPath : '/profile';
-      router.push(safeNextPath);
+      router.push('/');
     } catch (error) {
       const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not sign in. Please try again.');
       setErrors({ email: getFieldError(apiError, 'email'), password: getFieldError(apiError, 'password') });

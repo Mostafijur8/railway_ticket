@@ -42,7 +42,7 @@ export async function submitAuth(
       email: payload.email,
       password: payload.password,
       rememberMe: options.rememberMe ?? true,
-      callbackURL: '/profile',
+      callbackURL: '/',
     });
     if (!error && data?.user) return normalizeUser(data.user);
 
