@@ -8,6 +8,7 @@ const userSchema = new Schema(
     name: { type: String, required: true, trim: true, minlength: 2, maxlength: 50 },
     email: { type: String, required: true, trim: true, lowercase: true, unique: true },
     phone: { type: String, required: true, trim: true, unique: true },
+    image: { type: String, default: null },
     passwordHash: { type: String, required: true, select: false },
     role: {
       type: String,

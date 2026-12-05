@@ -1,49 +1,21 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
+import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, LockKeyhole, ShieldCheck, UserRound, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/brand";
+import { getServerApi } from "@/lib/server-api";
 
 const profileSections = [
-  { icon: UserRound, title: "Personal information", detail: "Your name and account details", href: "#profile-access-title", action: "View details" },
+  { icon: UserRound, title: "Personal information", detail: "Your name and account details", href: "/profile/update", action: "Edit profile" },
   { icon: UsersRound, title: "Saved passengers", detail: "Keep travel companions ready for your next trip", href: "/profile/passengers", action: "Manage passengers" },
   { icon: ShieldCheck, title: "Account security", detail: "Password recovery and sign-in settings", href: "/forgot-password", action: "Account recovery" },
 ];
 
-type ProfileUser = { id: string; name: string; email: string; phone: string; role: string };
-
-async function getProfileUser(): Promise<ProfileUser | null> {
-  const cookieStore = await cookies();
-  const cookieHeader = cookieStore.getAll().map(({ name, value }) => `${name}=${value}`).join("; ");
-  if (!cookieHeader) return null;
-
-  const authBaseUrl = (process.env.BETTER_AUTH_URL ?? "http://localhost:5000").replace(/\/$/, "");
-  try {
-    const response = await fetch(`${authBaseUrl}/api/auth/get-session`, {
-      headers: { Cookie: cookieHeader },
-      cache: "no-store",
-    });
-    if (response.ok) {
-      const result = await response.json() as { user?: ProfileUser } | null;
-      if (result?.user) return result.user;
-    }
-  } catch {
-    // Fall back to the legacy session endpoint while existing JWT sessions remain supported.
-  }
-
-  const apiBaseUrl = (process.env.RAILWAY_API_URL ?? "http://localhost:5000/api/v1").replace(/\/$/, "");
-  try {
-    const response = await fetch(`${apiBaseUrl}/auth/me`, { headers: { Cookie: cookieHeader }, cache: "no-store" });
-    if (!response.ok) return null;
-    const result = await response.json() as { data?: { user?: ProfileUser } };
-    return result.data?.user ?? null;
-  } catch {
-    return null;
-  }
-}
+type ProfileUser = { id: string; name: string; email: string; phone: string; role: string; image?: string | null };
 
 export default async function ProfilePage() {
-  const user = await getProfileUser();
+  const result = await getServerApi<{ user: ProfileUser }>("auth/me");
+  const user = result.data?.user ?? null;
   return (
     <main className="profile-page">
       <header className="profile-header">
@@ -59,7 +31,9 @@ export default async function ProfilePage() {
             <h1>Your profile</h1>
             <p>{user ? `Signed in as ${user.name}. Manage your account details here.` : "Personal details and preferences for your journeys."}</p>
           </div>
-          <div className="profile-avatar" aria-hidden="true"><UserRound size={26} /></div>
+          <div className="profile-avatar">
+            {user?.image ? <Image src={user.image} alt={`${user.name}'s profile`} width={58} height={58} unoptimized /> : <UserRound size={26} aria-hidden="true" />}
+          </div>
         </div>
 
         <section className="profile-access-card" aria-labelledby="profile-access-title">

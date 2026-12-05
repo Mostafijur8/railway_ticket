@@ -11,7 +11,7 @@ const authAttempts = new Map<string, { count: number; resetAt: number }>();
 declare global {
   namespace Express {
     interface Request {
-      authUser?: { id: string; role: UserRole; email?: string; name?: string; phone?: string };
+      authUser?: { id: string; role: UserRole; email?: string; name?: string; phone?: string; image?: string | null };
     }
   }
 }
@@ -26,7 +26,7 @@ export const requireAuth: RequestHandler = async (request, response, next) => {
         response.status(401).json({ error: 'UNAUTHENTICATED' });
         return;
       }
-      request.authUser = { id: user.id, role: role as UserRole, email: user.email, name: user.name, phone: user.phone };
+      request.authUser = { id: user.id, role: role as UserRole, email: user.email, name: user.name, phone: user.phone, image: user.image };
       next();
       return;
     }
