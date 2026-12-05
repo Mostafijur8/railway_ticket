@@ -877,7 +877,7 @@ The backend must validate:
 - Required fields.
 - Email format.
 - Phone number format.
-- Password strength.
+- Non-empty passwords; no minimum-length or character-composition rules.
 - Valid MongoDB identifiers.
 - Journey date and station identifiers.
 - Source and destination must be different.

@@ -195,26 +195,11 @@
 /* Registration additions */
 .auth-page-signup .auth-form-head h1{font-size:clamp(38px,3.2vw,46px)}
 .auth-register-form{margin-top:18px;gap:15px}
-.auth-strength{margin-top:8px;padding:11px 12px;border:1px solid #e7e7dd;border-radius:6px;background:#f5f5ee}
-.auth-strength-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#8b8d82;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-.auth-strength-head strong{color:#8b8d82;font-size:8.5px;font-weight:600;letter-spacing:.02em;text-transform:none;transition:color .2s}
-.auth-strength-head strong[data-score="1"],.auth-strength-head strong[data-score="2"]{color:#a37b3d}
-.auth-strength-head strong[data-score="3"],.auth-strength-head strong[data-score="4"]{color:#607650}
-.auth-strength-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 9px}
-.auth-strength-bars span{height:2px;border-radius:999px;background:#e1e1d7;transition:background .25s}
-.auth-strength-bars span.is-on{background:#8ba26e}
-.auth-strength-bars span.is-on[data-score="1"],.auth-strength-bars span.is-on[data-score="2"]{background:#c49a54}
-.auth-password-rules{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:0;padding:0;list-style:none}
-.auth-password-rules li{display:flex;align-items:center;gap:5px;color:#9a9b91;font-size:9px;line-height:1.4;transition:color .2s}
-.auth-password-rules li svg{flex:none;color:#b3b4aa;transition:color .2s}
-.auth-password-rules li.is-met{color:#607650}
-.auth-password-rules li.is-met svg{color:#7f966b}
-.auth-password-rules li em{color:#aaaba1;font-size:8px;font-style:normal}
 .auth-terms{margin:0;color:#8f9086;font-size:9px;line-height:1.7}
 .auth-terms a{padding-bottom:1px;border-bottom:1px solid #c5cdbb;color:#536b48;font-weight:600;transition:color .2s,border-color .2s}
 .auth-terms a:hover{color:#344b36;border-color:#778a68}
 .auth-terms a:focus-visible{outline:2px solid #68815a;outline-offset:3px}
-@media(max-width:600px){.auth-register-form{margin-top:22px;gap:14px}.auth-strength{padding:10px 11px}.auth-password-rules{grid-template-columns:1fr}}
+@media(max-width:600px){.auth-register-form{margin-top:22px;gap:14px}}
 
 /* Blue, orange, black and white text palette */
 :root{--foreground:#111820;--green:#2166a5;--green-dark:#174b78;--muted:#454b53;--line:#dce3e9}
@@ -234,6 +219,4 @@ body{color:#111820}
 .auth-back:hover,.auth-forgot:hover,.auth-switch a:hover,.auth-terms a:hover,.auth-logout-help a:hover{color:#e1843a}
 .auth-input,.auth-input:-webkit-autofill{color:#111820}.auth-submit{background:#2166a5;color:#fff}.auth-submit:hover{background:#174b78}
 .auth-field label,.auth-check,.auth-session-copy strong{color:#20262d}.auth-field-error,.auth-terms a:hover{color:#c96c25}
-.auth-strength-head strong[data-score="1"],.auth-strength-head strong[data-score="2"]{color:#b45309}.auth-strength-bars span.is-on[data-score="1"],.auth-strength-bars span.is-on[data-score="2"]{background:#b45309}
-.auth-strength-head strong[data-score="3"],.auth-strength-head strong[data-score="4"],.auth-password-rules li.is-met{color:#2166a5}.auth-strength-bars span.is-on{background:#2166a5}.auth-password-rules li.is-met svg{color:#2166a5}
 .auth-check input:checked+.auth-check-box{border-color:#2166a5;background:#2166a5;color:#fff}.auth-session-icon,.auth-success-mark{color:#2166a5}.auth-session-status{color:#2166a5}.auth-session-dot{background:#2166a5}.auth-success-train,.auth-success-note svg{color:#e1843a}

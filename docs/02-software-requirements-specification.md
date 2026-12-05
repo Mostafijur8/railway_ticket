@@ -226,7 +226,7 @@ The exact required identity fields and verification procedures must be finalized
 - Full name cannot be empty.
 - Email must have a valid format when provided.
 - Mobile number must match the configured validation format.
-- Password must satisfy the configured password policy.
+- Password is required but has no minimum-length or character-composition rules.
 - Confirm Password must match Password.
 - Duplicate identifiers must be rejected.
 
@@ -965,7 +965,7 @@ The system must not expose internal stack traces, credentials, or sensitive info
 |---|---|
 | VAL-001 | Required fields must not be empty. |
 | VAL-002 | Email must match the configured format. |
-| VAL-003 | Password must satisfy the security policy. |
+| VAL-003 | Password must not be empty; no minimum-length or character-composition rules apply. |
 | VAL-004 | Journey origin and destination must be different. |
 | VAL-005 | Journey date must follow official booking rules. |
 | VAL-006 | Passenger count must satisfy official limits. |

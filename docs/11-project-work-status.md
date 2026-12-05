@@ -28,7 +28,7 @@
 
 ### Accounts and administration
 
-- [ ] Define a safe first-admin provisioning process; public registration creates passenger accounts only.
+- [ ] Verify the one-time Super Admin provisioning command against the local database; public registration creates passenger accounts only.
 - [ ] Add password reset and optional refresh-token/session renewal.
 - [ ] Build admin access and the management dashboard.
 - [ ] Implement admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares.
@@ -54,6 +54,7 @@
 
 ## Notes
 
+- The first-admin command is `cd server` then `npm run provision:super-admin -- <registered-email>`. It requires typing the same email to confirm, only promotes an active passenger, and permanently claims the first-admin bootstrap lock after success. Run it only after the target account has been registered.
 - “Completed” above means documentation or workspace setup is present; it does not mean the application features have been implemented.
 - No official Bangladesh Railway API or data source is part of the current project direction.
 - Keep this file current by checking off work only after it is implemented and verified.

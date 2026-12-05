@@ -377,7 +377,7 @@ Fields:
 Requirements:
 
 - Validate required fields.
-- Validate password strength.
+- Require a non-empty password without minimum-length or character-composition rules.
 - Display understandable errors.
 - Avoid exposing sensitive information.
 

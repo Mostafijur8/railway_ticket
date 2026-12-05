@@ -173,18 +173,13 @@ Requirements:
 - Hash passwords using bcrypt or another approved password-hashing algorithm.
 - Never store plain-text passwords.
 - Never return password hashes in API responses.
-- Enforce reasonable password strength.
+- Do not impose minimum-length or character-composition rules on passwords; password fields must not be empty.
 - Validate password changes.
 - Require current-password verification where appropriate.
 - Protect password reset processes.
 - Avoid revealing whether an email address exists during password recovery.
 
-Suggested password requirements:
-
-- Minimum length: 8 characters.
-- Encourage uppercase and lowercase letters.
-- Encourage numbers and special characters.
-- Reject commonly used or compromised passwords where feasible.
+The application accepts any non-empty password. Passwords must still be hashed before storage and must never be returned in API responses.
 
 Password reset tokens must be random, short-lived, single-use, and securely stored.
 

@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   Eye,
   EyeOff,
   LoaderCircle,
@@ -16,7 +15,6 @@ import {
   ShieldCheck,
   Sparkles,
   UserRound,
-  X,
 } from 'lucide-react';
 import { AuthApiError, getFieldError, submitAuth } from './api';
 import { useToast } from '@/components/toast-provider';
@@ -58,24 +56,6 @@ export function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const password = values.password;
-  const hasLength = password.length >= 8;
-  const hasMixedCase = /[a-z]/.test(password) && /[A-Z]/.test(password);
-  const hasNumber = /\d/.test(password);
-  const hasSymbol = /[^A-Za-z0-9]/.test(password);
-  const requiredPasswordMet = hasLength && hasMixedCase && hasNumber;
-
-  const passwordRules = [
-    { label: 'At least 8 characters', met: hasLength, optional: false },
-    { label: 'Upper and lowercase letters', met: hasMixedCase, optional: false },
-    { label: 'At least one number', met: hasNumber, optional: false },
-    { label: 'A symbol for extra strength', met: hasSymbol, optional: true },
-  ];
-
-  const strengthScore = requiredPasswordMet ? (hasSymbol ? 4 : 3) : [hasLength, hasMixedCase, hasNumber].filter(Boolean).length;
-  const strengthLabels = ['Add a password', 'Keep going', 'Getting there', 'Good', 'Strong'];
-  const strengthLabel = strengthLabels[strengthScore];
-
   function updateValue(field: FieldName, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
     if (errors[field]) {
@@ -113,19 +93,13 @@ export function RegisterForm() {
       nextErrors.phone = 'Use a Bangladeshi mobile number, like 01712 345678.';
     }
 
-    if (!password) {
+    if (!values.password) {
       nextErrors.password = 'Create a password for your account.';
-    } else if (!hasLength) {
-      nextErrors.password = 'Use at least 8 characters.';
-    } else if (!hasMixedCase) {
-      nextErrors.password = 'Include both uppercase and lowercase letters.';
-    } else if (!hasNumber) {
-      nextErrors.password = 'Add at least one number.';
     }
 
     if (!values.confirmPassword) {
       nextErrors.confirmPassword = 'Repeat your password to confirm it.';
-    } else if (values.confirmPassword !== password) {
+    } else if (values.confirmPassword !== values.password) {
       nextErrors.confirmPassword = 'Those passwords don’t match yet.';
     }
 
@@ -300,9 +274,7 @@ export function RegisterForm() {
               autoComplete="new-password"
               value={values.password}
               aria-invalid={Boolean(errors.password)}
-              aria-describedby={
-                errors.password ? `${passwordId}-error ${passwordId}-help` : `${passwordId}-help`
-              }
+              aria-describedby={errors.password ? `${passwordId}-error` : undefined}
               onChange={(event) => updateValue('password', event.target.value)}
             />
             <button
@@ -314,31 +286,6 @@ export function RegisterForm() {
             >
               {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
             </button>
-          </div>
-
-          <div className="auth-strength" id={`${passwordId}-help`}>
-            <div className="auth-strength-head">
-              <span>Password strength</span>
-              <strong data-score={strengthScore} aria-live="polite">{strengthLabel}</strong>
-            </div>
-            <div className="auth-strength-bars" aria-hidden="true">
-              {[0, 1, 2, 3].map((bar) => (
-                <span
-                  className={bar < strengthScore ? 'is-on' : ''}
-                  data-score={strengthScore}
-                  key={bar}
-                />
-              ))}
-            </div>
-            <ul className="auth-password-rules">
-              {passwordRules.map((rule) => (
-                <li className={rule.met ? 'is-met' : ''} key={rule.label}>
-                  {rule.met ? <Check size={11} aria-hidden="true" /> : <X size={11} aria-hidden="true" />}
-                  {rule.label}
-                  {rule.optional && <em>(optional)</em>}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {errors.password && (
