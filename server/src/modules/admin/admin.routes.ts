@@ -16,6 +16,14 @@ import { Seat } from '../seats/seat.model.js';
 import { seatAdminRouter } from '../seats/seat.routes.js';
 import { Fare } from '../fares/fare.model.js';
 import { fareAdminRouter } from '../fares/fare.routes.js';
+import { Booking } from '../bookings/booking.model.js';
+import { bookingAdminRouter } from '../bookings/booking.admin.routes.js';
+import { Payment } from '../payments/payment.model.js';
+import { paymentAdminRouter } from '../payments/payment.admin.routes.js';
+import { Cancellation } from '../cancellations/cancellation.model.js';
+import { cancellationAdminRouter } from '../cancellations/cancellation.admin.routes.js';
+import { Refund } from '../refunds/refund.model.js';
+import { refundAdminRouter } from '../refunds/refund.admin.routes.js';
 import { AuditLog } from './audit-log.model.js';
 import { sendData } from './admin.helpers.js';
 
@@ -31,6 +39,10 @@ adminRouter.use('/schedules', scheduleAdminRouter);
 adminRouter.use('/coaches', coachAdminRouter);
 adminRouter.use('/seats', seatAdminRouter);
 adminRouter.use('/fares', fareAdminRouter);
+adminRouter.use('/bookings', bookingAdminRouter);
+adminRouter.use('/payments', paymentAdminRouter);
+adminRouter.use('/cancellations', cancellationAdminRouter);
+adminRouter.use('/refunds', refundAdminRouter);
 
 adminRouter.get('/reports', async (_request, response) => {
   const [
@@ -48,6 +60,12 @@ adminRouter.get('/reports', async (_request, response) => {
     totalCoaches,
     totalSeats,
     totalFares,
+    totalBookings,
+    confirmedBookings,
+    cancelledBookings,
+    successfulPayments,
+    totalRefunds,
+    refundedAmount,
   ] = await Promise.all([
     User.countDocuments(),
     User.countDocuments({ role: 'PASSENGER' }),
@@ -63,6 +81,15 @@ adminRouter.get('/reports', async (_request, response) => {
     Coach.countDocuments(),
     Seat.countDocuments(),
     Fare.countDocuments(),
+    Booking.countDocuments(),
+    Booking.countDocuments({ status: 'CONFIRMED' }),
+    Booking.countDocuments({ status: 'CANCELLED' }),
+    Payment.countDocuments({ status: 'SUCCESS' }),
+    Refund.countDocuments({ status: 'COMPLETED' }),
+    Refund.aggregate<{ total: number }>([
+      { $match: { status: 'COMPLETED' } },
+      { $group: { _id: null, total: { $sum: '$amount' } } },
+    ]).then((result) => result[0]?.total ?? 0),
   ]);
 
   sendData(response, {
@@ -80,6 +107,12 @@ adminRouter.get('/reports', async (_request, response) => {
     totalCoaches,
     totalSeats,
     totalFares,
+    totalBookings,
+    confirmedBookings,
+    cancelledBookings,
+    successfulPayments,
+    totalRefunds,
+    refundedAmount,
     generatedAt: new Date(),
   });
 });

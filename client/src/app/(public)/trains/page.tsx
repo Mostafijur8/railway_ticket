@@ -1,19 +1,34 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, TrainFront } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock3, TrainFront, Users, WalletCards } from 'lucide-react';
 import { AppPage, EmptyState } from '@/components/app-page';
 import { Button } from '@/components/ui/button';
 
-type TrainResult = {
-  trainId: string;
-  trainName: string;
-  trainNumber?: string;
-  departureTime?: string;
-  arrivalTime?: string;
-  duration?: string;
-  availableClasses?: string[];
+type ClassOption = {
+  class: string;
+  fare: number;
+  availableSeats: number;
+  coachCount: number;
 };
 
-type SearchResult = { success?: boolean; data?: TrainResult[] };
+type TrainResult = {
+  scheduleId: string;
+  trainId?: string;
+  trainName: string;
+  trainNumber?: string;
+  trainType?: string;
+  routeName?: string;
+  departureTime?: string;
+  arrivalTime?: string;
+  departureDayOffset?: number;
+  arrivalDayOffset?: number;
+  duration?: string;
+  distanceKm?: number;
+  availableClasses?: string[];
+  classes?: ClassOption[];
+  lowestFare?: number | null;
+};
+
+type SearchResult = { data?: TrainResult[] };
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 async function searchTrains(query: URLSearchParams): Promise<{ trains: TrainResult[]; unavailable: boolean }> {
@@ -41,7 +56,7 @@ export default async function TrainsPage({ searchParams }: { searchParams: Searc
   const { trains, unavailable } = validQuery ? await searchTrains(query) : { trains: [], unavailable: false };
 
   return (
-    <AppPage eyebrow="YOUR JOURNEY" title="Train search" description="Review available services for the journey you selected.">
+    <AppPage eyebrow="YOUR JOURNEY" title="Train search" description="Review services, seat availability, and application-managed fares for the journey you selected.">
       <section className="journey-summary" aria-label="Search details">
         <div className="journey-stations"><span>{fromName || 'Choose a start'}</span><ArrowRight size={16} /><span>{toName || 'Choose a destination'}</span></div>
         <div className="journey-meta"><span><CalendarDays size={15} />{journeyDate || 'Date not selected'}</span><span><TrainFront size={15} />{passengerCount} {passengerCount === '1' ? 'passenger' : 'passengers'}</span></div>
@@ -64,15 +79,20 @@ export default async function TrainsPage({ searchParams }: { searchParams: Searc
         <div className="train-results" aria-label="Train results">
           <p className="result-count">{trains.length} {trains.length === 1 ? 'service' : 'services'} found</p>
           {trains.map((train) => (
-            <article className="train-result-card" key={train.trainId}>
-              <div className="train-result-brand"><span><TrainFront size={19} /></span><div><strong>{train.trainName}</strong><small>{train.trainNumber ? `Train ${train.trainNumber}` : 'Train service'}</small></div></div>
-              <div className="train-time"><strong>{train.departureTime || '—'}</strong><small>{fromName}</small></div>
+            <article className="train-result-card" key={train.scheduleId}>
+              <div className="train-result-brand"><span><TrainFront size={19} /></span><div><strong>{train.trainName}</strong><small>{train.trainNumber ? `Train ${train.trainNumber}` : 'Train service'}{train.trainType ? ` · ${train.trainType}` : ''}</small></div></div>
+              <div className="train-time"><strong>{train.departureTime || '—'}{train.departureDayOffset ? <sup>+{train.departureDayOffset}</sup> : null}</strong><small>{fromName}</small></div>
               <div className="train-duration"><span /><small>{train.duration || <Clock3 size={14} />}</small><span /></div>
-              <div className="train-time"><strong>{train.arrivalTime || '—'}</strong><small>{toName}</small></div>
-              <div className="train-result-action"><Button asChild variant="green"><Link href={`/trains/${encodeURIComponent(train.trainId)}?${new URLSearchParams({ journeyDate, fromStation, toStation, fromName, toName })}`}>View details <ArrowUpRight size={15} /></Link></Button></div>
-              {train.availableClasses?.length ? <p className="train-classes">Classes: {train.availableClasses.join(', ')}</p> : null}
+              <div className="train-time"><strong>{train.arrivalTime || '—'}{train.arrivalDayOffset ? <sup>+{train.arrivalDayOffset}</sup> : null}</strong><small>{toName}</small></div>
+              <div className="train-result-action"><Button asChild variant="green"><Link href={`/trains/${encodeURIComponent(train.scheduleId)}?${new URLSearchParams({ journeyDate, fromStation, toStation, fromName, toName, passengers: passengerCount })}`}>View details <ArrowUpRight size={15} /></Link></Button></div>
+              <div className="train-result-meta">
+                <span><Users size={13} />{train.classes?.reduce((total, entry) => total + entry.availableSeats, 0) ?? 0} seats available</span>
+                {typeof train.lowestFare === 'number' && <span><WalletCards size={13} />From BDT {train.lowestFare.toLocaleString()}</span>}
+                {train.availableClasses?.length ? <span>Classes: {train.availableClasses.map(formatClass).join(', ')}</span> : <span className="train-sold-out">All classes sold out</span>}
+              </div>
             </article>
           ))}
+          <p className="detail-note">Fares and availability are managed by this application. Tickets issued here are not official Bangladesh Railway tickets.</p>
         </div>
       )}
     </AppPage>
@@ -81,4 +101,8 @@ export default async function TrainsPage({ searchParams }: { searchParams: Searc
 
 function first(value: string | string[] | undefined): string {
   return typeof value === 'string' ? value.trim() : '';
+}
+
+function formatClass(value: string): string {
+  return value.replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
 }

@@ -2,6 +2,7 @@ import type { ErrorRequestHandler, RequestHandler } from "express";
 import mongoose from "mongoose";
 import { ZodError } from "zod";
 import { RequestValidationError } from "./validate-request.js";
+import { ServiceError } from "../utils/service-error.js";
 
 export const notFoundHandler: RequestHandler = (request, response) => {
   response.status(404).json({
@@ -12,6 +13,14 @@ export const notFoundHandler: RequestHandler = (request, response) => {
 
 export const errorHandler: ErrorRequestHandler = (error: unknown, request, response, _next) => {
   if (response.headersSent) return;
+
+  if (error instanceof ServiceError) {
+    response.status(error.statusCode).json({
+      status: "error",
+      error: { code: error.code, message: error.message },
+    });
+    return;
+  }
 
   if (error instanceof RequestValidationError || error instanceof ZodError) {
     const issues = error instanceof RequestValidationError

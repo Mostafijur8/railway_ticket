@@ -9,6 +9,13 @@ import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { betterAuthInstance } from "./modules/auth/auth.better.js";
+import { railwayRouter } from "./modules/railway/railway.routes.js";
+import { bookingRouter } from "./modules/bookings/booking.routes.js";
+import { passengerRouter } from "./modules/passengers/passenger.routes.js";
+import { paymentRouter } from "./modules/payments/payment.routes.js";
+import { ticketRouter } from "./modules/tickets/ticket.routes.js";
+import { cancellationRouter } from "./modules/cancellations/cancellation.routes.js";
+import { refundRouter } from "./modules/refunds/refund.routes.js";
 import { toNodeHandler } from "better-auth/node";
 
 export const app = express();
@@ -57,6 +64,13 @@ app.use("/api", async (request, response, next) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/railway", railwayRouter);
+app.use("/api/v1/bookings", bookingRouter);
+app.use("/api/v1/passengers", passengerRouter);
+app.use("/api/v1/payments", paymentRouter);
+app.use("/api/v1/tickets", ticketRouter);
+app.use("/api/v1/cancellations", cancellationRouter);
+app.use("/api/v1/refunds", refundRouter);
 app.use("/api/v1/admin", adminRouter);
 
 app.get("/api/v1/health", (_request, response) => {
