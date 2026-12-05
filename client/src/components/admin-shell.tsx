@@ -1,10 +1,17 @@
 import Link from 'next/link';
-import { LayoutDashboard, UsersRound, Ticket, CreditCard, RotateCcw, CircleDollarSign, ChartNoAxesColumn, ScrollText, Settings2, TrainFront, MapPinned } from 'lucide-react';
+import { LayoutDashboard, UsersRound, Ticket, CreditCard, RotateCcw, CircleDollarSign, ChartNoAxesColumn, ScrollText, Settings2, TrainFront, MapPinned, Route, CalendarClock, Armchair, Grid3x3, Banknote } from 'lucide-react';
 import { Brand } from '@/components/brand';
 
 const links = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/users', label: 'Users', icon: UsersRound },
+  { href: '/admin/stations', label: 'Stations', icon: MapPinned },
+  { href: '/admin/trains', label: 'Trains', icon: TrainFront },
+  { href: '/admin/routes', label: 'Routes', icon: Route },
+  { href: '/admin/schedules', label: 'Schedules', icon: CalendarClock },
+  { href: '/admin/coaches', label: 'Coaches', icon: Grid3x3 },
+  { href: '/admin/seats', label: 'Seats', icon: Armchair },
+  { href: '/admin/fares', label: 'Fares', icon: Banknote },
   { href: '/admin/bookings', label: 'Bookings', icon: Ticket },
   { href: '/admin/payments', label: 'Payments', icon: CreditCard },
   { href: '/admin/cancellations', label: 'Cancellations', icon: RotateCcw },
@@ -12,8 +19,6 @@ const links = [
   { href: '/admin/reports', label: 'Reports', icon: ChartNoAxesColumn },
   { href: '/admin/audit-logs', label: 'Audit logs', icon: ScrollText },
   { href: '/admin/settings', label: 'Settings', icon: Settings2 },
-  { href: '/admin/stations', label: 'Stations', icon: MapPinned },
-  { href: '/admin/trains', label: 'Trains', icon: TrainFront },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

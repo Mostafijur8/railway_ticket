@@ -63,6 +63,13 @@ The application will use the following primary collections.
 | Collection | Description |
 |---|---|
 | users | User account information |
+| stations | Application-managed station master data |
+| trains | Application-managed train master data |
+| routes | Ordered station stops, distances, and travel offsets |
+| schedules | Train runs on a route with departure time and operating days |
+| coaches | Coach composition and class capacity per train |
+| seats | Individual seats generated from coach capacity |
+| fares | Application-configured fare per route and class |
 | bookings | Booking records |
 | passengers | Passenger information |
 | payments | Payment transactions |
@@ -71,11 +78,10 @@ The application will use the following primary collections.
 | refunds | Refund records |
 | notifications | User notifications |
 | auditLogs | Important system activity |
-| railwaySyncLogs | External railway API synchronization history |
+| systemSettings | One-time bootstrap locks and system configuration |
+| railwaySyncLogs | External railway API synchronization history (not used in the current project direction) |
 
-Train, station, schedule, fare, and seat availability are managed in this application database.
-
-Local caching or synchronization collections may be introduced only when permitted by the API agreement.
+All railway master data is application-managed. Train, station, route, schedule, coach, seat, and fare availability are stored in this database and are not retrieved from Bangladesh Railway systems.
 
 ---
 
@@ -451,16 +457,17 @@ Cancellation eligibility, deadlines, charges, and refund amounts must follow the
 | Field | Data Type | Required | Description |
 |---|---|---|---|
 | _id | ObjectId | Yes | Log ID |
-| actorId | ObjectId | Conditional | User or system actor |
-| actorRole | String | Conditional | Actor role |
-| action | String | Yes | Action name |
-| resourceType | String | Yes | Resource category |
-| resourceId | String | Conditional | Resource identifier |
-| result | String | Yes | SUCCESS or FAILURE |
-| metadata | Object | No | Non-sensitive context |
+| actorId | String | Yes | User or system actor identifier |
+| actorEmail | String | No | Actor email for administrative review |
+| actorRole | String | Yes | Actor role at the time of the action |
+| action | String | Yes | CREATE, UPDATE, DELETE, STATUS_CHANGE, or ROLE_CHANGE |
+| resource | String | Yes | Resource category (station, train, route, schedule, coach, seat, fare, user) |
+| resourceId | String | No | Affected record identifier |
+| summary | String | No | Short, non-sensitive description of the change |
+| requestId | String | No | Correlation identifier from the API request log |
 | createdAt | Date | Yes | Event time |
 
-Never store passwords, authentication tokens, merchant secrets, or sensitive personal information in audit metadata.
+Never store passwords, authentication tokens, merchant secrets, or sensitive personal information in audit metadata. The current implementation writes audit entries for administrative master-data and account changes.
 
 ---
 
@@ -483,6 +490,131 @@ Never store passwords, authentication tokens, merchant secrets, or sensitive per
 | createdAt | Date | Yes | Event time |
 
 Do not store full sensitive request or response payloads.
+
+---
+
+## 3.11 Railway Master Data Collections
+
+These collections implement the application-managed railway data described in the project direction update. Administrators maintain them through the admin API; passengers only read the active records exposed by passenger features.
+
+### Stations
+
+**Collection:** `stations`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Station ID |
+| name | String | Yes | Station name, unique |
+| code | String | Yes | Short uppercase code, unique |
+| city | String | Yes | City name |
+| isActive | Boolean | Yes | Whether the station is available for new routes |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique `name`, unique `code`.
+
+### Trains
+
+**Collection:** `trains`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Train ID |
+| name | String | Yes | Display name |
+| number | String | Yes | Train number, unique uppercase |
+| type | String | Yes | INTERCITY, MAIL_EXPRESS, EXPRESS, LOCAL, or COMMUTER |
+| isActive | Boolean | Yes | Whether the train can be scheduled |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique `number`.
+
+### Routes
+
+**Collection:** `routes`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Route ID |
+| name | String | Yes | Route name |
+| code | String | Yes | Short uppercase code, unique |
+| stops | Array | Yes | Ordered stop documents (see below) |
+| isActive | Boolean | Yes | Whether the route can be scheduled or priced |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Each stop contains `station` (reference to `stations`), `sequence`, `distanceKm`, `arrivalOffsetMinutes`, and `departureOffsetMinutes`. Offsets are minutes from the first stop.
+
+Rules: at least two stops; each station appears once; sequences are consecutive starting at 1; the first arrival offset is 0; departure is not earlier than arrival; distance and arrival offsets do not decrease along the route.
+
+Indexes: unique `code`.
+
+### Schedules
+
+**Collection:** `schedules`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Schedule ID |
+| train | ObjectId | Yes | Reference to `trains` |
+| route | ObjectId | Yes | Reference to `routes` |
+| departureTime | String | Yes | Origin departure time in `HH:mm` format |
+| daysOfWeek | Number[] | Yes | Operating days, 0 (Sunday) through 6 (Saturday) |
+| isActive | Boolean | Yes | Whether the schedule is available |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique compound `{ train, route, departureTime }`.
+
+### Coaches
+
+**Collection:** `coaches`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Coach ID |
+| train | ObjectId | Yes | Reference to `trains` |
+| number | String | Yes | Coach number, unique per train |
+| class | String | Yes | AC_BERTH, AC_SEAT, SNIGDHA, F_BERTH, F_SEAT, SHOVAN, or SHULOV |
+| seatCount | Number | Yes | Capacity between 1 and 200 |
+| isActive | Boolean | Yes | Whether the coach is available |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique compound `{ train, number }`. Creating a coach generates its numbered seats automatically. Reducing `seatCount` removes the highest-numbered generated seats.
+
+### Seats
+
+**Collection:** `seats`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Seat ID |
+| coach | ObjectId | Yes | Reference to `coaches` |
+| number | String | Yes | Seat number, unique per coach |
+| isActive | Boolean | Yes | Whether the seat is available |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique compound `{ coach, number }`.
+
+### Fares
+
+**Collection:** `fares`
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Fare ID |
+| route | ObjectId | Yes | Reference to `routes` |
+| class | String | Yes | Travel class from the coach class list |
+| amount | Number | Yes | Application-configured fare amount |
+| currency | String | Yes | BDT |
+| isActive | Boolean | Yes | Whether the fare is available |
+| createdAt / updatedAt | Date | Yes | Timestamps |
+
+Indexes: unique compound `{ route, class }`.
+
+### Referential Rules
+
+- A station used by a route cannot be deleted.
+- A train used by a schedule or coach cannot be deleted.
+- A route used by a schedule or fare cannot be deleted.
+- Deleting a coach deletes its seats.
+- Master-data mutations are written to `auditLogs` with the acting administrator, action, resource, and request identifier.
 
 ---
 

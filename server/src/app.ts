@@ -6,6 +6,7 @@ import { pinoHttp } from "pino-http";
 import { connectDatabase } from "./config/database.js";
 import { environment } from "./config/environment.js";
 import { errorHandler, notFoundHandler } from "./middleware/error-handler.js";
+import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { betterAuthInstance } from "./modules/auth/auth.better.js";
 import { toNodeHandler } from "better-auth/node";
@@ -56,6 +57,7 @@ app.use("/api", async (request, response, next) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/admin", adminRouter);
 
 app.get("/api/v1/health", (_request, response) => {
   const databaseConnected = mongoose.connection.readyState === 1;

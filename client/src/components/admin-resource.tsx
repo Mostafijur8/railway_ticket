@@ -54,7 +54,19 @@ function formatCell(row: unknown, key: string): string {
   if (!row || typeof row !== 'object') return '—';
   const value = (row as Record<string, unknown>)[key];
   if (value === null || value === undefined || value === '') return '—';
-  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return String(value);
-  if (value instanceof Date) return value.toLocaleString();
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    if (typeof value === 'string' && /(?:At|Date)$/.test(key)) {
+      const date = new Date(value);
+      if (!Number.isNaN(date.getTime())) return adminDateFormatter.format(date);
+    }
+    return String(value);
+  }
+  if (value instanceof Date) return adminDateFormatter.format(value);
   return '—';
 }
+
+const adminDateFormatter = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'Asia/Dhaka',
+});

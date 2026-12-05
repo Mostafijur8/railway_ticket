@@ -693,25 +693,21 @@ The system must not calculate or promise a refund amount using an invented polic
 
 ## 11. Admin API
 
-Admin endpoints require role-based authorization.
+Admin endpoints require a valid session and role-based authorization. Master-data write operations also require a trusted request origin. Every successful mutation is written to the administrative audit log.
 
-### 11.1 Get All Users
+### 11.1 Users
+
+#### List Users
 
 ```http
 GET /api/v1/admin/users
 ```
 
-**Access:** ADMIN, SUPER_ADMIN
-
-### 11.2 Get User Details
-
-```http
-GET /api/v1/admin/users/:userId
-```
+Optional query parameters: `q` (name, email, or phone), `role`, `status`.
 
 **Access:** ADMIN, SUPER_ADMIN
 
-### 11.3 Update User Status
+#### Update User Status
 
 ```http
 PATCH /api/v1/admin/users/:userId/status
@@ -725,25 +721,153 @@ Request:
 }
 ```
 
-**Access:** ADMIN, SUPER_ADMIN
+Allowed values: `ACTIVE`, `INACTIVE`, `SUSPENDED`.
 
-### 11.4 Get All Bookings
+**Access:** ADMIN, SUPER_ADMIN. Administrators cannot change their own status, and only a Super Admin can modify a Super Admin account.
 
-```http
-GET /api/v1/admin/bookings
-```
-
-**Access:** ADMIN, SUPER_ADMIN
-
-### 11.5 Get All Payments
+#### Update User Role
 
 ```http
-GET /api/v1/admin/payments
+PATCH /api/v1/admin/users/:userId/role
 ```
+
+Request:
+
+```json
+{
+  "role": "ADMIN"
+}
+```
+
+Allowed values: `PASSENGER`, `ADMIN`, `SUPER_ADMIN`.
+
+**Access:** SUPER_ADMIN. A user cannot change their own role, and the last Super Admin cannot be demoted.
+
+### 11.2 Railway Master Data
+
+All master-data resources use the same CRUD shape.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/v1/admin/{resource}` | List records |
+| POST | `/api/v1/admin/{resource}` | Create a record |
+| GET | `/api/v1/admin/{resource}/:id` | Read a record |
+| PATCH | `/api/v1/admin/{resource}/:id` | Update a record |
+| DELETE | `/api/v1/admin/{resource}/:id` | Delete a record |
+
+Supported resources: `stations`, `trains`, `routes`, `schedules`, `coaches`, `seats`, `fares`.
 
 **Access:** ADMIN, SUPER_ADMIN
 
-### 11.6 Get Audit Logs
+#### Station Payload
+
+```json
+{
+  "name": "Dhaka Kamalapur",
+  "code": "DHK",
+  "city": "Dhaka",
+  "isActive": true
+}
+```
+
+#### Train Payload
+
+```json
+{
+  "name": "Subarna Express",
+  "number": "701",
+  "type": "INTERCITY",
+  "isActive": true
+}
+```
+
+Train types: `INTERCITY`, `MAIL_EXPRESS`, `EXPRESS`, `LOCAL`, `COMMUTER`.
+
+#### Route Payload
+
+```json
+{
+  "name": "Dhaka - Chattogram",
+  "code": "DHK-CTG",
+  "stops": [
+    {
+      "station": "stationObjectId",
+      "sequence": 1,
+      "distanceKm": 0,
+      "arrivalOffsetMinutes": 0,
+      "departureOffsetMinutes": 0
+    },
+    {
+      "station": "stationObjectId",
+      "sequence": 2,
+      "distanceKm": 264,
+      "arrivalOffsetMinutes": 300,
+      "departureOffsetMinutes": 300
+    }
+  ],
+  "isActive": true
+}
+```
+
+A route requires at least two stops. Sequences are consecutive from 1, stations cannot repeat, and distance and arrival offsets must not decrease.
+
+#### Schedule Payload
+
+```json
+{
+  "train": "trainObjectId",
+  "route": "routeObjectId",
+  "departureTime": "07:00",
+  "daysOfWeek": [0, 1, 2, 3, 4, 5, 6],
+  "isActive": true
+}
+```
+
+Days use 0 (Sunday) through 6 (Saturday). The combination of train, route, and departure time is unique.
+
+#### Coach Payload
+
+```json
+{
+  "train": "trainObjectId",
+  "number": "KA-1",
+  "class": "SNIGDHA",
+  "seatCount": 60,
+  "isActive": true
+}
+```
+
+Coach classes: `AC_BERTH`, `AC_SEAT`, `SNIGDHA`, `F_BERTH`, `F_SEAT`, `SHOVAN`, `SHULOV`.
+
+Creating a coach generates its numbered seats. Reducing the seat count removes the highest-numbered generated seats.
+
+#### Seat Payload
+
+```json
+{
+  "coach": "coachObjectId",
+  "number": "61",
+  "isActive": true
+}
+```
+
+#### Fare Payload
+
+```json
+{
+  "route": "routeObjectId",
+  "class": "SNIGDHA",
+  "amount": 450,
+  "currency": "BDT",
+  "isActive": true
+}
+```
+
+A fare is unique per route and class.
+
+List responses return `{ "status": "ok", "data": [...] }`. Single-record responses return the record under `data`. Validation errors use `400 VALIDATION_ERROR`; duplicate unique values use `409 DUPLICATE_RESOURCE`; records referenced by other records cannot be deleted and return `409` with a descriptive code.
+
+### 11.3 Get Audit Logs
 
 ```http
 GET /api/v1/admin/audit-logs
@@ -751,7 +875,9 @@ GET /api/v1/admin/audit-logs
 
 **Access:** SUPER_ADMIN
 
-### 11.7 Get Reports
+Returns the latest 200 administrative actions, including the actor, action, resource, summary, request identifier, and timestamp.
+
+### 11.4 Get Reports
 
 ```http
 GET /api/v1/admin/reports
@@ -759,7 +885,7 @@ GET /api/v1/admin/reports
 
 **Access:** ADMIN, SUPER_ADMIN
 
-Reports must use verified application records and clearly distinguish pending or unreconciled transactions.
+Reports must use verified application records and clearly distinguish pending or unreconciled transactions. The current implementation returns counts for users, stations, trains, routes, schedules, coaches, seats, and fares.
 
 ---
 

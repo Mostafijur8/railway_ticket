@@ -1,7 +1,7 @@
 ﻿# Project Work Status
 
-**Last reviewed:** December 3, 2026  
-**Status:** Frontend/backend foundations and passenger authentication are implemented; auth runtime verification, admin provisioning, and booking features remain.
+**Last reviewed:** December 5, 2026  
+**Status:** Frontend/backend foundations, passenger authentication, admin access, and railway master-data management are implemented; booking, payment, and ticket features remain.
 
 > This status is based on the files currently present in the project folder. A local MongoDB connection example is configured, but the MongoDB service itself still needs to be installed or started. Update this checklist as implementation progresses.
 
@@ -17,21 +17,23 @@
 - [x] Started local MongoDB and verified the API health endpoint reports `database: connected`.
 - [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
 - [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
+- [x] Verified passenger registration, sign-in, session lookup, and sign-out against the local database through the Next.js auth proxy.
+- [x] Implemented admin authorization, the management dashboard, account status/role controls, and administrative audit logging.
+- [x] Implemented admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares, including automatic seat generation and referential-integrity checks.
 
 ## Remaining
 
 ### Foundation
 
 - [ ] Build the passenger and admin frontend features in the prepared `client/` structure.
-- [ ] Implement backend feature modules in the prepared `server/` structure.
-- [ ] Verify registration, login, current-user lookup, and logout against the local database.
+- [ ] Implement remaining backend feature modules in the prepared `server/` structure.
 
 ### Accounts and administration
 
-- [ ] Verify the one-time Super Admin provisioning command against the local database; public registration creates passenger accounts only.
+- [x] Verify the one-time Super Admin provisioning command against the local database; public registration creates passenger accounts only.
 - [ ] Add password reset and optional refresh-token/session renewal.
-- [ ] Build admin access and the management dashboard.
-- [ ] Implement admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares.
+- [x] Build admin access and the management dashboard.
+- [x] Implement admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares.
 
 ### Passenger booking
 
@@ -44,7 +46,7 @@
 
 - [ ] Add a clearly labeled demo/sandbox payment flow.
 - [ ] Select and approve a real payment provider before implementing production payments.
-- [ ] Add admin booking reports and operational audit logging.
+- [ ] Add admin booking and payment reports; extend audit logging to booking and payment actions.
 
 ### Quality and release
 
@@ -55,6 +57,9 @@
 ## Notes
 
 - The first-admin command is `cd server` then `npm run provision:super-admin -- <registered-email>`. It requires typing the same email to confirm, only promotes an active passenger, and permanently claims the first-admin bootstrap lock after success. Run it only after the target account has been registered.
+- Admin pages require an account with the `ADMIN` or `SUPER_ADMIN` role. Railway master-data records are created and maintained at `/admin/stations`, `/admin/trains`, `/admin/routes`, `/admin/schedules`, `/admin/coaches`, `/admin/seats`, and `/admin/fares`.
+- Creating a coach generates its numbered seats. Seat counts can be adjusted later, and the highest-numbered generated seats are removed when capacity is reduced.
+- Administrative master-data changes are recorded in `auditLogs` and can be reviewed at `/admin/audit-logs` by a Super Admin.
 - “Completed” above means documentation or workspace setup is present; it does not mean the application features have been implemented.
 - No official Bangladesh Railway API or data source is part of the current project direction.
 - Keep this file current by checking off work only after it is implemented and verified.
