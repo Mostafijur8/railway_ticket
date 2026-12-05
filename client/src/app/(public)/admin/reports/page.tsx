@@ -18,6 +18,12 @@ type Report = {
   totalCoaches: number;
   totalSeats: number;
   totalFares: number;
+  totalBookings: number;
+  confirmedBookings: number;
+  cancelledBookings: number;
+  successfulPayments: number;
+  totalRefunds: number;
+  refundedAmount: number;
   generatedAt: string;
 };
 
@@ -36,6 +42,12 @@ const rows: Array<{ key: keyof Report; label: string }> = [
   { key: 'totalCoaches', label: 'Coaches' },
   { key: 'totalSeats', label: 'Seats' },
   { key: 'totalFares', label: 'Fare records' },
+  { key: 'totalBookings', label: 'Bookings' },
+  { key: 'confirmedBookings', label: 'Confirmed bookings' },
+  { key: 'cancelledBookings', label: 'Cancelled bookings' },
+  { key: 'successfulPayments', label: 'Successful demo payments' },
+  { key: 'totalRefunds', label: 'Completed demo refunds' },
+  { key: 'refundedAmount', label: 'Demo amount refunded (BDT)' },
 ];
 
 export default async function AdminReportsPage() {

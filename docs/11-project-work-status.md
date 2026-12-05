@@ -1,9 +1,9 @@
 ﻿# Project Work Status
 
 **Last reviewed:** December 5, 2026  
-**Status:** Frontend/backend foundations, passenger authentication, admin access, and railway master-data management are implemented; booking, payment, and ticket features remain.
+**Status:** Master data, passenger accounts, search, segment availability, atomic seat holds, bookings, demo payment, application-issued tickets, booking history, cancellation/refund, and admin booking/payment views are implemented and smoke-tested. Real payment-provider integration and production hardening remain.
 
-> This status is based on the files currently present in the project folder. A local MongoDB connection example is configured, but the MongoDB service itself still needs to be installed or started. Update this checklist as implementation progresses.
+> This status is based on the files currently present in the project folder. The application database is authoritative for railway master data, seat inventory, bookings, and tickets. This application does not use Bangladesh Railway APIs and does not issue official Bangladesh Railway tickets.
 
 ## Completed
 
@@ -11,56 +11,56 @@
 - [x] Recorded the project direction: application-managed railway data and booking lifecycle; app-issued tickets are not official railway tickets.
 - [x] Set the initial development sequence and clarified that real payment integration is optional until a provider is selected and approved.
 - [x] Renamed documentation files to use the `.md` extension.
-- [x] Initialized the Next.js + TypeScript frontend in `client/` and preserved the planned route/module folders.
-- [x] Initialized the Express + TypeScript backend in `server/` with MongoDB connection configuration and a health endpoint.
-- [x] Added a local MongoDB environment example, reusable Zod request validation, and centralized API error responses.
-- [x] Started local MongoDB and verified the API health endpoint reports `database: connected`.
+- [x] Initialized the Next.js + TypeScript frontend in `client/` and the Express + TypeScript backend in `server/`.
+- [x] Configured MongoDB, environment validation, request validation, centralized API errors, request logging, and a health endpoint.
 - [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
 - [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
-- [x] Verified passenger registration, sign-in, session lookup, and sign-out against the local database through the Next.js auth proxy.
-- [x] Redirect new accounts to the home page after sign-up and show the signed-in avatar, profile link, and sign-out control in the navigation.
 - [x] Implemented admin authorization, the management dashboard, account status/role controls, and administrative audit logging.
 - [x] Implemented admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares, including automatic seat generation and referential-integrity checks.
+- [x] Implemented public station search, train/schedule search, schedule details, segment availability, and prorated fares from application-managed data.
+- [x] Implemented concurrency-safe route-segment seat holds using atomic per-seat occupancy updates.
+- [x] Implemented booking creation with a 15-minute seat hold and per-user idempotency keys.
+- [x] Implemented booking details, booking history, and saved-passenger management.
+- [x] Implemented a clearly labeled demo payment flow with initiation, confirmation, failure, and verification endpoints.
+- [x] Implemented application-issued tickets created only after a verifiied demo payment.
+- [x] Implemented cancellation before departure, seat release, ticket cancellation, and immediate full demo refunds.
+- [x] Added admin list views for bookings, payments, cancellations, and refunds, plus booking/payment counts in reports.
+- [x] Extended audit logging to booking and payment actions.
+- [x] Added passenger and admin UI for search results, class/seat selection, passenger entry, checkout, ticket viewing, cancellation, saved passengers, and the demo payment flow.
+- [x] Passed a live end-to-end smoke test against the configured MongoDB database covering search, fare proration, concurrent holds, segment seat reuse, booking, demo payment, ticket issuance, booking history, cancellation, and refund. Temporary test records were removed afterward.
+- [x] Verified `server` TypeScript compilation and the production `client` build.
 
 ## Remaining
 
-### Foundation
-
-- [ ] Build the passenger and admin frontend features in the prepared `client/` structure.
-- [ ] Implement remaining backend feature modules in the prepared `server/` structure.
-
 ### Accounts and administration
 
-- [x] Verify the one-time Super Admin provisioning command against the local database; public registration creates passenger accounts only.
 - [ ] Add password reset and optional refresh-token/session renewal.
-- [x] Build admin access and the management dashboard.
-- [x] Implement admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares.
-
-### Passenger booking
-
-- [ ] Build train search and schedule results using application-managed data.
-- [ ] Implement route-segment seat availability and concurrency-safe seat holds.
-- [ ] Implement passenger details, booking lifecycle, and application-issued ticket confirmations.
-- [ ] Add passenger booking history and the agreed cancellation/refund workflows.
+- [ ] Add richer admin detail/edit actions for booking, payment, cancellation, and refund records.
 
 ### Payments and operations
 
-- [ ] Add a clearly labeled demo/sandbox payment flow.
 - [ ] Select and approve a real payment provider before implementing production payments.
-- [ ] Add admin booking and payment reports; extend audit logging to booking and payment actions.
+- [ ] Replace the demo provider with verified provider callbacks and reconciliation for real transactions.
+- [ ] Add operational monitoring, job scheduling, and alerting for seat-hold expiry and payment reconciliation.
+- [ ] Document and implement the final real-payment refund policy.
 
 ### Quality and release
 
-- [ ] Complete unit, integration, end-to-end, security, and responsive-interface verification.
+- [ ] Add automated unit, integration, and end-to-end tests to the repository; the completed smoke test was executed as a temporary external script.
+- [ ] Complete security, accessibility, and responsive-interface verification.
 - [ ] Prepare staging and production configuration, HTTPS, backups, monitoring, and rollback procedures.
 - [ ] Complete deployment and production readiness review.
 
 ## Notes
 
-- The first-admin command is `cd server` then `npm run provision:super-admin -- <registered-email>`. It requires typing the same email to confirm, only promotes an active passenger, and permanently claims the first-admin bootstrap lock after success. Run it only after the target account has been registered.
-- Admin pages require an account with the `ADMIN` or `SUPER_ADMIN` role. Railway master-data records are created and maintained at `/admin/stations`, `/admin/trains`, `/admin/routes`, `/admin/schedules`, `/admin/coaches`, `/admin/seats`, and `/admin/fares`.
+- The first-admin command is `cd server` then `npm run provision:super-admin -- <registered-email>`. It requires typing the same email to confirm, only promotes an active passenger, and permanently claims the first-admin bootstrap lock after success.
+- Admin pages require an account with the `ADMIN` or `SUPER_ADMIN` role. Master data is maintained at `/admin/stations`, `/admin/trains`, `/admin/routes`, `/admin/schedules`, `/admin/coaches`, `/admin/seats`, and `/admin/fares`.
 - Creating a coach generates its numbered seats. Seat counts can be adjusted later, and the highest-numbered generated seats are removed when capacity is reduced.
-- Administrative master-data changes are recorded in `auditLogs` and can be reviewed at `/admin/audit-logs` by a Super Admin.
-- “Completed” above means documentation or workspace setup is present; it does not mean the application features have been implemented.
-- No official Bangladesh Railway API or data source is part of the current project direction.
+- Seat availability is calculated per route segment. A seat can be sold for non-overlapping segments of the same schedule and date.
+- Fares are prorated from the admin-configured route/class fare by travelled distance and rounded to the nearest whole BDT amount.
+- A booking starts as `PENDING` with a 15-minute seat hold. Demo payment confirmation changes it to `CONFIRMED`, sets payment status to `PAID`, locks the held segments, and issues exactly one application ticket.
+- Cancellation is allowed for confirmed bookings before scheduled departure. Seats are released, the ticket is marked cancelled, and demo payments are refunded in full immediately. Real payment refunds are not implemented.
+- Demo payments are explicitly labeled in the API and UI. No real money moves, and no official railway ticket is created.
+- “Completed” above means the feature is implemented and, where noted, verified against the configured database. It does not imply production readiness.
+- No official Bangladesh Railway API or data source is part of the project direction.
 - Keep this file current by checking off work only after it is implemented and verified.

@@ -1,42 +1,184 @@
 import Link from 'next/link';
-import { ArrowLeft, CreditCard, LockKeyhole, ReceiptText } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clock3, CreditCard, LockKeyhole, ReceiptText, TicketCheck, Users } from 'lucide-react';
 import { AppPage, EmptyState } from '@/components/app-page';
 import { Button } from '@/components/ui/button';
+import { CancelBookingButton } from '@/components/cancel-booking-button';
+import { DemoPaymentPanel } from '@/components/demo-payment-panel';
 import { getServerApi } from '@/lib/server-api';
 
+type JourneyPassenger = {
+  name: string;
+  age: number;
+  gender?: string;
+  seatNumber?: string;
+  coachNumber?: string;
+  class?: string;
+};
+
+type PaymentRecord = {
+  id?: string;
+  paymentReference?: string;
+  status?: string;
+  amount?: number;
+  currency?: string;
+  provider?: string;
+  createdAt?: string;
+};
+
+type CancellationRecord = {
+  cancellationReference?: string;
+  status?: string;
+  refundAmount?: number;
+  reason?: string;
+};
+
 type CheckoutBooking = {
+  id?: string;
   bookingReference?: string;
   status?: string;
   paymentStatus?: string;
   totalAmount?: number;
   currency?: string;
   trainName?: string;
+  trainNumber?: string;
   journeyDate?: string;
   fromStationName?: string;
   toStationName?: string;
+  departureTime?: string;
+  arrivalTime?: string;
+  travelClass?: string;
+  passengerCount?: number;
+  passengers?: JourneyPassenger[];
+  expiresAt?: string;
+  payments?: PaymentRecord[];
+  ticketId?: string | null;
+  ticket?: { id?: string; ticketReference?: string; status?: string };
+  cancellation?: CancellationRecord | null;
 };
 
 export default async function CheckoutPage({ params }: PageProps<'/checkout/[bookingId]'>) {
   const { bookingId } = await params;
   const result = await getServerApi<CheckoutBooking>(`bookings/${bookingId}`);
+  const booking = result.data;
+  const pendingPayment = booking?.payments?.find((payment) =>
+    ['INITIATED', 'PENDING', 'PROCESSING'].includes(payment.status ?? ''),
+  );
+  const ticketId = booking?.ticketId ?? booking?.ticket?.id ?? null;
+
   return (
-    <AppPage eyebrow="PAYMENT" title="Review your payment" description="Payment options appear only when a provider is configured for this service.">
+    <AppPage eyebrow="BOOKING CHECKOUT" title="Review and pay" description="Your seats are held temporarily while the demo payment is completed.">
       {result.status === 401 ? (
         <EmptyState title="Sign in to continue" detail="Booking and payment details are private to your account." actionHref={`/login?next=${encodeURIComponent(`/checkout/${bookingId}`)}`} actionLabel="Sign in" />
       ) : result.unavailable ? (
         <EmptyState unavailable title="Booking details are unavailable" detail="We could not load verified booking information. No payment has been started." actionHref="/my-bookings" actionLabel="My bookings" />
-      ) : !result.data ? (
+      ) : !booking ? (
         <EmptyState title="Booking not found" detail="This booking reference could not be found for your account." actionHref="/my-bookings" actionLabel="My bookings" />
       ) : (
         <div className="checkout-layout">
           <section className="detail-card">
-            <div className="detail-card-heading"><span className="detail-icon"><ReceiptText size={20} /></span><div><h2>{result.data.bookingReference || 'Booking review'}</h2><p>{result.data.status || 'Status unavailable'}</p></div></div>
-            <div className="checkout-route"><strong>{result.data.fromStationName || 'Origin'} <span>→</span> {result.data.toStationName || 'Destination'}</strong><small>{result.data.trainName || 'Train information unavailable'} · {result.data.journeyDate || 'Date unavailable'}</small></div>
-            <div className="checkout-total"><span>Total payable</span><strong>{typeof result.data.totalAmount === 'number' ? `${result.data.currency || 'BDT'} ${result.data.totalAmount.toLocaleString()}` : 'Awaiting verified fare'}</strong></div>
+            <div className="detail-card-heading">
+              <span className="detail-icon"><ReceiptText size={20} /></span>
+              <div><h2>{booking.bookingReference || 'Booking review'}</h2><p>{booking.trainName || 'Train information unavailable'}{booking.trainNumber ? ` · Train ${booking.trainNumber}` : ''}</p></div>
+              <span className={`status-pill status-${(booking.status || 'pending').toLowerCase()}`}>{booking.status || 'PENDING'}</span>
+            </div>
+
+            <div className="checkout-route">
+              <strong>{booking.fromStationName || 'Origin'} <span>→</span> {booking.toStationName || 'Destination'}</strong>
+              <small><CalendarDays size={14} /> {booking.journeyDate || 'Date unavailable'} · {booking.departureTime || '—'} → {booking.arrivalTime || '—'} · {formatClass(booking.travelClass)}</small>
+            </div>
+
+            <div className="checkout-facts">
+              <div><small>Passengers</small><strong><Users size={14} />{booking.passengerCount ?? booking.passengers?.length ?? 0}</strong></div>
+              <div><small>Payment status</small><strong>{formatLabel(booking.paymentStatus)}</strong></div>
+              {booking.status === 'PENDING' && booking.expiresAt && <div><small>Seat hold expires</small><strong><Clock3 size={14} />{formatDateTime(booking.expiresAt)}</strong></div>}
+            </div>
+
+            <h3 className="checkout-section-title">Passengers and seats</h3>
+            {booking.passengers?.length ? (
+              <div className="checkout-passenger-list">
+                {booking.passengers.map((passenger, index) => (
+                  <article key={`${passenger.name}-${index}`}>
+                    <span className="passenger-index">{index + 1}</span>
+                    <div><strong>{passenger.name}</strong><small>{passenger.age} years · {formatLabel(passenger.gender)}</small></div>
+                    <span className="seat-chip">{passenger.coachNumber ? `Coach ${passenger.coachNumber} · ` : ''}Seat {passenger.seatNumber || '—'}</span>
+                    <span className="class-chip">{formatClass(passenger.class || booking.travelClass)}</span>
+                  </article>
+                ))}
+              </div>
+            ) : <p className="detail-note">Passenger details were not returned for this booking.</p>}
+
+            <div className="checkout-total"><span>Total payable</span><strong>{typeof booking.totalAmount === 'number' ? `${booking.currency || 'BDT'} ${booking.totalAmount.toLocaleString()}` : 'Awaiting verified fare'}</strong></div>
+
+            {booking.payments?.length ? (
+              <div className="payment-history">
+                <h3 className="checkout-section-title">Payment attempts</h3>
+                {booking.payments.map((payment, index) => (
+                  <div className="payment-history-row" key={payment.id ?? index}>
+                    <span><CreditCard size={14} />{payment.paymentReference || 'Payment'}</span>
+                    <span>{payment.amount === undefined ? '—' : `${payment.currency || 'BDT'} ${payment.amount.toLocaleString()}`}</span>
+                    <span className={`status-pill status-${(payment.status || 'pending').toLowerCase()}`}>{payment.status || 'PENDING'}</span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+
+            {booking.cancellation && (
+              <div className="cancellation-summary">
+                <h3 className="checkout-section-title">Cancellation</h3>
+                <p>{booking.cancellation.cancellationReference || 'Cancellation recorded'} · {formatLabel(booking.cancellation.status)}</p>
+                <p>Refund: {typeof booking.cancellation.refundAmount === 'number' ? `${booking.currency || 'BDT'} ${booking.cancellation.refundAmount.toLocaleString()}` : 'Not available'}</p>
+                <small>Demo payment refunds are processed immediately by this application.</small>
+              </div>
+            )}
+
+            <p className="detail-note"><LockKeyhole size={13} /> This application manages its own bookings and issues its own tickets. It is not an official Bangladesh Railway ticketing system.</p>
           </section>
-          <aside className="payment-provider-card"><span className="detail-icon"><CreditCard size={20} /></span><h2>Payment provider unavailable</h2><p>No payment provider is currently enabled. This booking will not be marked paid or confirmed here.</p><div className="payment-security"><LockKeyhole size={14} /> Payment credentials stay with the provider</div><Button asChild variant="outline"><Link href="/my-bookings"><ArrowLeft size={15} /> Return to bookings</Link></Button></aside>
+
+          <div className="checkout-side">
+            {booking.status === 'CONFIRMED' ? (
+              <aside className="payment-provider-card">
+                <span className="detail-icon"><TicketCheck size={20} /></span>
+                <span className="section-kicker">PAYMENT VERIFIED</span>
+                <h2>Your ticket has been issued</h2>
+                <p>This booking is confirmed. Open the application ticket for passenger and seat details.</p>
+                <div className="payment-security"><LockKeyhole size={14} /> Application-issued ticket</div>
+                {ticketId ? <Button asChild variant="green"><Link href={`/tickets/${encodeURIComponent(ticketId)}`}>Open ticket</Link></Button> : null}
+                <CancelBookingButton bookingId={bookingId} />
+              </aside>
+            ) : (
+              <DemoPaymentPanel
+                bookingId={bookingId}
+                status={booking.status || 'PENDING'}
+                amount={booking.totalAmount ?? 0}
+                currency={booking.currency || 'BDT'}
+                paymentId={pendingPayment?.id ?? null}
+                ticketId={ticketId}
+              />
+            )}
+            <Button asChild variant="outline"><Link href="/my-bookings"><ArrowLeft size={15} /> My bookings</Link></Button>
+          </div>
         </div>
       )}
     </AppPage>
   );
+}
+
+function formatLabel(value: string | undefined): string {
+  if (!value) return 'Not available';
+  return value.replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function formatClass(value: string | undefined): string {
+  if (!value) return 'Class unavailable';
+  return formatLabel(value);
+}
+
+function formatDateTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'Not available';
+  return new Intl.DateTimeFormat('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Dhaka',
+  }).format(date);
 }

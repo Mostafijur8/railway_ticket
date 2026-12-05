@@ -30,6 +30,8 @@ Actual Railway API endpoints, request formats, authentication requirements, and 
 
 All request and response examples in this document are illustrative internal API contracts.
 
+> **Implementation notice (December 5, 2026):** Sections 5–10 below preserve the original proposal and contain superseded references to official Railway data. The implemented application-managed search, booking, demo payment, ticket, cancellation, and refund contract is documented in **Section 22**. Where this document conflicts with Section 22, Section 22 is authoritative.
+
 ---
 
 ## 2. API Standards
@@ -260,7 +262,9 @@ Request:
 
 ## 5. Railway Search API
 
-These endpoints belong to our backend. The backend will communicate with the authorized Bangladesh Railway integration where supported.
+> **Superseded:** The implemented search endpoints read application-managed data and are documented in Section 22.1. No Bangladesh Railway integration is used.
+
+The original proposal below described a future authorized-railway integration.
 
 ### 5.1 Get Stations
 
@@ -371,6 +375,8 @@ Fare values must be obtained from an authorized railway source.
 
 ## 6. Booking API
 
+> **Superseded:** The implemented booking contract uses `scheduleId`, atomic segment seat holds, and a 15-minute demo-payment window. See Section 22.2.
+
 ### 6.1 Create Booking
 
 ```http
@@ -461,6 +467,8 @@ This endpoint checks an uncertain booking state against the official railway sou
 
 ## 7. Passenger API
 
+> **Implementation note:** Saved passengers are stored per authenticated user and are not booking-specific. The implemented endpoints are documented in Section 22.2.
+
 ### 7.1 Add Passenger
 
 ```http
@@ -501,7 +509,9 @@ Passenger identity requirements must follow the official Railway rules.
 
 ## 8. Payment API
 
-Supported payment providers:
+> **Superseded:** Only the clearly labeled `DEMO` provider is implemented. Demo initiation, confirmation, failure, and ticket issuance are documented in Section 22.3. Real bKash, Nagad, or SSLCommerz integration remains future work.
+
+The original proposal listed these providers:
 
 - bKash
 - Nagad
@@ -602,6 +612,8 @@ RECONCILIATION_REQUIRED
 
 ## 9. Ticket API
 
+> **Superseded:** Tickets are issued by this application after demo payment verification. They are not official railway tickets. See Section 22.4.
+
 ### 9.1 Get Ticket Details
 
 ```http
@@ -641,7 +653,9 @@ Ticket issuance must depend on official Railway confirmation.
 
 ## 10. Cancellation and Refund API
 
-These endpoints are conditional on official Railway API support and the applicable Railway cancellation/refund policy.
+> **Superseded:** The implemented cancellation policy allows confirmed bookings to be cancelled before departure, releases seats, cancels the application ticket, and immediately completes a full demo refund. See Section 22.5 and [12-booking-payment-policy.md](12-booking-payment-policy.md).
+
+The original proposal below was conditional on official railway support.
 
 ### 10.1 Request Cancellation
 
@@ -1102,6 +1116,385 @@ An OpenAPI/Swagger specification should be maintained as the implementation beco
 | Version | Date | Description |
 |---|---|---|
 | 1.0 | 2026-12-01 | Initial proposed API documentation |
+
+---
+
+## 22. Implemented Application-Managed API Contract (December 5, 2026)
+
+This section describes the API that is actually implemented. It supersedes conflicting material in Sections 5–10. The application database is authoritative; no Bangladesh Railway API is used.
+
+### 22.0 Response envelope and authentication
+
+Success responses:
+
+```json
+{
+  "status": "ok",
+  "data": {}
+}
+```
+
+Error responses:
+
+```json
+{
+  "status": "error",
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Request validation failed",
+    "issues": [
+      { "path": "journeyDate", "message": "Journey date cannot be in the past" }
+    ]
+  }
+}
+```
+
+Protected endpoints use the application session cookie (Better Auth session or the signed `railway_access` cookie). Mutating passenger endpoints also validate the request origin.
+
+### 22.1 Public railway search
+
+#### List stations
+
+```http
+GET /api/v1/railway/stations?search=Dhaka&page=1&limit=20
+```
+
+Returns active stations as `data: [{ id, name, code, city }]`. `limit` is capped at 50.
+
+#### Search services
+
+```http
+GET /api/v1/railway/trains/search?fromStation=SOURCE_ID&toStation=DESTINATION_ID&journeyDate=2026-12-15
+```
+
+Returns one entry per operating schedule. The same train may appear more than once with different schedules.
+
+```json
+{
+  "status": "ok",
+  "data": [
+    {
+      "scheduleId": "SCHEDULE_ID",
+      "trainId": "TRAIN_ID",
+      "trainName": "Subarna Express",
+      "trainNumber": "701",
+      "trainType": "INTERCITY",
+      "routeId": "ROUTE_ID",
+      "routeName": "Dhaka - Chattogram",
+      "routeCode": "DHK-CTG",
+      "fromStation": { "id": "SOURCE_ID", "name": "Dhaka", "code": "DHK" },
+      "toStation": { "id": "DESTINATION_ID", "name": "Chattogram", "code": "CTG" },
+      "journeyDate": "2026-12-15",
+      "departureTime": "07:00",
+      "arrivalTime": "12:30",
+      "departureDayOffset": 0,
+      "arrivalDayOffset": 0,
+      "duration": "5h 30m",
+      "durationMinutes": 330,
+      "distanceKm": 320,
+      "classes": [
+        {
+          "class": "AC_SEAT",
+          "baseFare": 1000,
+          "fare": 1000,
+          "availableSeats": 10,
+          "coachCount": 1,
+          "currency": "BDT",
+          "seats": []
+        }
+      ],
+      "availableClasses": ["AC_SEAT"],
+      "lowestFare": 1000
+    }
+  ]
+}
+```
+
+Rules:
+
+- The journey date must use `YYYY-MM-DD`, cannot be in the past, and the departure time for that date must still be in the future.
+- The stations must be different and must appear in origin-to-destination order on the route.
+- Fares are prorated by travelled distance from the admin-configured route/class fare.
+- `classes` includes configured classes even when sold out; `availableClasses` includes only classes with available seats.
+- Seat candidate arrays may be included for availability views.
+
+#### Schedule details
+
+```http
+GET /api/v1/railway/schedules/:scheduleId?fromStation=SOURCE_ID&toStation=DESTINATION_ID&journeyDate=2026-12-15
+```
+
+Returns the same service fields as search plus `stops`, which lists station, sequence, distance, and arrival/departure offsets.
+
+#### Availability
+
+```http
+GET /api/v1/railway/availability?scheduleId=SCHEDULE_ID&fromStation=SOURCE_ID&toStation=DESTINATION_ID&journeyDate=2026-12-15&classCode=AC_SEAT
+```
+
+Returns:
+
+```json
+{
+  "status": "ok",
+  "data": {
+    "scheduleId": "SCHEDULE_ID",
+    "journeyDate": "2026-12-15",
+    "classes": [
+      {
+        "class": "AC_SEAT",
+        "baseFare": 1000,
+        "fare": 1000,
+        "availableSeats": 10,
+        "coachCount": 1,
+        "currency": "BDT",
+        "seats": [
+          {
+            "seatId": "SEAT_ID",
+            "coachId": "COACH_ID",
+            "coachNumber": "KA-1",
+            "seatNumber": "1",
+            "class": "AC_SEAT"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Availability is calculated for the requested segment. A seat is available when none of the journey's segments has an active hold or confirmed occupancy.
+
+### 22.2 Bookings, history, and saved passengers
+
+#### Create booking
+
+```http
+POST /api/v1/bookings
+Idempotency-Key: 8f04de0a-...
+Content-Type: application/json
+```
+
+**Access:** authenticated `PASSENGER`.
+
+```json
+{
+  "scheduleId": "SCHEDULE_ID",
+  "fromStation": "SOURCE_ID",
+  "toStation": "DESTINATION_ID",
+  "journeyDate": "2026-12-15",
+  "classCode": "AC_SEAT",
+  "passengers": [
+    { "name": "Rahim Ahmed", "age": 25, "gender": "MALE" },
+    { "name": "Karim Ahmed", "age": 22, "gender": "MALE" }
+  ]
+}
+```
+
+- Between 1 and 6 passengers.
+- The header is required and must match `[A-Za-z0-9._:-]{8,120}`.
+- The same user and idempotency key return the existing booking rather than creating another.
+- Seats are allocated atomically per route segment. If all required seats cannot be held, the request fails with `409 SEAT_UNAVAILABLE` and any partial holds are released.
+- The response is `201` with the booking document, `bookingId`, `status: "PENDING"`, `paymentStatus: "PENDING"`, and an `expiresAt` seat-hold deadline 15 minutes in the future.
+
+Booking statuses: `PENDING`, `CONFIRMED`, `FAILED`, `CANCELLED`, `EXPIRED`, `RECONCILIATION_REQUIRED`.
+
+#### List my bookings
+
+```http
+GET /api/v1/bookings/my-bookings?page=1&limit=10&status=CONFIRMED
+```
+
+**Access:** authenticated user. Returns `{ bookings, pagination }`. Each booking includes `ticketId`, `ticketReference`, and `ticketStatus` when a ticket exists. Expired holds are released before listing.
+
+#### Get booking
+
+```http
+GET /api/v1/bookings/:bookingId
+```
+
+**Access:** booking owner or administrator. Returns the booking, its `payments`, `ticket`, `ticketId`, `cancellation`, and `paymentDeadline`.
+
+#### Saved passengers
+
+```http
+GET    /api/v1/passengers
+POST   /api/v1/passengers
+PATCH  /api/v1/passengers/:id
+DELETE /api/v1/passengers/:id
+```
+
+**Access:** authenticated user; records are scoped to the current user.
+
+```json
+{
+  "name": "Rahim Ahmed",
+  "age": 25,
+  "gender": "MALE"
+}
+```
+
+Gender values: `MALE`, `FEMALE`, `OTHER`. Saved passengers do not reserve seats.
+
+### 22.3 Demo payments
+
+The only implemented provider is `DEMO`. No real money moves. API responses include `mode: "DEMO"` and a notice stating that the payment is a demo.
+
+#### Initiate demo payment
+
+```http
+POST /api/v1/payments
+Content-Type: application/json
+```
+
+**Access:** booking owner.
+
+```json
+{
+  "bookingId": "BOOKING_ID"
+}
+```
+
+Returns `201` with `payment`, `paymentId`, `bookingId`, `mode: "DEMO"`, and `notice`. If a pending demo payment already exists for the booking, it is reused. The booking must be `PENDING`.
+
+#### Confirm demo payment
+
+```http
+POST /api/v1/payments/:paymentId/demo/confirm
+```
+
+**Access:** payment owner or administrator.
+
+A successful confirmation:
+
+- verifies the booking has not expired;
+- atomically changes the booking to `CONFIRMED` and payment status to `PAID`;
+- locks the seat occupancy entries;
+- issues one application ticket.
+
+Returns the payment, confirmed booking, `ticket`, and `ticketId`. Retrying after success is safe and returns the existing ticket.
+
+#### Fail demo payment
+
+```http
+POST /api/v1/payments/:paymentId/demo/fail
+Content-Type: application/json
+```
+
+```json
+{ "reason": "Passenger declined the demo payment" }
+```
+
+**Access:** payment owner. The payment becomes `FAILED`; the booking remains `PENDING` until its hold expires, so another demo payment can be attempted.
+
+#### Get payment
+
+```http
+GET /api/v1/payments/:paymentId
+```
+
+**Access:** payment owner or administrator. Returns the payment, related ticket, and demo notice.
+
+Payment statuses: `INITIATED`, `PENDING`, `PROCESSING`, `SUCCESS`, `FAILED`, `CANCELLED`, `REFUNDED`, `RECONCILIATION_REQUIRED`.
+
+### 22.4 Application tickets
+
+```http
+GET /api/v1/tickets/:ticketId
+GET /api/v1/tickets/booking/:bookingId
+```
+
+**Access:** ticket owner or administrator.
+
+A ticket is issued only for a confirmed booking and contains snapshots of train, route, journey date, times, class, passengers, coach/seat assignments, and amount. Ticket statuses: `ISSUED`, `CANCELLED`.
+
+These are application-issued tickets, not official Bangladesh Railway tickets.
+
+### 22.5 Cancellations and refunds
+
+#### Cancel a confirmed booking
+
+```http
+POST /api/v1/cancellations
+Content-Type: application/json
+```
+
+**Access:** booking owner.
+
+```json
+{
+  "bookingId": "BOOKING_ID",
+  "reason": "Journey plan changed"
+}
+```
+
+Rules:
+
+- The booking must be `CONFIRMED`.
+- The scheduled departure must be in the future.
+- The booking becomes `CANCELLED`; seats are released and the ticket becomes `CANCELLED`.
+- A successful demo payment is refunded in full immediately. The booking payment status becomes `REFUNDED`.
+- A cancellation is stored once per booking.
+
+Returns `cancellation`, `refund`, `ticket`, and the policy text.
+
+#### Cancellation history
+
+```http
+GET /api/v1/cancellations/my-cancellations
+GET /api/v1/cancellations/:cancellationId
+```
+
+**Access:** authenticated user; owner or administrator for the detail route.
+
+#### Refund history
+
+```http
+GET /api/v1/refunds/my-refunds
+```
+
+**Access:** authenticated user. Returns the current user's refund records.
+
+### 22.6 Admin booking and payment views
+
+All routes require `ADMIN` or `SUPER_ADMIN`.
+
+| Method | Path | Query | Purpose |
+|---|---|---|---|
+| GET | `/api/v1/admin/bookings` | `q`, `status`, `limit` | List bookings with `passengerName` and `passengerCount` |
+| GET | `/api/v1/admin/bookings/:id` | — | Read one booking |
+| GET | `/api/v1/admin/payments` | `q`, `status`, `limit` | List payment records |
+| GET | `/api/v1/admin/payments/:id` | — | Read one payment |
+| GET | `/api/v1/admin/cancellations` | `q`, `status`, `limit` | List cancellations with related refund |
+| GET | `/api/v1/admin/refunds` | `q`, `status`, `limit` | List refund records |
+
+`/api/v1/admin/reports` now also returns `totalBookings`, `confirmedBookings`, `cancelledBookings`, `successfulPayments`, `totalRefunds`, and `refundedAmount` (BDT).
+
+### 22.7 Relevant error codes
+
+| Code | HTTP status | Meaning |
+|---|---|---|
+| `VALIDATION_ERROR` | 400 | Request validation failed |
+| `INVALID_JOURNEY_DATE` | 400 | Journey date is not `YYYY-MM-DD` |
+| `JOURNEY_DATE_IN_PAST` | 400 | Journey date is before today in Dhaka |
+| `INVALID_SEGMENT` | 400 | Stations are not in route order |
+| `IDEMPOTENCY_KEY_REQUIRED` | 400 | Booking idempotency key missing or invalid |
+| `SCHEDULE_NOT_FOUND` | 404 | Schedule does not exist |
+| `BOOKING_NOT_FOUND` | 404 | Booking does not exist |
+| `PAYMENT_NOT_FOUND` | 404 | Payment does not exist |
+| `TICKET_NOT_FOUND` | 404 | Ticket does not exist |
+| `FORBIDDEN` | 403 | Caller does not own the record |
+| `SEAT_UNAVAILABLE` | 409 | Overlapping seats are already held or sold |
+| `CLASS_NOT_AVAILABLE` | 409 | Class is not configured for the service |
+| `BOOKING_EXPIRED` | 409 | Seat hold expired before payment |
+| `BOOKING_NOT_PAYABLE` | 409 | Booking status does not allow payment |
+| `BOOKING_ALREADY_CONFIRMED` | 409 | Booking is already paid |
+| `PAYMENT_NOT_CONFIRMABLE` | 409 | Payment status cannot be confirmed |
+| `BOOKING_NOT_CANCELLABLE` | 409 | Booking is not confirmed or cannot be cancelled |
+| `DEPARTURE_PASSED` | 409 | Journey has already departed |
+| `LIVE_PAYMENT_NOT_SUPPORTED` | 400 | Only demo payments are implemented |
+
+For full fare, hold, payment, ticket, and cancellation rules, see [12-booking-payment-policy.md](12-booking-payment-policy.md).
 
 ---
 

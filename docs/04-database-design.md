@@ -863,3 +863,137 @@ The final database schema must be aligned with the authorized Railway API docume
 
 This project is an independently operated full-stack railway booking application and will not use Bangladesh Railway API access. The application's own database is authoritative for stations, trains, routes, schedules, coaches, seats, fares, availability, bookings, and app-issued ticket records. Admin users manage railway master data. The application manages seat holds, booking confirmation, cancellation, and refund according to its own documented policies and concurrency controls. A successful payment confirms an application booking only after the app verifies the transaction; a demo payment is never a real payment. App-issued tickets are not Bangladesh Railway tickets. Real payment gateway integration remains optional until a provider is selected and approved. For detailed precedence and implementation order, see [00-project-decisions.md.txt](00-project-decisions.md.txt).
 
+---
+
+## Implemented Schema Update (December 5, 2026)
+
+The earlier sections preserve the initial proposed design. The implemented passenger-booking schema is summarized below and supersedes conflicting references to official railway references.
+
+### Bookings (`bookings`)
+
+Key fields:
+
+- `bookingReference` (unique application reference)
+- `userId` (application user identifier)
+- `idempotencyKey`
+- `schedule`, `train`, `trainName`, `trainNumber`, `trainType`
+- `route`, `routeName`, `routeCode`
+- `fromStation`, `fromStationName`, `fromStationCode`
+- `toStation`, `toStationName`, `toStationCode`
+- `journeyDate` (`YYYY-MM-DD`)
+- `travelClass`
+- `fromSequence`, `toSequence`
+- `departureTime`, `departureDayOffset`, `arrivalTime`, `arrivalDayOffset`, `durationMinutes`
+- `distanceKm`
+- `passengerCount` (1–6)
+- embedded `passengers[]` snapshots with name, age, gender, seat, coach, and class
+- `baseFare`, `farePerPassenger`, `totalAmount`, `currency`
+- `status`, `paymentStatus`
+- `expiresAt` (seat-hold deadline), `confirmedAt`, `cancelledAt`, `failureReason`
+
+Indexes:
+
+- `bookingReference` unique
+- `{ userId, idempotencyKey }` unique
+- `{ userId, createdAt: -1 }`
+- `{ status, createdAt: -1 }`
+- `schedule`, `journeyDate`, `status` lookup indexes
+
+### Seat occupancy (`seatoccupancies`)
+
+One document per schedule, journey date, and seat:
+
+```text
+{
+  schedule,
+  journeyDate,
+  seat,
+  occupiedSegments: [
+    {
+      segment,          // zero-based index between consecutive route stops
+      bookingId,
+      bookingReference,
+      expiresAt         // null = confirmed, Date = temporary hold
+    }
+  ]
+}
+```
+
+Unique index: `{ schedule, journeyDate, seat }`.
+
+Concurrency:
+
+- A hold uses an atomic `findOneAndUpdate` whose filter rejects any active overlapping segment.
+- If the occupancy document does not exist, the operation upserts it.
+- A duplicate-key race is treated as an unavailable seat.
+- Confirmation sets the booking's occupancy entries to `expiresAt: null`.
+- Cancellation and expiry pull the booking's segments out of the occupancy arrays.
+
+No multi-document transaction is required for the seat-hold operation.
+
+### Saved passengers (`savedpassengers`)
+
+- `userId`
+- `name`, `age`, `gender`
+- timestamps
+
+These are reusable account-level passenger details, separate from the embedded snapshots in each booking. The older proposed `passengers` collection (one record per booking) is no longer used.
+
+### Payments (`payments`)
+
+- `paymentReference` unique
+- `transactionReference` unique
+- `booking`, `bookingReference`, `userId`
+- `provider` (`DEMO` implemented; other provider values reserved)
+- `mode` (`DEMO` or `LIVE`)
+- `amount`, `currency` (`BDT`)
+- `status`, `verificationStatus`
+- `providerTransactionId`, `failureReason`
+- `initiatedAt`, `completedAt`
+- timestamps
+
+Indexes: booking, user, status, and creation-time lookups.
+
+### Tickets (`tickets`)
+
+- `ticketReference` unique
+- `booking` unique (one ticket per booking)
+- `bookingReference`, `userId`, `payment`, `paymentReference`
+- `status` (`ISSUED`, `CANCELLED`)
+- train, route, station, journey date/time, class, amount snapshots
+- embedded passenger snapshots with coach and seat
+- `issuedAt`, `cancelledAt`
+- timestamps
+
+### Cancellations (`cancellations`)
+
+- `cancellationReference` unique
+- `booking` unique (one cancellation per booking)
+- `bookingReference`, `ticket`, `userId`
+- `reason`
+- `status` (`REQUESTED`, `PROCESSING`, `APPROVED`, `REJECTED`, `COMPLETED`, `FAILED`)
+- `refundAmount`, `currency`
+- `requestedAt`, `processedAt`
+- timestamps
+
+### Refunds (`refunds`)
+
+- `refundReference` unique
+- `booking`, `bookingReference`
+- `payment` unique
+- `paymentReference`, `cancellation`, `userId`
+- `amount`, `currency`
+- `method` (`DEMO`)
+- `status` (`REQUESTED`, `PROCESSING`, `COMPLETED`, `FAILED`, `REJECTED`)
+- `requestedAt`, `completedAt`
+- timestamps
+
+### Consistency notes
+
+- Payment confirmation and cancellation use atomic conditional booking updates to prevent double transitions.
+- Ticket and cancellation creation are protected by unique indexes.
+- Expiry processing marks stale `PENDING` bookings as `EXPIRED`, releases their seat segments, and cancels unfinished payments.
+- Demo refunds are recorded as completed immediately. Real provider refunds require a future integration and are not represented as completed by this demo.
+
+For the complete operational policy, see [12-booking-payment-policy.md](12-booking-payment-policy.md).
+

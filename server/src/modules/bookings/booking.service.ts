@@ -189,8 +189,8 @@ export async function getBookingForUser(
     ...booking,
     id: booking._id.toString(),
     paymentDeadline: booking.expiresAt,
-    payments,
-    ticket,
+    payments: payments.map((payment) => ({ ...payment, id: payment._id.toString() })),
+    ticket: ticket ? { ...ticket, id: ticket._id.toString() } : null,
     ticketId: ticket?._id.toString() ?? null,
     cancellation,
   } as unknown as Record<string, unknown>;
@@ -214,8 +214,23 @@ export async function listMyBookings(
     Booking.countDocuments(filter),
   ]);
 
+  const tickets = bookings.length
+    ? await Ticket.find({ booking: { $in: bookings.map((booking) => booking._id) } })
+        .select('_id booking ticketReference status')
+        .lean()
+    : [];
+  const ticketByBooking = new Map(tickets.map((ticket) => [ticket.booking.toString(), ticket]));
+
   return {
-    bookings,
+    bookings: bookings.map((booking) => {
+      const ticket = ticketByBooking.get(booking._id.toString());
+      return {
+        ...booking,
+        ticketId: ticket?._id.toString() ?? null,
+        ticketReference: ticket?.ticketReference ?? null,
+        ticketStatus: ticket?.status ?? null,
+      };
+    }),
     pagination: {
       page: options.page,
       limit: options.limit,

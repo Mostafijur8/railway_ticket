@@ -1,5 +1,5 @@
-import { UsersRound } from 'lucide-react';
 import { AppPage, EmptyState } from '@/components/app-page';
+import { SavedPassengersManager } from '@/components/saved-passengers-manager';
 import { getServerApi } from '@/lib/server-api';
 
 type SavedPassenger = { id?: string; _id?: string; name: string; age?: number; gender?: string };
@@ -7,17 +7,15 @@ type SavedPassenger = { id?: string; _id?: string; name: string; age?: number; g
 export default async function SavedPassengersPage() {
   const result = await getServerApi<SavedPassenger[]>('passengers');
   return (
-    <AppPage eyebrow="YOUR ACCOUNT" title="Saved passengers" description="Manage passenger details saved for your future booking requests.">
+    <AppPage eyebrow="YOUR ACCOUNT" title="Saved passengers" description="Manage passenger details saved for future bookings. Saved details do not reserve seats.">
       {result.status === 401 ? (
         <EmptyState title="Sign in to view saved passengers" detail="Saved passenger details are private to your account." actionHref="/login?next=%2Fprofile%2Fpassengers" actionLabel="Sign in" />
       ) : result.unavailable ? (
-        <EmptyState unavailable title="Passenger service is unavailable" detail="The saved passenger service is not connected yet." actionHref="/profile" actionLabel="Back to profile" />
-      ) : !result.data?.length ? (
-        <EmptyState title="No saved passengers" detail="Passengers you save will appear here. You can also enter details for one booking without saving them." actionHref="/profile" actionLabel="Back to profile" />
+        <EmptyState unavailable title="Passenger service is unavailable" detail="The saved passenger service is not connected." actionHref="/profile" actionLabel="Back to profile" />
       ) : (
-        <div className="saved-passenger-list">{result.data.map((passenger, index) => <article className="saved-passenger-card" key={passenger.id ?? passenger._id ?? index}><span><UsersRound size={18} /></span><div><strong>{passenger.name}</strong><small>{[passenger.age && `Age ${passenger.age}`, passenger.gender].filter(Boolean).join(' · ') || 'Passenger details'}</small></div></article>)}</div>
+        <SavedPassengersManager initialPassengers={result.data ?? []} />
       )}
-      <p className="detail-note">Only information required by the configured booking service should be stored here.</p>
+      <p className="detail-note">Only information required for booking is stored. You can also enter passenger details for a single booking without saving them.</p>
     </AppPage>
   );
 }
