@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { LoaderCircle, Plus, Trash2, UsersRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,6 +9,7 @@ import { Input } from '@/components/ui/input';
 type SavedPassenger = { id?: string; _id?: string; name: string; age?: number; gender?: string };
 
 export function SavedPassengersManager({ initialPassengers }: { initialPassengers: SavedPassenger[] }) {
+  const router = useRouter();
   const [passengers, setPassengers] = useState(initialPassengers);
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
@@ -33,7 +35,7 @@ export function SavedPassengersManager({ initialPassengers }: { initialPassenger
       });
       const result = await response.json() as { data?: SavedPassenger; error?: { message?: string } };
       if (response.status === 401) {
-        window.location.assign(`/login?next=${encodeURIComponent('/profile/passengers')}`);
+        router.push(`/login?next=${encodeURIComponent('/profile/passengers')}`);
         return;
       }
       if (!response.ok || !result.data) throw new Error(result.error?.message || 'The passenger could not be saved.');
