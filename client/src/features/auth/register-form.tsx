@@ -141,7 +141,7 @@ export function RegisterForm() {
         password: values.password,
       });
       toast('success', 'Your account was created successfully.');
-      router.push('/profile');
+      router.push('/');
     } catch (error) {
       const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not create your account. Please try again.');
       const serverErrors: FieldErrors = {};

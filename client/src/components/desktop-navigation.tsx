@@ -1,6 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
+'use client';
+
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { NavbarAuth } from '@/components/navbar-auth';
 
 export function DesktopNavigation() {
   return (
@@ -13,8 +14,7 @@ export function DesktopNavigation() {
         <a href="#help">Help</a>
       </nav>
       <div className="header-actions">
-        <Button asChild size="sm" variant="outline"><Link href="/login">Sign in</Link></Button>
-        <Button asChild size="sm"><Link href="/register">Sign up <ArrowUpRight size={15} /></Link></Button>
+        <NavbarAuth />
       </div>
     </div>
   );

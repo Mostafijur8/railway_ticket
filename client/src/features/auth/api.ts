@@ -32,7 +32,7 @@ export async function submitAuth(
         email: payload.email,
         password: payload.password,
         phone: payload.phone,
-        callbackURL: '/profile',
+        callbackURL: '/',
       });
       if (error || !data?.user) throw toAuthApiError(error, 'Could not create your account.');
       return normalizeUser(data.user);

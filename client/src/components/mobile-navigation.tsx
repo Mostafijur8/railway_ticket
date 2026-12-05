@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { NavbarAuth } from '@/components/navbar-auth';
 
 export function MobileNavigation() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +32,7 @@ export function MobileNavigation() {
 
   return (
     <div className="mobile-navigation" ref={navigationRef}>
+      <NavbarAuth layout="compact" />
       <button
         className="mobile-menu-button"
         type="button"
@@ -50,8 +51,7 @@ export function MobileNavigation() {
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#help" onClick={() => setMenuOpen(false)}>Help</a>
           <div className="mobile-auth-actions">
-            <Button asChild size="sm" variant="outline"><Link href="/login">Sign in</Link></Button>
-            <Button asChild size="sm"><Link href="/register">Sign up <ArrowUpRight size={15} /></Link></Button>
+            <NavbarAuth layout="mobile" />
           </div>
         </nav>
       )}

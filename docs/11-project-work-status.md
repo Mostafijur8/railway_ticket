@@ -18,6 +18,7 @@
 - [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
 - [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
 - [x] Verified passenger registration, sign-in, session lookup, and sign-out against the local database through the Next.js auth proxy.
+- [x] Redirect new accounts to the home page after sign-up and show the signed-in avatar, profile link, and sign-out control in the navigation.
 - [x] Implemented admin authorization, the management dashboard, account status/role controls, and administrative audit logging.
 - [x] Implemented admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares, including automatic seat generation and referential-integrity checks.
 
