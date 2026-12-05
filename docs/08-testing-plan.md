@@ -21,8 +21,8 @@ Testing will cover:
 - Backend API functionality.
 - Database operations.
 - Authentication and authorization.
-- Railway API integration.
-- Payment gateway integration.
+- Application-managed railway data and booking workflows.
+- Optional payment-provider integration after a provider is approved.
 - Security.
 - Performance.
 - User experience.
@@ -81,7 +81,7 @@ Components:
 - Staging frontend.
 - Staging backend.
 - Separate staging database.
-- Authorized Railway test integration, if available.
+- Isolated application test data and controlled fixtures.
 - Payment gateway sandbox credentials.
 
 ## 3.3 Production Environment
@@ -170,7 +170,7 @@ Test:
 - Passenger information and booking records.
 - Booking and payment relationship.
 - Booking status updates.
-- Ticket issuance after official confirmation.
+- Application ticket issuance after verified payment.
 
 ## 5.3 Payment Integration
 
@@ -219,17 +219,17 @@ Recommended tools:
 | API-005 | GET `/auth/me` | Valid session | User information returned |
 | API-006 | GET `/auth/me` | No valid session | Unauthorized |
 
-## 6.2 Railway Search API
+## 6.2 Application Railway Data API
 
 | Test ID | Endpoint | Test Scenario | Expected Result |
 |---|---|---|---|
 | API-007 | GET `/railway/stations` | Valid station search | Station data returned |
 | API-008 | GET `/railway/trains/search` | Valid journey search | Train results returned |
-| API-009 | GET `/railway/availability` | Valid availability request | Source response handled |
-| API-010 | GET `/railway/fares` | Valid fare request | Source fare data handled |
-| API-011 | Railway integration | External service timeout | Safe error returned |
+| API-009 | GET `/railway/availability` | Valid availability request | Application seat availability returned |
+| API-010 | GET `/railway/fares` | Valid fare request | Application fare returned |
+| API-011 | Search and availability | Unknown or invalid schedule | Safe validation/not-found response |
 
-These tests must use authorized Railway API access or controlled mock responses.
+These tests must use isolated application test data; the project does not call Bangladesh Railway APIs.
 
 ## 6.3 Booking API
 
@@ -349,7 +349,7 @@ Expected result: Valid search results are displayed from the configured Railway 
 6. Submit booking request.
 7. Verify booking status.
 
-Expected result: Booking request is created and its state reflects the authoritative Railway response.
+Expected result: Booking request and seat hold are created using application-managed schedule and inventory.
 
 ## 8.4 Payment Workflow
 
@@ -371,7 +371,7 @@ Expected result: Payment and booking statuses are updated independently and corr
 4. Verify ticket information.
 5. Print or download if supported.
 
-Expected result: Only an officially confirmed ticket is displayed as issued.
+Expected result: Only an app-issued ticket from a verified payment is displayed; it is not an official Bangladesh Railway ticket.
 
 ---
 
@@ -602,7 +602,7 @@ Existing functionality must continue to work after new changes.
 |---|---|
 | Vitest | Unit testing |
 | React Testing Library | Frontend component testing |
-| Jest | Backend unit testing alternative |
+| Node.js `node:test` | Backend unit tests without an additional dependency |
 | Supertest | Express API testing |
 | Postman | Manual API testing |
 | Newman | Automated Postman collections |
@@ -635,13 +635,11 @@ The project can move toward production release when:
 
 # 18. Open Questions
 
-1. Will official Railway API sandbox access be available?
-2. Which Railway operations can be tested?
-3. Will bKash, Nagad, and SSLCommerz sandbox credentials be provided?
-4. What is the expected peak concurrent user count?
-5. Which browsers and devices are officially supported?
-6. Who will approve User Acceptance Testing?
-7. What performance targets are required for production?
+1. Which real payment provider, if any, will be approved?
+2. What is the expected peak concurrent user count?
+3. Which browsers and devices are officially supported?
+4. Who will approve User Acceptance Testing?
+5. What performance targets are required for production?
 
 ---
 
@@ -659,4 +657,4 @@ The project can move toward production release when:
 
 ## Project Direction Update (December 2, 2026)
 
-This project is an independently operated full-stack railway booking application and will not use Bangladesh Railway API access. The application's own database is authoritative for stations, trains, routes, schedules, coaches, seats, fares, availability, bookings, and app-issued ticket records. Admin users manage railway master data. The application manages seat holds, booking confirmation, cancellation, and refund according to its own documented policies and concurrency controls. A successful payment confirms an application booking only after the app verifies the transaction; a demo payment is never a real payment. App-issued tickets are not Bangladesh Railway tickets. Real payment gateway integration remains optional until a provider is selected and approved. For detailed precedence and implementation order, see [00-project-decisions.md.txt](00-project-decisions.md.txt).
+This project is an independently operated full-stack railway booking application and will not use Bangladesh Railway API access. The application's own database is authoritative for stations, trains, routes, schedules, coaches, seats, fares, availability, bookings, and app-issued ticket records. Admin users manage railway master data. The application manages seat holds, booking confirmation, cancellation, and refund according to its own documented policies and concurrency controls. A successful payment confirms an application booking only after the app verifies the transaction; a demo payment is never a real payment. App-issued tickets are not Bangladesh Railway tickets. Real payment gateway integration remains optional until a provider is selected and approved. For detailed precedence and implementation order, see [00-project-decisions.md](00-project-decisions.md).

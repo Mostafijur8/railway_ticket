@@ -20,7 +20,7 @@ const profileImageSchema = z.string().max(750_000).refine((value) => {
 
 export const registerSchema = z.object({
   fullName: z.string().trim().min(2).max(50),
-  email: z.email().trim().toLowerCase(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   phone: bangladeshPhoneSchema,
   password: passwordSchema,
 });
@@ -32,6 +32,6 @@ export const profileUpdateSchema = z.object({
 });
 
 export const loginSchema = z.object({
-  email: z.email().trim().toLowerCase(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(1),
 });

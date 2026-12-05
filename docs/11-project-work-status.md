@@ -15,6 +15,7 @@
 - [x] Configured MongoDB, environment validation, request validation, centralized API errors, request logging, and a health endpoint.
 - [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
 - [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
+- [x] Implemented profile updates for name, phone, and profile image by URL or resized local upload.
 - [x] Implemented admin authorization, the management dashboard, account status/role controls, and administrative audit logging.
 - [x] Implemented admin CRUD for stations, trains, routes, schedules, coaches, seats, and fares, including automatic seat generation and referential-integrity checks.
 - [x] Implemented public station search, train/schedule search, schedule details, segment availability, and prorated fares from application-managed data.
@@ -22,13 +23,14 @@
 - [x] Implemented booking creation with a 15-minute seat hold and per-user idempotency keys.
 - [x] Implemented booking details, booking history, and saved-passenger management.
 - [x] Implemented a clearly labeled demo payment flow with initiation, confirmation, failure, and verification endpoints.
-- [x] Implemented application-issued tickets created only after a verifiied demo payment.
+- [x] Implemented application-issued tickets created only after a verified demo payment.
 - [x] Implemented cancellation before departure, seat release, ticket cancellation, and immediate full demo refunds.
 - [x] Added admin list views for bookings, payments, cancellations, and refunds, plus booking/payment counts in reports.
 - [x] Extended audit logging to booking and payment actions.
 - [x] Added passenger and admin UI for search results, class/seat selection, passenger entry, checkout, ticket viewing, cancellation, saved passengers, and the demo payment flow.
 - [x] Passed a live end-to-end smoke test against the configured MongoDB database covering search, fare proration, concurrent holds, segment seat reuse, booking, demo payment, ticket issuance, booking history, cancellation, and refund. Temporary test records were removed afterward.
 - [x] Verified `server` TypeScript compilation and the production `client` build.
+- [x] Added dependency-free backend validation tests for registration, profile updates, and payment inputs.
 
 ## Remaining
 
@@ -46,7 +48,7 @@
 
 ### Quality and release
 
-- [ ] Add automated unit, integration, and end-to-end tests to the repository; the completed smoke test was executed as a temporary external script.
+- [ ] Expand automated tests to cover booking/payment services, API/database integration, and end-to-end workflows; the existing live smoke test was executed as a temporary external script.
 - [ ] Complete security, accessibility, and responsive-interface verification.
 - [ ] Prepare staging and production configuration, HTTPS, backups, monitoring, and rollback procedures.
 - [ ] Complete deployment and production readiness review.
@@ -61,6 +63,10 @@
 - A booking starts as `PENDING` with a 15-minute seat hold. Demo payment confirmation changes it to `CONFIRMED`, sets payment status to `PAID`, locks the held segments, and issues exactly one application ticket.
 - Cancellation is allowed for confirmed bookings before scheduled departure. Seats are released, the ticket is marked cancelled, and demo payments are refunded in full immediately. Real payment refunds are not implemented.
 - Demo payments are explicitly labeled in the API and UI. No real money moves, and no official railway ticket is created.
+- The confirmed test database contains application-managed master data, 100 searchable train records (`DMO-101`–`DMO-200`) using Bangladesh passenger-train names with daily test schedules/coaches/400 seats, and a test-only `ADMIN`; no existing records were deleted.
+- Add the searchable demo trains with `cd server` then `npm run seed:demo-trains`; it requires the base `npm run seed:demo` data and is safe to rerun.
+- Set the Bangladesh train names with `cd server` then `npm run seed:bangladesh-train-names`; this changes train display names only, not train codes or test schedules.
+- Backend validation tests run with `cd server` then `npm test`; this command also performs the TypeScript build.
 - “Completed” above means the feature is implemented and, where noted, verified against the configured database. It does not imply production readiness.
 - No official Bangladesh Railway API or data source is part of the project direction.
 - Keep this file current by checking off work only after it is implemented and verified.
