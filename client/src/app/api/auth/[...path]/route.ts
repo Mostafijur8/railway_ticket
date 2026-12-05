@@ -9,23 +9,32 @@ async function proxyAuth(request: NextRequest, context: { params: Promise<{ path
   }
 
   const headers = new Headers();
-  for (const name of ['content-type', 'cookie', 'origin']) {
+  for (const name of ['content-type', 'cookie', 'origin', 'user-agent', 'x-forwarded-for']) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
 
   try {
-    const upstream = await fetch(`${AUTH_BASE_URL}/api/auth/${path.map(encodeURIComponent).join('/')}`, {
-      method: request.method,
-      headers,
-      body: request.method === 'GET' || request.method === 'HEAD' ? undefined : await request.arrayBuffer(),
-      cache: 'no-store',
-    });
+    const upstream = await fetch(
+      `${AUTH_BASE_URL}/api/auth/${path.map(encodeURIComponent).join('/')}${request.nextUrl.search}`,
+      {
+        method: request.method,
+        headers,
+        body: request.method === 'GET' || request.method === 'HEAD' ? undefined : await request.arrayBuffer(),
+        cache: 'no-store',
+      },
+    );
     const responseHeaders = new Headers();
     const contentType = upstream.headers.get('content-type');
-    const setCookie = upstream.headers.get('set-cookie');
     if (contentType) responseHeaders.set('content-type', contentType);
-    if (setCookie) responseHeaders.set('set-cookie', setCookie);
+    const upstreamWithCookies = upstream.headers as Headers & { getSetCookie?: () => string[] };
+    const setCookies = upstreamWithCookies.getSetCookie?.() ?? [];
+    if (setCookies.length > 0) {
+      for (const cookie of setCookies) responseHeaders.append('set-cookie', cookie);
+    } else {
+      const setCookie = upstream.headers.get('set-cookie');
+      if (setCookie) responseHeaders.set('set-cookie', setCookie);
+    }
     return new Response(upstream.body, { status: upstream.status, headers: responseHeaders });
   } catch {
     return Response.json({

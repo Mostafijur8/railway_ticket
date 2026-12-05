@@ -12,11 +12,11 @@ export const betterAuthInstance = betterAuth({
   baseURL: environment.BETTER_AUTH_URL,
   basePath: '/api/auth',
   secret: environment.BETTER_AUTH_SECRET,
-  trustedOrigins: [environment.CLIENT_ORIGIN],
+  trustedOrigins: environment.CLIENT_ORIGINS,
   database: mongodbAdapter(database, { transaction: false }),
   emailAndPassword: {
     enabled: true,
-    minPasswordLength: 1,
+    minPasswordLength: 8,
     maxPasswordLength: 1024,
   },
   user: {
@@ -39,6 +39,13 @@ export const betterAuthInstance = betterAuth({
           }
           if (!phone) {
             throw new APIError('BAD_REQUEST', { message: 'Enter a valid Bangladesh mobile number.' });
+          }
+          const phoneOwner = await database.collection('users').findOne({ phone }, { projection: { _id: 1 } });
+          if (phoneOwner) {
+            throw new APIError('UNPROCESSABLE_ENTITY', {
+              message: 'An account already uses this mobile number.',
+              code: 'PHONE_ALREADY_EXISTS',
+            });
           }
           return { data: { ...user, name: fullName, email: user.email.trim().toLowerCase(), phone, role: 'PASSENGER', status: 'ACTIVE' } };
         },

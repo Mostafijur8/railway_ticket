@@ -26,6 +26,7 @@ type FieldErrors = Partial<Record<FieldName, string>>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^(?:\+?880|0)1[3-9]\d{8}$/;
 const LETTER_PATTERN = /\p{L}/u;
+const MIN_PASSWORD_LENGTH = 8;
 const FIELD_ORDER: FieldName[] = ['fullName', 'email', 'phone', 'password', 'confirmPassword'];
 
 export function RegisterForm() {
@@ -95,6 +96,8 @@ export function RegisterForm() {
 
     if (!values.password) {
       nextErrors.password = 'Create a password for your account.';
+    } else if (values.password.length < MIN_PASSWORD_LENGTH) {
+      nextErrors.password = `Use at least ${MIN_PASSWORD_LENGTH} characters for your password.`;
     }
 
     if (!values.confirmPassword) {
@@ -150,10 +153,18 @@ export function RegisterForm() {
         setErrors((current) => ({ ...current, ...serverErrors }));
         setNotice('');
         toast('error', Object.values(serverErrors).find(Boolean) ?? 'Please check your details.');
-      } else if (apiError.code === 'DUPLICATE_RESOURCE') {
-        setErrors((current) => ({ ...current, email: 'An account already uses this email or mobile number.' }));
+      } else if (
+        apiError.code === 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL'
+        || apiError.code === 'USER_ALREADY_EXISTS'
+        || apiError.code === 'DUPLICATE_RESOURCE'
+      ) {
+        setErrors((current) => ({ ...current, email: 'An account already uses this email address.' }));
         setNotice('');
-        toast('error', 'An account already uses this email or mobile number.');
+        toast('error', 'An account already uses this email address.');
+      } else if (apiError.code === 'PHONE_ALREADY_EXISTS') {
+        setErrors((current) => ({ ...current, phone: 'An account already uses this mobile number.' }));
+        setNotice('');
+        toast('error', 'An account already uses this mobile number.');
       } else {
         setNotice(apiError.message);
         toast('error', apiError.message);
@@ -270,6 +281,7 @@ export function RegisterForm() {
               id={passwordId}
               name="password"
               type={showPassword ? 'text' : 'password'}
+              minLength={MIN_PASSWORD_LENGTH}
               maxLength={1024}
               placeholder="Create a password"
               autoComplete="new-password"

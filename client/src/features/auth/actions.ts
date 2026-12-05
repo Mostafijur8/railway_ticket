@@ -1,6 +1,6 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 
 export type LogoutActionState = {
   signedOut: true;
@@ -10,6 +10,7 @@ export type LogoutActionState = {
 const AUTH_COOKIE_NAMES = [
   'better-auth.session_token',
   '__Secure-better-auth.session_token',
+  'better-auth.dont_remember',
   'railway_access',
   'accessToken',
   'refreshToken',
@@ -19,6 +20,9 @@ const AUTH_COOKIE_NAMES = [
 
 export async function endSession(): Promise<LogoutActionState> {
   const cookieStore = await cookies();
+  const headerStore = await headers();
+  const requestOrigin = headerStore.get('origin')
+    ?? `${headerStore.get('x-forwarded-proto') ?? 'http'}://${headerStore.get('host') ?? 'localhost:3000'}`;
   const token = cookieStore.get('railway_access')?.value;
   const apiBaseUrl = (process.env.RAILWAY_API_URL ?? 'http://localhost:5000/api/v1').replace(/\/$/, '');
   const authBaseUrl = (process.env.BETTER_AUTH_URL ?? 'http://localhost:5000').replace(/\/$/, '');
@@ -29,7 +33,7 @@ export async function endSession(): Promise<LogoutActionState> {
     try {
       const response = await fetch(`${authBaseUrl}/api/auth/sign-out`, {
         method: 'POST',
-        headers: { Cookie: cookieHeader, Origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:3000' },
+        headers: { Cookie: cookieHeader, Origin: requestOrigin },
         cache: 'no-store',
       });
       remoteLogoutFailed = !response.ok && response.status !== 401;

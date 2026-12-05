@@ -15,7 +15,7 @@ export const app = express();
 export default app;
 
 app.use(helmet());
-app.use(cors({ origin: environment.CLIENT_ORIGIN }));
+app.use(cors({ origin: environment.CLIENT_ORIGINS, credentials: true }));
 app.use(
   pinoHttp({
     redact: {

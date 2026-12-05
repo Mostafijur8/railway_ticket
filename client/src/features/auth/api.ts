@@ -23,6 +23,7 @@ export class AuthApiError extends Error {
 export async function submitAuth(
   action: 'login' | 'register',
   payload: Record<string, string>,
+  options: { rememberMe?: boolean } = {},
 ): Promise<AuthUser> {
   try {
     if (action === 'register') {
@@ -40,6 +41,7 @@ export async function submitAuth(
     const { data, error } = await authClient.signIn.email({
       email: payload.email,
       password: payload.password,
+      rememberMe: options.rememberMe ?? true,
       callbackURL: '/profile',
     });
     if (!error && data?.user) return normalizeUser(data.user);
@@ -77,7 +79,8 @@ function toAuthApiError(error: unknown, fallback: string): AuthApiError {
     path: Array.isArray(issue.path) ? issue.path.join('.') : issue.path,
     message: issue.message,
   })) ?? [];
-  return new AuthApiError(detail.message || fallback, detail.code || String(detail.status ?? ''), issues);
+  const code = detail.code === 'INVALID_EMAIL_OR_PASSWORD' ? 'INVALID_CREDENTIALS' : detail.code;
+  return new AuthApiError(detail.message || fallback, code || String(detail.status ?? ''), issues);
 }
 
 export function getFieldError(error: AuthApiError, field: string): string | undefined {

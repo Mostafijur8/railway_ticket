@@ -16,7 +16,7 @@ export async function getServerApi<T>(path: string): Promise<ServerApiResult<T>>
       headers: { Cookie: cookieHeader },
       cache: 'no-store',
     });
-    if (!response.ok) return { data: null, status: response.status, unavailable: response.status >= 500 || response.status === 404 };
+    if (!response.ok) return { data: null, status: response.status, unavailable: response.status >= 500 };
     const result = await response.json() as { data?: T };
     return { data: result.data ?? null, status: response.status, unavailable: false };
   } catch {

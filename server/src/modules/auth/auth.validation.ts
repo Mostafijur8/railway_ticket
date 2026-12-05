@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const passwordSchema = z.string().min(1);
+const passwordSchema = z.string().min(8, 'Password must contain at least 8 characters');
 
 export const registerSchema = z.object({
   fullName: z.string().trim().min(2).max(50),

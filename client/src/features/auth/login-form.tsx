@@ -41,6 +41,7 @@ export function LoginForm() {
     const form = new FormData(event.currentTarget);
     const email = String(form.get('email') ?? '').trim();
     const password = String(form.get('password') ?? '');
+    const rememberMe = form.get('remember') === 'on';
     const nextErrors: FieldErrors = {};
 
     if (!email) {
@@ -70,7 +71,7 @@ export function LoginForm() {
 
     setPending(true);
     try {
-      await submitAuth('login', { email, password });
+      await submitAuth('login', { email, password }, { rememberMe });
       toast('success', 'You are signed in.');
       const requestedPath = new URLSearchParams(window.location.search).get('next');
       const safeNextPath = requestedPath?.startsWith('/') && !requestedPath.startsWith('//') ? requestedPath : '/profile';

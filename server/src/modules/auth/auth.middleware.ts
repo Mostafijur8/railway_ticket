@@ -80,8 +80,8 @@ export function requireRole(...roles: UserRole[]): RequestHandler {
 }
 
 export const requireSameOrigin: RequestHandler = (request, response, next) => {
-  const origin = request.get('origin');
-  if (origin && origin !== environment.CLIENT_ORIGIN) {
+  const origin = request.get('origin')?.replace(/\/$/, '');
+  if (origin && !environment.CLIENT_ORIGINS.includes(origin)) {
     response.status(403).json({ error: 'INVALID_ORIGIN' });
     return;
   }
