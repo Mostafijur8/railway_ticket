@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminUsersPage() { return <AdminResource title="Users" description="Account records and status from the application user service." endpoint="admin/users" columns={[{ key: 'name', label: 'Name' }, { key: 'email', label: 'Email' }, { key: 'phone', label: 'Phone' }, { key: 'role', label: 'Role' }, { key: 'status', label: 'Status' }, { key: 'createdAt', label: 'Registered' }]} />; }

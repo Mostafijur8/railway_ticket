@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Brand } from "@/components/brand";
 
 const profileSections = [
-  { icon: UserRound, title: "Personal information", detail: "Your name and account details" },
-  { icon: UsersRound, title: "Saved passengers", detail: "Keep travel companions ready for your next trip" },
-  { icon: ShieldCheck, title: "Account security", detail: "Password and sign-in settings" },
+  { icon: UserRound, title: "Personal information", detail: "Your name and account details", href: "#profile-access-title", action: "View details" },
+  { icon: UsersRound, title: "Saved passengers", detail: "Keep travel companions ready for your next trip", href: "/profile/passengers", action: "Manage passengers" },
+  { icon: ShieldCheck, title: "Account security", detail: "Password recovery and sign-in settings", href: "/forgot-password", action: "Account recovery" },
 ];
 
 type ProfileUser = { id: string; name: string; email: string; phone: string; role: string };
@@ -67,15 +67,15 @@ export default async function ProfilePage() {
 
         <div className="profile-section-heading"><div><span className="section-kicker">ACCOUNT SETTINGS</span><h2>Everything in its place.</h2></div><span className="profile-private-note"><LockKeyhole size={13} /> Private to your account</span></div>
         <div className="profile-section-list">
-          {profileSections.map(({ icon: Icon, title, detail }) => (
-            <article className="profile-setting-row" key={title} aria-disabled="true">
+          {profileSections.map(({ icon: Icon, title, detail, href, action }) => (
+            <Link className={`profile-setting-row ${user ? '' : 'profile-setting-disabled'}`} href={user ? href : '/login'} key={title}>
               <span className="profile-setting-icon"><Icon size={18} /></span>
               <span className="profile-setting-text"><strong>{title}</strong><small>{detail}</small></span>
-              <span className="profile-setting-lock"><LockKeyhole size={15} /><span>{user ? "Available in a future update" : "Sign in to manage"}</span></span>
-            </article>
+              <span className="profile-setting-lock">{user ? <>{action} <ArrowUpRight size={14} /></> : <><LockKeyhole size={15} /> Sign in to manage</>}</span>
+            </Link>
           ))}
         </div>
-        <p className="profile-footer-note">We only show information saved to your Railway account. Sensitive account changes will be available in a later update.</p>
+        <p className="profile-footer-note">We only show information saved to your Railway account. Password recovery availability depends on the account service.</p>
       </div>
     </main>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 export function MobileNavigation() {
@@ -45,11 +46,12 @@ export function MobileNavigation() {
         <nav className="mobile-nav-menu" id="mobile-navigation-menu" aria-label="Mobile navigation">
           <a className="nav-active" href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#search" onClick={() => setMenuOpen(false)}>Find a train</a>
+          <Link href="/my-bookings" onClick={() => setMenuOpen(false)}>My bookings</Link>
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#help" onClick={() => setMenuOpen(false)}>Help</a>
           <div className="mobile-auth-actions">
-            <Button asChild size="sm" variant="outline"><a href="/login">Sign in</a></Button>
-            <Button asChild size="sm"><a href="/register">Sign up <ArrowUpRight size={15} /></a></Button>
+            <Button asChild size="sm" variant="outline"><Link href="/login">Sign in</Link></Button>
+            <Button asChild size="sm"><Link href="/register">Sign up <ArrowUpRight size={15} /></Link></Button>
           </div>
         </nav>
       )}

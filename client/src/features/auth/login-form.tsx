@@ -36,13 +36,6 @@ export function LoginForm() {
   const [notice, setNotice] = useState('');
   const [pending, setPending] = useState(false);
 
-  function showRecoveryNotice() {
-    setErrors({});
-    const message = 'Password recovery is not available yet. No details were sent.';
-    setNotice(message);
-    toast('info', message);
-  }
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -79,7 +72,9 @@ export function LoginForm() {
     try {
       await submitAuth('login', { email, password });
       toast('success', 'You are signed in.');
-      router.push('/profile');
+      const requestedPath = new URLSearchParams(window.location.search).get('next');
+      const safeNextPath = requestedPath?.startsWith('/') && !requestedPath.startsWith('//') ? requestedPath : '/profile';
+      router.push(safeNextPath);
     } catch (error) {
       const apiError = error instanceof AuthApiError ? error : new AuthApiError('Could not sign in. Please try again.');
       setErrors({ email: getFieldError(apiError, 'email'), password: getFieldError(apiError, 'password') });
@@ -178,9 +173,9 @@ export function LoginForm() {
             </span>
             <span>Keep me signed in</span>
           </label>
-          <button className="auth-forgot" type="button" onClick={showRecoveryNotice}>
+          <Link className="auth-forgot" href="/forgot-password">
             Forgot password?
-          </button>
+          </Link>
         </div>
 
         <button className="auth-submit" type="submit" disabled={pending}>

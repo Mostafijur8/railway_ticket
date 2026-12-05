@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminTrainsPage() { return <AdminResource title="Trains" description="Application-managed train records. Availability and fares must come from configured data." endpoint="admin/trains" columns={[{ key: 'name', label: 'Train' }, { key: 'number', label: 'Train number' }, { key: 'status', label: 'Status' }, { key: 'updatedAt', label: 'Updated' }]} />; }

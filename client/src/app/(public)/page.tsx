@@ -1,12 +1,11 @@
 ﻿'use client';
 
 import { FormEvent, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ArrowDown,
   ArrowUpRight,
   CalendarDays,
-  Compass,
-  MapPin,
   Search,
   Sparkles,
   TicketCheck,
@@ -19,6 +18,7 @@ import { Brand } from '@/components/brand';
 import { DesktopNavigation } from '@/components/desktop-navigation';
 import { MobileNavigation } from '@/components/mobile-navigation';
 import { Input } from '@/components/ui/input';
+import { StationSelect, type StationChoice } from '@/components/station-select';
 import {
   Select,
   SelectContent,
@@ -64,21 +64,24 @@ const features = [
 ];
 
 export default function Home() {
+  const router = useRouter();
   const toast = useToast();
   const [message, setMessage] = useState('');
+  const [fromStation, setFromStation] = useState<StationChoice | null>(null);
+  const [toStation, setToStation] = useState<StationChoice | null>(null);
+  const [fromText, setFromText] = useState('');
+  const [toText, setToText] = useState('');
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const from = String(form.get('from') ?? '').trim();
-    const to = String(form.get('to') ?? '').trim();
     const date = String(form.get('date') ?? '');
 
-    if (!from || !to) {
-      const notice = 'Please enter both your starting point and destination.';
+    if (!fromStation || !toStation) {
+      const notice = 'Choose your starting point and destination from the station list.';
       setMessage(notice);
       toast('error', notice);
-    } else if (from.toLowerCase() === to.toLowerCase()) {
+    } else if (fromStation.id === toStation.id) {
       const notice = 'Choose two different stations for your journey.';
       setMessage(notice);
       toast('error', notice);
@@ -87,9 +90,15 @@ export default function Home() {
       setMessage(notice);
       toast('error', notice);
     } else {
-      const notice = 'Your search details are ready. Train search is not available yet.';
-      setMessage(notice);
-      toast('info', notice);
+      const query = new URLSearchParams({
+        fromStation: fromStation.id,
+        toStation: toStation.id,
+        fromName: fromStation.name,
+        toName: toStation.name,
+        journeyDate: date,
+        passengers: String(form.get('passengers') ?? '1'),
+      });
+      router.push(`/trains?${query.toString()}`);
     }
   }
 
@@ -153,18 +162,7 @@ export default function Home() {
           </span>
         </div>
         <form className="search-form" onSubmit={handleSearch}>
-          <label className="search-field">
-            <MapPin className="field-icon" size={18} />
-            <span className="field-content">
-              <span className="field-label">FROM</span>
-              <Input
-                name="from"
-                placeholder="Starting station"
-                autoComplete="off"
-                aria-label="Starting station"
-              />
-            </span>
-          </label>
+          <div className="search-field"><StationSelect name="fromStation" label="FROM" placeholder="Starting station" value={fromStation} text={fromText} onChange={(station, text) => { setFromStation(station); setFromText(text); }} /></div>
           <button
             className="swap-button"
             type="button"
@@ -172,26 +170,16 @@ export default function Home() {
             onClick={(event) => {
               const form = event.currentTarget.form;
               if (!form) return;
-              const from = form.elements.namedItem('from') as HTMLInputElement;
-              const to = form.elements.namedItem('to') as HTMLInputElement;
-              [from.value, to.value] = [to.value, from.value];
+              setFromStation(toStation);
+              setToStation(fromStation);
+              setFromText(toText);
+              setToText(fromText);
               toast('success', 'Starting point and destination swapped.');
             }}
           >
             <span>⇄</span>
           </button>
-          <label className="search-field">
-            <Compass className="field-icon destination-icon" size={18} />
-            <span className="field-content">
-              <span className="field-label">TO</span>
-              <Input
-                name="to"
-                placeholder="Your destination"
-                autoComplete="off"
-                aria-label="Destination station"
-              />
-            </span>
-          </label>
+          <div className="search-field"><StationSelect name="toStation" label="TO" placeholder="Your destination" value={toStation} text={toText} onChange={(station, text) => { setToStation(station); setToText(text); }} /></div>
           <label className="search-field date-field">
             <CalendarDays className="field-icon" size={17} />
             <span className="field-content">
@@ -227,7 +215,7 @@ export default function Home() {
           <span className="form-message" aria-live="polite">
             {message}
           </span>
-          <span>Flexible plans. Better days.</span>
+          <span>Only verified journey information is shown.</span>
         </div>
       </section>
 

@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminCancellationsPage() { return <AdminResource title="Cancellations" description="Review cancellation requests and their application status." endpoint="admin/cancellations" columns={[{ key: 'cancellationReference', label: 'Reference' }, { key: 'bookingReference', label: 'Booking' }, { key: 'reason', label: 'Reason' }, { key: 'status', label: 'Status' }, { key: 'createdAt', label: 'Requested' }]} />; }

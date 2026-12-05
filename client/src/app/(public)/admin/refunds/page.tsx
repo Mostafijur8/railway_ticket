@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminRefundsPage() { return <AdminResource title="Refunds" description="Refund information returned by the payment and booking services." endpoint="admin/refunds" columns={[{ key: 'refundReference', label: 'Reference' }, { key: 'bookingReference', label: 'Booking' }, { key: 'amount', label: 'Amount' }, { key: 'status', label: 'Status' }, { key: 'createdAt', label: 'Date' }]} />; }

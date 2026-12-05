@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminStationsPage() { return <AdminResource title="Stations" description="Application-managed station records used by search and booking." endpoint="admin/stations" columns={[{ key: 'name', label: 'Station' }, { key: 'code', label: 'Code' }, { key: 'city', label: 'City' }, { key: 'status', label: 'Status' }]} />; }

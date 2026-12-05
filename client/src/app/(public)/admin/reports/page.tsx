@@ -1,0 +1,2 @@
+import { AdminResource } from '@/components/admin-resource';
+export default function AdminReportsPage() { return <AdminResource title="Reports" description="Application totals and operational records returned by the reporting service." endpoint="admin/reports" columns={[{ key: 'reportName', label: 'Report' }, { key: 'period', label: 'Period' }, { key: 'value', label: 'Value' }, { key: 'updatedAt', label: 'Updated' }]} />; }
