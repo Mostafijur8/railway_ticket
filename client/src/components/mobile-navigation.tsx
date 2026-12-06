@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
-import { NavbarAuth } from '@/components/navbar-auth';
+import { NavbarAuth, useAccountRole } from '@/components/navbar-auth';
 
 export function MobileNavigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigationRef = useRef<HTMLDivElement>(null);
+  const { role } = useAccountRole();
+  const isAdministrator = role === 'ADMIN' || role === 'SUPER_ADMIN';
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -48,6 +50,11 @@ export function MobileNavigation() {
           <a className="nav-active" href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#search" onClick={() => setMenuOpen(false)}>Find a train</a>
           <Link href="/my-bookings" onClick={() => setMenuOpen(false)}>My bookings</Link>
+          {isAdministrator && (
+            <Link href="/admin" onClick={() => setMenuOpen(false)}>
+              {role === 'SUPER_ADMIN' ? 'Super Admin panel' : 'Admin panel'}
+            </Link>
+          )}
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
           <a href="#help" onClick={() => setMenuOpen(false)}>Help</a>
           <div className="mobile-auth-actions">

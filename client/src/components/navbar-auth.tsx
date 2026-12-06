@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, LoaderCircle, LogOut } from 'lucide-react';
@@ -12,11 +12,61 @@ type NavbarAuthProps = {
   layout?: 'desktop' | 'mobile' | 'page' | 'compact';
 };
 
+type AccountUser = {
+  id?: string;
+  name?: string;
+  email?: string;
+  role?: string;
+  image?: string | null;
+};
+
+export function useAccountRole(): { role: string | null; user: AccountUser | null; isPending: boolean } {
+  const { data, isPending } = authClient.useSession();
+  const [legacyUser, setLegacyUser] = useState<AccountUser | null>(null);
+  const [legacyPending, setLegacyPending] = useState(true);
+
+  useEffect(() => {
+    if (isPending) return;
+    if (data?.user) {
+      setLegacyPending(false);
+      return;
+    }
+
+    let active = true;
+    setLegacyPending(true);
+    fetch('/api/railway/auth/me', { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const result = await response.json() as { data?: { user?: AccountUser } };
+        return result.data?.user ?? null;
+      })
+      .then((user) => {
+        if (active) setLegacyUser(user);
+      })
+      .catch(() => {
+        if (active) setLegacyUser(null);
+      })
+      .finally(() => {
+        if (active) setLegacyPending(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [data?.user, isPending]);
+
+  const sessionUser = data?.user as AccountUser | undefined;
+  return {
+    role: typeof sessionUser?.role === 'string' ? sessionUser.role : legacyUser?.role ?? null,
+    user: sessionUser ?? legacyUser,
+    isPending: isPending || (!sessionUser && legacyPending),
+  };
+}
+
 export function NavbarAuth({ layout = 'desktop' }: NavbarAuthProps) {
   const router = useRouter();
-  const { data, isPending } = authClient.useSession();
+  const { user, isPending } = useAccountRole();
   const [signingOut, setSigningOut] = useState(false);
-  const user = data?.user;
 
   async function handleSignOut() {
     if (signingOut) return;

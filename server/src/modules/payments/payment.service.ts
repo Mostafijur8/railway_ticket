@@ -21,10 +21,18 @@ export async function initiateDemoPayment(
     throw new ServiceError(403, 'FORBIDDEN', 'You do not have access to this booking');
   }
   if (booking.status === 'CONFIRMED') {
-    throw new ServiceError(409, 'BOOKING_ALREADY_CONFIRMED', 'This booking has already been paid and confirmed');
+    throw new ServiceError(
+      409,
+      'BOOKING_ALREADY_CONFIRMED',
+      'This booking has already been paid and confirmed',
+    );
   }
   if (booking.status !== 'PENDING') {
-    throw new ServiceError(409, 'BOOKING_NOT_PAYABLE', `Bookings with status ${booking.status} cannot be paid`);
+    throw new ServiceError(
+      409,
+      'BOOKING_NOT_PAYABLE',
+      `Bookings with status ${booking.status} cannot be paid`,
+    );
   }
 
   const existing = await Payment.findOne({
@@ -70,7 +78,11 @@ export async function confirmDemoPayment(
     throw new ServiceError(403, 'FORBIDDEN', 'You do not have access to this payment');
   }
   if (payment.mode !== 'DEMO' || payment.provider !== 'DEMO') {
-    throw new ServiceError(400, 'LIVE_PAYMENT_NOT_SUPPORTED', 'Only demo payments can be confirmed in this application');
+    throw new ServiceError(
+      400,
+      'LIVE_PAYMENT_NOT_SUPPORTED',
+      'Only demo payments can be confirmed in this application',
+    );
   }
 
   if (payment.status === 'SUCCESS') {
@@ -86,7 +98,11 @@ export async function confirmDemoPayment(
   }
 
   if (!['INITIATED', 'PENDING', 'PROCESSING'].includes(payment.status)) {
-    throw new ServiceError(409, 'PAYMENT_NOT_CONFIRMABLE', `Payments with status ${payment.status} cannot be confirmed`);
+    throw new ServiceError(
+      409,
+      'PAYMENT_NOT_CONFIRMABLE',
+      `Payments with status ${payment.status} cannot be confirmed`,
+    );
   }
 
   const booking = await Booking.findById(payment.booking);
@@ -121,13 +137,18 @@ export async function confirmDemoPayment(
       payment.failureReason = 'The seat hold expired before payment was confirmed';
       payment.completedAt = new Date();
       await payment.save();
-      throw new ServiceError(409, 'BOOKING_EXPIRED', 'The seat hold expired before payment was confirmed');
+      throw new ServiceError(
+        409,
+        'BOOKING_EXPIRED',
+        'The seat hold expired before payment was confirmed',
+      );
     }
   }
 
   payment.status = 'SUCCESS';
   payment.verificationStatus = 'VERIFIED';
-  payment.providerTransactionId = payment.providerTransactionId || `DEMO-${payment.transactionReference}`;
+  payment.providerTransactionId =
+    payment.providerTransactionId || `DEMO-${payment.transactionReference}`;
   payment.completedAt = new Date();
   payment.failureReason = '';
   await payment.save();
@@ -156,10 +177,18 @@ export async function failDemoPayment(
     throw new ServiceError(403, 'FORBIDDEN', 'You do not have access to this payment');
   }
   if (payment.mode !== 'DEMO') {
-    throw new ServiceError(400, 'LIVE_PAYMENT_NOT_SUPPORTED', 'Only demo payments can be updated here');
+    throw new ServiceError(
+      400,
+      'LIVE_PAYMENT_NOT_SUPPORTED',
+      'Only demo payments can be updated here',
+    );
   }
   if (payment.status === 'SUCCESS') {
-    throw new ServiceError(409, 'PAYMENT_ALREADY_SUCCESSFUL', 'A successful payment cannot be marked as failed');
+    throw new ServiceError(
+      409,
+      'PAYMENT_ALREADY_SUCCESSFUL',
+      'A successful payment cannot be marked as failed',
+    );
   }
   if (!['INITIATED', 'PENDING', 'PROCESSING'].includes(payment.status)) {
     return { payment: payment.toObject(), notice: DEMO_PAYMENT_NOTICE };

@@ -22,16 +22,26 @@ paymentRouter.use(requireSameOrigin, requireAuth);
 paymentRouter.post('/', validateRequest(initiatePaymentSchema), async (request, response) => {
   const { bookingId } = request.body as z.infer<typeof initiatePaymentSchema>;
   const result = await initiateDemoPayment(request.authUser!.id, bookingId);
-  await recordAudit(request, 'CREATE', 'payment', String(result.paymentId ?? ''), 'Initiated a demo payment');
+  await recordAudit(
+    request,
+    'CREATE',
+    'payment',
+    String(result.paymentId ?? ''),
+    'Initiated a demo payment',
+  );
   sendData(response, result, 201);
 });
 
-paymentRouter.get('/:paymentId', validateRequest(paymentParamsSchema, 'params'), async (request, response) => {
-  const { paymentId } = request.params as z.infer<typeof paymentParamsSchema>;
-  const isAdmin = request.authUser!.role === 'ADMIN' || request.authUser!.role === 'SUPER_ADMIN';
-  const payment = await getPaymentForUser(paymentId, request.authUser!.id, isAdmin);
-  sendData(response, payment);
-});
+paymentRouter.get(
+  '/:paymentId',
+  validateRequest(paymentParamsSchema, 'params'),
+  async (request, response) => {
+    const { paymentId } = request.params as z.infer<typeof paymentParamsSchema>;
+    const isAdmin = request.authUser!.role === 'ADMIN' || request.authUser!.role === 'SUPER_ADMIN';
+    const payment = await getPaymentForUser(paymentId, request.authUser!.id, isAdmin);
+    sendData(response, payment);
+  },
+);
 
 paymentRouter.post(
   '/:paymentId/demo/confirm',
@@ -40,7 +50,13 @@ paymentRouter.post(
     const { paymentId } = request.params as z.infer<typeof paymentParamsSchema>;
     const isAdmin = request.authUser!.role === 'ADMIN' || request.authUser!.role === 'SUPER_ADMIN';
     const result = await confirmDemoPayment(request.authUser!.id, paymentId, isAdmin);
-    await recordAudit(request, 'UPDATE', 'payment', paymentId, 'Confirmed a demo payment and issued a ticket');
+    await recordAudit(
+      request,
+      'UPDATE',
+      'payment',
+      paymentId,
+      'Confirmed a demo payment and issued a ticket',
+    );
     sendData(response, result);
   },
 );
