@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, CircleAlert, Compass } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CircleAlert, Compass, House } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { NavbarAuth } from '@/components/navbar-auth';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,7 @@ export function AppPage({
       <header className="app-page-header">
         <Brand href="/" />
         <nav aria-label="Account navigation" className="app-page-nav">
+          <Link className="app-page-home" href="/" aria-label="Go to homepage" title="Home"><House size={16} /></Link>
           <Link href="/my-bookings">My bookings</Link>
           <Link className="app-page-nav-profile" href="/profile">Profile</Link>
           <Link href="/">Find a train</Link>

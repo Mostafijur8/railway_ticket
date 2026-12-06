@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { House } from 'lucide-react';
 import { NavbarAuth, useAccountRole } from '@/components/navbar-auth';
 
 export function DesktopNavigation() {
@@ -10,7 +11,10 @@ export function DesktopNavigation() {
   return (
     <div className="desktop-navigation">
       <nav className="main-nav" aria-label="Main navigation">
-        <a className="nav-active" href="#home">Home</a>
+        <Link className="nav-active nav-home-link" href="/" aria-label="Home">
+          <House size={14} />
+          <span>Home</span>
+        </Link>
         <a href="#search">Find a train</a>
         <a href="/#active-trains">See all active trains</a>
         <Link href="/my-bookings">My bookings</Link>

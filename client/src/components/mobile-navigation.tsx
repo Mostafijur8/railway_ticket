@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { House, LayoutDashboard, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { NavbarAuth, useAccountRole } from '@/components/navbar-auth';
 
@@ -34,7 +34,21 @@ export function MobileNavigation() {
 
   return (
     <div className="mobile-navigation" ref={navigationRef}>
+      <Link className="mobile-home-link" href="/" aria-label="Go to homepage" title="Home">
+        <House size={17} />
+      </Link>
       <NavbarAuth layout="compact" />
+      {isAdministrator && (
+        <Link
+          className="mobile-admin-dashboard"
+          href="/admin"
+          aria-label="Open admin dashboard"
+          title={role === 'SUPER_ADMIN' ? 'Super Admin dashboard' : 'Admin dashboard'}
+        >
+          <LayoutDashboard size={15} />
+          <span>Admin</span>
+        </Link>
+      )}
       <button
         className="mobile-menu-button"
         type="button"
