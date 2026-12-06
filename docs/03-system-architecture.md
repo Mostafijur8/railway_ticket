@@ -309,7 +309,6 @@ server/                              # Backend project
 │   ├── app.ts                       # Express app, routes ও middleware জোড়া
 │   └── server.ts                    # Port-এ server চালু করা
 ├── .env                             # Local secret/config; Git-এ commit করবেন না
-├── .env.example                     # Secret ছাড়া sample variable list
 ├── package.json                     # Backend dependency ও command
 └── tsconfig.json                    # TypeScript configuration
 ```

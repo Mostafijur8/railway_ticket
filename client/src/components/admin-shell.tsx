@@ -25,7 +25,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="admin-shell">
       <aside className="admin-sidebar">
-        <Brand href="/admin" className="admin-brand" />
+        <Brand href="/" className="admin-brand" />
         <span className="admin-sidebar-label">WORKSPACE</span>
         <nav aria-label="Admin navigation">
           {links.map(({ href, label, icon: Icon }) => <Link href={href} key={href}><Icon size={16} /><span>{label}</span></Link>)}

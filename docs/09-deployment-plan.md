@@ -147,16 +147,18 @@ The Next.js frontend can be deployed by connecting the GitHub repository to Verc
 
 ## 4.3 Frontend Environment Variables
 
-Example `.env.local`:
+Client `.env` for local development:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+BETTER_AUTH_URL=http://localhost:5000
+RAILWAY_API_URL=http://localhost:5000/api/v1
 ```
 
-Production example:
+In production, set these values in the hosting provider's environment settings.
 
 ```env
-NEXT_PUBLIC_API_URL=https://api.your-domain.com/api/v1
+BETTER_AUTH_URL=https://api.your-domain.com
+RAILWAY_API_URL=https://api.your-domain.com/api/v1
 ```
 
 Only expose values through `NEXT_PUBLIC_` when they are intentionally public.
@@ -305,40 +307,25 @@ All names and values must be adjusted according to actual integration documentat
 
 ## 7.2 Environment Variable Rules
 
-- Never commit `.env` files.
-- Add `.env` to `.gitignore`.
-- Provide `.env.example` without real secrets.
+- Keep exactly one ignored `.env` file in each app directory: `client/.env` and `server/.env`.
+- Never commit `.env` files or expose server secrets to the browser.
+- Configure production values in the hosting provider rather than adding more env files.
 - Use separate secrets for development and production.
 - Restrict access to production environment variables.
 - Rotate credentials when necessary.
 - Never expose private backend secrets to the browser.
 
-## 7.3 Example `.env.example`
+## 7.3 Server `.env` Variable Reference
 
 ```env
-NODE_ENV=
-PORT=
-
-CLIENT_ORIGIN=
-
-MONGODB_URI=
-
-JWT_SECRET=
-JWT_EXPIRES_IN=
-
-JWT_REFRESH_SECRET=
-JWT_REFRESH_EXPIRES_IN=
-
-RAILWAY_API_BASE_URL=
-RAILWAY_API_KEY=
-
-BKASH_APP_KEY=
-BKASH_APP_SECRET=
-
-NAGAD_MERCHANT_ID=
-
-SSLCOMMERZ_STORE_ID=
-SSLCOMMERZ_STORE_PASSWORD=
+NODE_ENV=development
+PORT=5000
+CLIENT_ORIGIN=http://localhost:3000
+MONGODB_URI=<your-mongodb-connection-string>
+BETTER_AUTH_URL=http://localhost:5000
+JWT_EXPIRES_IN=900
+JWT_SECRET=<random-secret-at-least-32-characters>
+BETTER_AUTH_SECRET=<different-random-secret-at-least-32-characters>
 ```
 
 ---
