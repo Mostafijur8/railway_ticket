@@ -12,6 +12,7 @@ export function DesktopNavigation() {
       <nav className="main-nav" aria-label="Main navigation">
         <a className="nav-active" href="#home">Home</a>
         <a href="#search">Find a train</a>
+        <a href="/#active-trains">See all active trains</a>
         <Link href="/my-bookings">My bookings</Link>
         {isAdministrator && (
           <Link href="/admin" className="nav-admin-link">

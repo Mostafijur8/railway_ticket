@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { validateRequest } from '../../middleware/validate-request.js';
 import { sendData } from '../admin/admin.helpers.js';
 import { Station } from '../stations/station.model.js';
+import { Train } from '../trains/train.model.js';
 import {
   getClassAvailability,
   getScheduleContext,
@@ -38,6 +39,14 @@ railwayRouter.get(
     sendData(response, stations);
   },
 );
+
+railwayRouter.get('/trains/active', async (_request, response) => {
+  const trains = await Train.find({ isActive: true })
+    .sort({ number: 1 })
+    .select('name number type isActive')
+    .lean();
+  sendData(response, trains);
+});
 
 railwayRouter.get(
   '/trains/search',

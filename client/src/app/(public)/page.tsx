@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ArrowDown,
@@ -9,6 +9,7 @@ import {
   Search,
   Sparkles,
   TicketCheck,
+  TrainFront,
   Users,
   WalletCards,
 } from 'lucide-react';
@@ -63,6 +64,19 @@ const features = [
   },
 ];
 
+function formatTrainType(value: string): string {
+  return value.replaceAll('_', ' ').toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+type ActiveTrain = {
+  _id: string;
+  id?: string;
+  name: string;
+  number: string;
+  type: string;
+  isActive: boolean;
+};
+
 export default function Home() {
   const router = useRouter();
   const toast = useToast();
@@ -71,6 +85,31 @@ export default function Home() {
   const [toStation, setToStation] = useState<StationChoice | null>(null);
   const [fromText, setFromText] = useState('');
   const [toText, setToText] = useState('');
+  const [activeTrains, setActiveTrains] = useState<ActiveTrain[]>([]);
+  const [activeTrainsLoading, setActiveTrainsLoading] = useState(true);
+  const [activeTrainsUnavailable, setActiveTrainsUnavailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/railway/trains/active', { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Active train service unavailable');
+        const result = await response.json() as { data?: ActiveTrain[] };
+        return Array.isArray(result.data) ? result.data : [];
+      })
+      .then((trains) => {
+        if (active) setActiveTrains(trains);
+      })
+      .catch(() => {
+        if (active) setActiveTrainsUnavailable(true);
+      })
+      .finally(() => {
+        if (active) setActiveTrainsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -217,6 +256,38 @@ export default function Home() {
           </span>
           <span>Only verified journey information is shown.</span>
         </div>
+      </section>
+
+      <section className="active-trains-section" id="active-trains" aria-labelledby="active-trains-title">
+        <div className="active-trains-heading">
+          <div>
+            <span className="section-kicker">AVAILABLE SERVICES</span>
+            <h2 id="active-trains-title">Active trains</h2>
+          </div>
+          <span>{activeTrainsLoading ? 'Loading trains...' : `${activeTrains.length} active ${activeTrains.length === 1 ? 'train' : 'trains'}`}</span>
+        </div>
+        {activeTrainsLoading ? (
+          <div className="active-trains-grid" aria-live="polite">
+            {[1, 2, 3].map((item) => <article className="active-train-card active-train-card-loading" key={item} />)}
+          </div>
+        ) : activeTrainsUnavailable ? (
+          <div className="active-trains-empty">The active train service is temporarily unavailable.</div>
+        ) : activeTrains.length === 0 ? (
+          <div className="active-trains-empty">No active trains are available right now.</div>
+        ) : (
+          <div className="active-trains-grid">
+            {activeTrains.map((train) => (
+              <article className="active-train-card" key={train.id ?? train._id}>
+                <span className="active-train-icon"><TrainFront size={18} /></span>
+                <div>
+                  <strong>{train.name}</strong>
+                  <small>Train {train.number}</small>
+                </div>
+                <span className="active-train-type">{formatTrainType(train.type)}</span>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="features-section" id="how-it-works">

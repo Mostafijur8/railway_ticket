@@ -49,6 +49,7 @@ export function MobileNavigation() {
         <nav className="mobile-nav-menu" id="mobile-navigation-menu" aria-label="Mobile navigation">
           <a className="nav-active" href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#search" onClick={() => setMenuOpen(false)}>Find a train</a>
+          <a href="/#active-trains" onClick={() => setMenuOpen(false)}>See all active trains</a>
           <Link href="/my-bookings" onClick={() => setMenuOpen(false)}>My bookings</Link>
           {isAdministrator && (
             <Link href="/admin" onClick={() => setMenuOpen(false)}>
