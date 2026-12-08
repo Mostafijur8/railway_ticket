@@ -64,7 +64,13 @@ const numberFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 
 const DAY_LABELS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 function emptyStop(sequence: number): RouteStopDraft {
-  return { station: '', sequence, distanceKm: 0, arrivalOffsetMinutes: 0, departureOffsetMinutes: 0 };
+  return {
+    station: '',
+    sequence,
+    distanceKm: 0,
+    arrivalOffsetMinutes: 0,
+    departureOffsetMinutes: 0,
+  };
 }
 
 function initialValues(fields: AdminField[]): Record<string, unknown> {
@@ -132,9 +138,10 @@ export function AdminCrud({
         next[field.key] = Array.isArray(raw)
           ? (raw as Array<Record<string, unknown>>).map((stop, index) => {
               const station = stop.station;
-              const stationId = station && typeof station === 'object'
-                ? String((station as Record<string, unknown>).id ?? '')
-                : String(station ?? '');
+              const stationId =
+                station && typeof station === 'object'
+                  ? String((station as Record<string, unknown>).id ?? '')
+                  : String(station ?? '');
               return {
                 station: stationId,
                 sequence: Number(stop.sequence ?? index + 1),
@@ -175,7 +182,10 @@ export function AdminCrud({
 
   async function refreshRows() {
     const response = await fetch(`/api/railway/${endpoint}`, { cache: 'no-store' });
-    const result = (await response.json().catch(() => ({}))) as { data?: unknown; error?: { message?: string } };
+    const result = (await response.json().catch(() => ({}))) as {
+      data?: unknown;
+      error?: { message?: string };
+    };
     if (response.ok && Array.isArray(result.data)) {
       setRows(result.data as AdminRow[]);
     }
@@ -244,7 +254,9 @@ export function AdminCrud({
     setError('');
     setNotice('');
     try {
-      const response = await fetch(`/api/railway/${endpoint}/${String(row.id)}`, { method: 'DELETE' });
+      const response = await fetch(`/api/railway/${endpoint}/${String(row.id)}`, {
+        method: 'DELETE',
+      });
       const result = (await response.json().catch(() => ({}))) as { error?: { message?: string } };
       if (!response.ok) {
         setError(result.error?.message ?? 'The record could not be deleted.');
@@ -307,7 +319,10 @@ export function AdminCrud({
     const stops = Array.isArray(values.stops) ? [...(values.stops as RouteStopDraft[])] : [];
     if (stops.length <= 2) return;
     stops.splice(index, 1);
-    setValue('stops', stops.map((stop, position) => ({ ...stop, sequence: position + 1 })));
+    setValue(
+      'stops',
+      stops.map((stop, position) => ({ ...stop, sequence: position + 1 })),
+    );
   }
 
   return (
@@ -317,7 +332,13 @@ export function AdminCrud({
       {readOnly ? (
         <div className="admin-empty-state">
           <LockKeyhole size={22} />
-          <h2>{initialStatus === 401 ? 'Sign in required' : initialStatus === 403 ? 'Admin access required' : `${title} service unavailable`}</h2>
+          <h2>
+            {initialStatus === 401
+              ? 'Sign in required'
+              : initialStatus === 403
+                ? 'Admin access required'
+                : `${title} service unavailable`}
+          </h2>
           <p>
             {initialStatus === 401
               ? 'Sign in with an administrator account to open this workspace.'
@@ -325,7 +346,11 @@ export function AdminCrud({
                 ? 'Your account does not have permission to manage these records.'
                 : 'The backend service for this page is not connected yet. No sample records are shown.'}
           </p>
-          {initialStatus === 401 && <Link href="/login?next=%2Fadmin">Sign in <ArrowUpRight size={14} /></Link>}
+          {initialStatus === 401 && (
+            <Link href="/login?next=%2Fadmin">
+              Sign in <ArrowUpRight size={14} />
+            </Link>
+          )}
         </div>
       ) : (
         <>
@@ -349,7 +374,10 @@ export function AdminCrud({
                 {issues.length > 0 && (
                   <ul>
                     {issues.map((issue, index) => (
-                      <li key={`${issue.path}-${index}`}>{issue.path ? `${issue.path}: ` : ''}{issue.message}</li>
+                      <li key={`${issue.path}-${index}`}>
+                        {issue.path ? `${issue.path}: ` : ''}
+                        {issue.message}
+                      </li>
                     ))}
                   </ul>
                 )}
@@ -362,9 +390,18 @@ export function AdminCrud({
               <div className="admin-form-heading">
                 <div>
                   <span>{editingId ? 'EDIT RECORD' : 'NEW RECORD'}</span>
-                  <h2>{editingId ? `Edit ${title.replace(/s$/, '').toLowerCase()}` : `Create ${title.replace(/s$/, '').toLowerCase()}`}</h2>
+                  <h2>
+                    {editingId
+                      ? `Edit ${title.replace(/s$/, '').toLowerCase()}`
+                      : `Create ${title.replace(/s$/, '').toLowerCase()}`}
+                  </h2>
                 </div>
-                <button type="button" className="admin-icon-button" onClick={closeForm} aria-label="Close form">
+                <button
+                  type="button"
+                  className="admin-icon-button"
+                  onClick={closeForm}
+                  aria-label="Close form"
+                >
                   <X size={16} />
                 </button>
               </div>
@@ -375,7 +412,10 @@ export function AdminCrud({
                     className={`admin-field${field.type === 'stops' || field.type === 'multiselect' ? ' full' : ''}`}
                     key={field.key}
                   >
-                    <label htmlFor={`admin-field-${field.key}`}>{field.label}{field.required ? ' *' : ''}</label>
+                    <label htmlFor={`admin-field-${field.key}`}>
+                      {field.label}
+                      {field.required ? ' *' : ''}
+                    </label>
                     {field.type === 'select' || field.type === 'boolean' ? (
                       <select
                         id={`admin-field-${field.key}`}
@@ -390,21 +430,27 @@ export function AdminCrud({
                           </>
                         ) : (
                           (field.options ?? []).map((option) => (
-                            <option value={option.value} key={option.value}>{option.label}</option>
+                            <option value={option.value} key={option.value}>
+                              {option.label}
+                            </option>
                           ))
                         )}
                       </select>
                     ) : field.type === 'multiselect' ? (
                       <div className="admin-check-group" id={`admin-field-${field.key}`}>
                         {(field.options ?? []).map((option) => {
-                          const selected = Array.isArray(values[field.key]) && (values[field.key] as string[]).includes(option.value);
+                          const selected =
+                            Array.isArray(values[field.key]) &&
+                            (values[field.key] as string[]).includes(option.value);
                           return (
                             <label className="admin-check" key={option.value}>
                               <input
                                 type="checkbox"
                                 checked={selected}
                                 onChange={(event) => {
-                                  const current = Array.isArray(values[field.key]) ? [...(values[field.key] as string[])] : [];
+                                  const current = Array.isArray(values[field.key])
+                                    ? [...(values[field.key] as string[])]
+                                    : [];
                                   const next = event.target.checked
                                     ? [...current, option.value]
                                     : current.filter((value) => value !== option.value);
@@ -419,9 +465,17 @@ export function AdminCrud({
                     ) : field.type === 'stops' ? (
                       <div className="admin-stops">
                         <div className="admin-stop-head">
-                          <span>Station</span><span>Seq.</span><span>Distance (km)</span><span>Arrival (min)</span><span>Departure (min)</span><span />
+                          <span>Station</span>
+                          <span>Seq.</span>
+                          <span>Distance (km)</span>
+                          <span>Arrival (min)</span>
+                          <span>Departure (min)</span>
+                          <span />
                         </div>
-                        {(Array.isArray(values[field.key]) ? (values[field.key] as RouteStopDraft[]) : []).map((stop, index) => (
+                        {(Array.isArray(values[field.key])
+                          ? (values[field.key] as RouteStopDraft[])
+                          : []
+                        ).map((stop, index) => (
                           <div className="admin-stop-row" key={`stop-${index}`}>
                             <select
                               aria-label={`Station for stop ${index + 1}`}
@@ -431,7 +485,9 @@ export function AdminCrud({
                             >
                               <option value="">Select station</option>
                               {(field.options ?? []).map((option) => (
-                                <option value={option.value} key={option.value}>{option.label}</option>
+                                <option value={option.value} key={option.value}>
+                                  {option.label}
+                                </option>
                               ))}
                             </select>
                             <input
@@ -440,7 +496,9 @@ export function AdminCrud({
                               min={1}
                               value={stop.sequence}
                               required
-                              onChange={(event) => updateStop(index, 'sequence', event.target.value)}
+                              onChange={(event) =>
+                                updateStop(index, 'sequence', event.target.value)
+                              }
                             />
                             <input
                               aria-label={`Distance for stop ${index + 1}`}
@@ -449,7 +507,9 @@ export function AdminCrud({
                               step="0.1"
                               value={stop.distanceKm}
                               required
-                              onChange={(event) => updateStop(index, 'distanceKm', event.target.value)}
+                              onChange={(event) =>
+                                updateStop(index, 'distanceKm', event.target.value)
+                              }
                             />
                             <input
                               aria-label={`Arrival offset for stop ${index + 1}`}
@@ -457,7 +517,9 @@ export function AdminCrud({
                               min={0}
                               value={stop.arrivalOffsetMinutes}
                               required
-                              onChange={(event) => updateStop(index, 'arrivalOffsetMinutes', event.target.value)}
+                              onChange={(event) =>
+                                updateStop(index, 'arrivalOffsetMinutes', event.target.value)
+                              }
                             />
                             <input
                               aria-label={`Departure offset for stop ${index + 1}`}
@@ -465,7 +527,9 @@ export function AdminCrud({
                               min={0}
                               value={stop.departureOffsetMinutes}
                               required
-                              onChange={(event) => updateStop(index, 'departureOffsetMinutes', event.target.value)}
+                              onChange={(event) =>
+                                updateStop(index, 'departureOffsetMinutes', event.target.value)
+                              }
                             />
                             <button
                               type="button"
@@ -485,7 +549,9 @@ export function AdminCrud({
                     ) : (
                       <input
                         id={`admin-field-${field.key}`}
-                        type={field.type === 'time' ? 'time' : field.type === 'text' ? 'text' : 'number'}
+                        type={
+                          field.type === 'time' ? 'time' : field.type === 'text' ? 'text' : 'number'
+                        }
                         value={String(values[field.key] ?? '')}
                         required={field.required}
                         placeholder={field.placeholder}
@@ -501,7 +567,14 @@ export function AdminCrud({
               </div>
 
               <div className="admin-form-actions">
-                <button type="button" className="admin-button subtle" onClick={closeForm} disabled={pending}>Cancel</button>
+                <button
+                  type="button"
+                  className="admin-button subtle"
+                  onClick={closeForm}
+                  disabled={pending}
+                >
+                  Cancel
+                </button>
                 <button type="submit" className="admin-button primary" disabled={pending}>
                   {pending ? 'Saving…' : editingId ? 'Save changes' : 'Create record'}
                 </button>
@@ -520,27 +593,46 @@ export function AdminCrud({
               <table>
                 <thead>
                   <tr>
-                    {columns.map((column) => <th key={column.key}>{column.label}</th>)}
+                    {columns.map((column) => (
+                      <th key={column.key}>{column.label}</th>
+                    ))}
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((row, index) => (
                     <tr key={String(row.id ?? `row-${index}`)}>
-                      {columns.map((column) => <td key={column.key}>{formatCell(row, column)}</td>)}
+                      {columns.map((column) => (
+                        <td key={column.key}>{formatCell(row, column)}</td>
+                      ))}
                       <td className="admin-row-actions">
                         {statusKey && (
-                          <button type="button" className="admin-link-button" disabled={pending} onClick={() => toggleStatus(row)}>
+                          <button
+                            type="button"
+                            className="admin-link-button"
+                            disabled={pending}
+                            onClick={() => toggleStatus(row)}
+                          >
                             {row[statusKey] ? 'Deactivate' : 'Activate'}
                           </button>
                         )}
                         {canEdit && (
-                          <button type="button" className="admin-link-button" disabled={pending} onClick={() => openEdit(row)}>
+                          <button
+                            type="button"
+                            className="admin-link-button"
+                            disabled={pending}
+                            onClick={() => openEdit(row)}
+                          >
                             <Pencil size={12} /> Edit
                           </button>
                         )}
                         {canDelete && (
-                          <button type="button" className="admin-link-button danger" disabled={pending} onClick={() => remove(row)}>
+                          <button
+                            type="button"
+                            className="admin-link-button danger"
+                            disabled={pending}
+                            onClick={() => remove(row)}
+                          >
                             <Trash2 size={12} /> Delete
                           </button>
                         )}
@@ -555,7 +647,9 @@ export function AdminCrud({
       )}
 
       <p className="admin-data-note">
-        <CircleAlert size={13} /> {note ?? 'Changes are recorded in the administrative audit log. No sample or estimated data is displayed.'}
+        <CircleAlert size={13} />{' '}
+        {note ??
+          'Changes are recorded in the administrative audit log. No sample or estimated data is displayed.'}
       </p>
     </AdminShell>
   );
@@ -566,11 +660,19 @@ function formatCell(row: AdminRow, column: AdminColumn): React.ReactNode {
 
   if (column.type === 'status') {
     if (typeof value === 'boolean') {
-      return <span className={`admin-badge ${value ? 'is-active' : 'is-inactive'}`}>{value ? 'Active' : 'Inactive'}</span>;
+      return (
+        <span className={`admin-badge ${value ? 'is-active' : 'is-inactive'}`}>
+          {value ? 'Active' : 'Inactive'}
+        </span>
+      );
     }
     if (typeof value === 'string' && value) {
       const normalized = value.toLowerCase();
-      return <span className={`admin-badge ${normalized === 'active' ? 'is-active' : 'is-inactive'}`}>{value}</span>;
+      return (
+        <span className={`admin-badge ${normalized === 'active' ? 'is-active' : 'is-inactive'}`}>
+          {value}
+        </span>
+      );
     }
   }
 
@@ -592,20 +694,22 @@ function formatCell(row: AdminRow, column: AdminColumn): React.ReactNode {
   if (Array.isArray(value)) {
     return value.length === 0
       ? '—'
-      : value.map((entry) => {
-          if (entry && typeof entry === 'object') {
-            const record = entry as Record<string, unknown>;
-            const station = record.station;
-            if (station && typeof station === 'object') {
-              const stationRecord = station as Record<string, unknown>;
-              return String(stationRecord.code ?? stationRecord.name ?? 'Stop');
+      : value
+          .map((entry) => {
+            if (entry && typeof entry === 'object') {
+              const record = entry as Record<string, unknown>;
+              const station = record.station;
+              if (station && typeof station === 'object') {
+                const stationRecord = station as Record<string, unknown>;
+                return String(stationRecord.code ?? stationRecord.name ?? 'Stop');
+              }
+              if (record.name) return String(record.name);
+              if (record.number) return String(record.number);
+              if (record.code) return String(record.code);
             }
-            if (record.name) return String(record.name);
-            if (record.number) return String(record.number);
-            if (record.code) return String(record.code);
-          }
-          return String(entry);
-        }).join(' → ');
+            return String(entry);
+          })
+          .join(' → ');
   }
 
   if (value === null || value === undefined || value === '') return '—';
@@ -616,7 +720,9 @@ function formatCell(row: AdminRow, column: AdminColumn): React.ReactNode {
       return typeof record.number === 'string' ? `${record.name} (${record.number})` : record.name;
     }
     if (typeof record.number === 'string') {
-      return typeof record.class === 'string' ? `${record.number} · ${record.class}` : record.number;
+      return typeof record.class === 'string'
+        ? `${record.number} · ${record.class}`
+        : record.number;
     }
     if (typeof record.code === 'string') return record.code;
     return '—';
