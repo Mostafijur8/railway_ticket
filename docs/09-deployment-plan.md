@@ -328,6 +328,19 @@ JWT_SECRET=<random-secret-at-least-32-characters>
 BETTER_AUTH_SECRET=<different-random-secret-at-least-32-characters>
 ```
 
+For SSLCommerz, configure the following only in the backend environment:
+
+```env
+PAYMENT_PROVIDER=SSLCOMMERZ
+SSLCOMMERZ_MODE=sandbox
+SSLCOMMERZ_STORE_ID=<sandbox-store-id>
+SSLCOMMERZ_STORE_PASSWORD=<sandbox-store-password>
+SSLCOMMERZ_CALLBACK_BASE_URL=https://<public-api-host>
+CLIENT_PUBLIC_URL=https://<public-client-host>
+```
+
+Use `SSLCOMMERZ_MODE=live` only with approved live merchant credentials and HTTPS callback/client URLs. Never put store credentials in frontend settings, commits, chat, or logs. Leave `PAYMENT_PROVIDER=DEMO` when merchant configuration is unavailable.
+
 ---
 
 # 8. Domain and HTTPS Configuration
@@ -435,18 +448,11 @@ Production deployment secrets must be stored in GitHub Actions secrets or an app
 
 # 10. External API Deployment Configuration
 
-## 10.1 Bangladesh Railway Integration
+## 10.1 Bangladesh Railway data and ticket status
 
-Production deployment requires:
+This application does not connect to Bangladesh Railway and has no authorization to reserve official railway inventory. Train names and timetable details may be based on public information; seats, availability, fares, bookings, and tickets are managed by this application. Do not describe an application-issued ticket as an official Bangladesh Railway ticket or promise that it reserves a Railway seat.
 
-- Authorized API access.
-- Official API documentation.
-- Valid production credentials.
-- Approved API base URL.
-- Correct authentication configuration.
-- Permitted usage limits.
-
-Do not deploy fabricated Railway API URLs or credentials.
+Only integrate Railway APIs if formal access and permission are obtained.
 
 ## 10.2 Payment Gateway Integration
 
@@ -458,16 +464,16 @@ Providers:
 - Nagad.
 - SSLCommerz.
 
-Requirements:
+SSLCommerz is implemented as hosted checkout. Production payment use requires:
 
-- Configure production credentials.
-- Configure provider callback URLs.
-- Verify webhook authenticity.
-- Test payment reconciliation.
-- Verify transaction amounts.
-- Keep sandbox and production credentials separate.
+- An approved merchant account and live credentials.
+- Public HTTPS callback and client URLs.
+- Server-side validation of provider transactions before booking confirmation.
+- Operational review of transactions marked for reconciliation.
+- A separately implemented and tested refund flow before enabling in-app refunds.
+- Separate sandbox and live environment configuration.
 
-Payment integration must follow each provider's official documentation.
+Sandbox mode does not transfer real money. Payment confirmation must follow SSLCommerz's current official integration documentation.
 
 ---
 

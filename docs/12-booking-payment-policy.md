@@ -6,9 +6,11 @@
 
 ## 1. Status of this application
 
-This application is an independent demo/booking system. It does not connect to Bangladesh Railway systems and does not create official Bangladesh Railway tickets. All stations, trains, routes, schedules, coaches, seats, fares, bookings, payments, and tickets are records managed by this application.
+This application is an independent booking system. It does not connect to Bangladesh Railway systems and does not create official Bangladesh Railway tickets. Public timetable information from TrainJatri is used as a schedule reference; all searchable records, routes, schedules, coaches, seats, fares, bookings, payments, and tickets are managed by this application. App-managed seats, fares, and tickets are not official Railway inventory or products.
 
 The application database is the source of truth. Displayed availability is calculated from application records only.
+
+The public timetable snapshot was last updated by its source on August 24, 2026. The imported routes use approximate distances derived from scheduled travel time (0.8 km per minute), not official railway distances. The initial app-managed full-route fares are BDT 500 for Shovan and BDT 800 for Snigdha; these are application defaults, not published Bangladesh Railway fares, and administrators may change them.
 
 ## 2. Journey and segment model
 
@@ -37,7 +39,7 @@ The application database is the source of truth. Displayed availability is calcu
 - A hold is active while `expiresAt` is in the future. Confirmed occupancy uses a null expiry.
 - Atomic `findOneAndUpdate` conditions prevent two overlapping holds on the same seat. A unique index on `{ schedule, journeyDate, seat }` prevents duplicate occupancy documents.
 - If some seats cannot be acquired, the booking is rejected and any partial holds for that booking are released.
-- Expired `PENDING` bookings are marked `EXPIRED`, their occupancy entries are released, and unfinished payments are cancelled. This happens when booking/payment flows run and through a background worker when the API server process is running.
+- Expired `PENDING` bookings are marked `EXPIRED` and their occupancy entries are released. Unfinished demo payments are cancelled; unresolved SSLCommerz payments are marked `RECONCILIATION_REQUIRED` so a delayed provider success is not mistaken for a cancellation.
 
 ## 5. Booking lifecycle
 
@@ -48,13 +50,13 @@ The application database is the source of truth. Displayed availability is calcu
 | `FAILED` | Reserved for a terminal failure state. |
 | `CANCELLED` | Booking cancelled before departure. |
 | `EXPIRED` | Seat hold expired before payment confirmation. |
-| `RECONCILIATION_REQUIRED` | Reserved for uncertain payment states in a future real-provider integration. |
+| `RECONCILIATION_REQUIRED` | Payment or booking state is uncertain and requires support review before retrying or issuing a ticket. |
 
-Payment status values include `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `REFUND_PENDING`, and `REFUNDED`.
+Payment status values include `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `REFUND_PENDING`, `REFUNDED`, and `RECONCILIATION_REQUIRED`.
 
-## 6. Demo payment
+## 6. Payment providers
 
-- The only implemented provider is `DEMO`.
+- `PAYMENT_PROVIDER=DEMO` selects the local no-money demo flow.
 - A demo payment is created with status `PENDING` and mode `DEMO`.
 - Confirmation is an explicit server action, not a browser redirect.
 - Confirming a demo payment:
@@ -64,11 +66,14 @@ Payment status values include `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `REFUND
   4. issues one application ticket.
 - Failing a demo payment marks that payment `FAILED` and leaves the booking `PENDING` until the hold expires. The passenger may start another demo payment while the hold remains active.
 - The API response and UI must always label demo payment behavior. No real money is transferred.
-- Real provider integration remains optional and requires provider credentials, verified callbacks, and reconciliation.
+- SSLCommerz hosted checkout is supported in `sandbox` or `live` mode. Set `PAYMENT_PROVIDER=SSLCOMMERZ`; configure the store credentials, public HTTPS callback base URL, and client URL in the server environment. Keep credentials out of source control and the frontend.
+- Success callbacks and IPNs are confirmed through SSLCommerz's server-side validation API. A booking is confirmed and its ticket issued only after transaction ID, validation ID, amount, currency, and risk status are checked.
+- Sandbox mode is for testing and does not transfer real money. Live mode requires an approved merchant account and HTTPS callback/client URLs.
+- An uncertain provider response, payment after a seat hold expires, or mismatched/high-risk transaction is held for manual reconciliation. The passenger must not retry or pay again until it is reviewed.
 
 ## 7. Ticket policy
 
-- A ticket is issued only after a booking is confirmed and the demo payment is verified.
+- A ticket is issued only after a booking is confirmed and its selected payment provider is verified.
 - Ticket issuance is unique per booking.
 - The ticket contains snapshots of train, route, journey date, times, class, passengers, coach/seat assignments, and amount.
 - A ticket is an application-issued document, not an official railway ticket.
@@ -84,7 +89,7 @@ Payment status values include `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `REFUND
   5. creates a refund for a successful demo payment.
 - Demo refunds are full and immediate, with method `DEMO`.
 - Cancelled bookings show `REFUNDED` when the demo refund completed.
-- Live payment refunds are not implemented. A future real-provider integration must define and implement the applicable refund policy and provider workflow.
+- SSLCommerz refunds are not implemented. In-app cancellation is blocked for bookings with an SSLCommerz payment until a verified provider refund workflow is available.
 
 ## 9. Idempotency and ownership
 
@@ -96,6 +101,6 @@ Payment status values include `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `REFUND
 
 - The environment does not use MongoDB multi-document transactions for the booking flow. Concurrency is enforced through atomic conditional updates and unique indexes.
 - The background expiry worker runs only in long-lived server processes. Serverless deployments need a scheduled job to call the expiry path.
-- Real payment provider integration, provider reconciliation, and real refunds are future work.
+- Provider reconciliation is manual; no automated operator workflow or real SSLCommerz refunds are implemented.
 
 **End of Document**

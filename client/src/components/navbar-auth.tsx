@@ -28,12 +28,10 @@ export function useAccountRole(): { role: string | null; user: AccountUser | nul
   useEffect(() => {
     if (isPending) return;
     if (data?.user) {
-      setLegacyPending(false);
       return;
     }
 
     let active = true;
-    setLegacyPending(true);
     fetch('/api/railway/auth/me', { cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) return null;

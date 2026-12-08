@@ -16,8 +16,8 @@ const environmentSchema = z
     JWT_EXPIRES_IN: z.coerce.number().int().positive().max(86_400).default(900),
     PAYMENT_PROVIDER: z.enum(['DEMO', 'SSLCOMMERZ']).default('DEMO'),
     SSLCOMMERZ_MODE: z.enum(['sandbox', 'live']).default('sandbox'),
-    SSLCOMMERZ_STORE_ID: z.string().trim().min(1).optional(),
-    SSLCOMMERZ_STORE_PASSWORD: z.string().trim().min(1).optional(),
+    SSLCOMMERZ_STORE_ID: z.string().trim().min(1).max(30).optional(),
+    SSLCOMMERZ_STORE_PASSWORD: z.string().trim().min(1).max(30).optional(),
     SSLCOMMERZ_CALLBACK_BASE_URL: z.string().url().optional(),
     CLIENT_PUBLIC_URL: z.string().url().optional(),
   })
@@ -42,6 +42,18 @@ const environmentSchema = z
             path: [key],
             message: `${key} is required when PAYMENT_PROVIDER is SSLCOMMERZ`,
           });
+        }
+      }
+      if (value.SSLCOMMERZ_MODE === 'live') {
+        for (const key of ['SSLCOMMERZ_CALLBACK_BASE_URL', 'CLIENT_PUBLIC_URL'] as const) {
+          const configuredUrl = value[key];
+          if (configuredUrl && new URL(configuredUrl).protocol !== 'https:') {
+            context.addIssue({
+              code: 'custom',
+              path: [key],
+              message: `${key} must use HTTPS for live SSLCommerz payments`,
+            });
+          }
         }
       }
     }

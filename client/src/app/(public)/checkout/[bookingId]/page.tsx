@@ -68,6 +68,7 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
   const pendingPayment = booking?.payments?.find((payment) =>
     ['INITIATED', 'PENDING', 'PROCESSING'].includes(payment.status ?? ''),
   );
+  const hasSslCommerzPayment = booking?.payments?.some((payment) => payment.provider === 'SSLCOMMERZ') ?? false;
   const ticketId = booking?.ticketId ?? booking?.ticket?.id ?? null;
 
   return (
@@ -140,7 +141,14 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
           </section>
 
           <div className="checkout-side">
-            {booking.status === 'CONFIRMED' ? (
+            {booking.paymentStatus === 'RECONCILIATION_REQUIRED' ? (
+              <aside className="payment-provider-card">
+                <span className="detail-icon"><CreditCard size={20} /></span>
+                <span className="section-kicker">PAYMENT REVIEW</span>
+                <h2>Payment needs manual review</h2>
+                <p>Do not retry or pay again until support has reconciled the provider transaction.</p>
+              </aside>
+            ) : booking.status === 'CONFIRMED' ? (
               <aside className="payment-provider-card">
                 <span className="detail-icon"><TicketCheck size={20} /></span>
                 <span className="section-kicker">PAYMENT VERIFIED</span>
@@ -148,7 +156,9 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
                 <p>This booking is confirmed. Open the application ticket for passenger and seat details.</p>
                 <div className="payment-security"><LockKeyhole size={14} /> Application-issued ticket</div>
                 {ticketId ? <Button asChild variant="green"><Link href={`/tickets/${encodeURIComponent(ticketId)}`}>Open ticket</Link></Button> : null}
-                <CancelBookingButton bookingId={bookingId} />
+                {hasSslCommerzPayment
+                  ? <p className="detail-note">In-app cancellation is unavailable for SSLCommerz payments because provider refunds are not configured.</p>
+                  : <CancelBookingButton bookingId={bookingId} />}
               </aside>
             ) : providerResult.data ? (
               <DemoPaymentPanel

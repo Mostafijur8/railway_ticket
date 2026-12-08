@@ -163,7 +163,7 @@ export async function expireStaleBookings(now = new Date()): Promise<number> {
       { booking: booking._id, provider: 'DEMO', status: { $in: ['INITIATED', 'PENDING', 'PROCESSING'] } },
       { $set: { status: 'CANCELLED', failureReason: 'Booking payment window expired' } },
     );
-    await Payment.updateMany(
+    const livePayments = await Payment.updateMany(
       { booking: booking._id, provider: 'SSLCOMMERZ', status: { $in: ['INITIATED', 'PENDING', 'PROCESSING'] } },
       {
         $set: {
@@ -172,6 +172,18 @@ export async function expireStaleBookings(now = new Date()): Promise<number> {
         },
       },
     );
+    const unresolvedLivePayment = livePayments.modifiedCount > 0
+      || Boolean(await Payment.exists({
+        booking: booking._id,
+        provider: 'SSLCOMMERZ',
+        status: 'RECONCILIATION_REQUIRED',
+      }));
+    if (unresolvedLivePayment) {
+      await Booking.updateOne(
+        { _id: booking._id },
+        { $set: { paymentStatus: 'RECONCILIATION_REQUIRED' } },
+      );
+    }
   }
 
   return expired;

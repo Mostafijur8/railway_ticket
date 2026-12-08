@@ -1,0 +1,5152 @@
+{
+  "source": "TrainJatri",
+  "sourceIndexUrl": "https://www.trainjatri.com/trains",
+  "sourceLastUpdated": "2026-08-24",
+  "retrievedAt": "2026-12-08",
+  "distanceEstimateMethod": "Cumulative 0.8 km per scheduled travel minute; approximate app-only distance, not official railway distance.",
+  "services": [
+    {
+      "name": "AGHNIBINA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/aghnibina-express",
+      "directions": [
+        {
+          "number": "735",
+          "direction": "Dhaka to Tarakandi",
+          "departureTime": "11:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 330,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 135,
+              "departureOffsetMinutes": 137,
+              "distanceKm": 104
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 185,
+              "departureOffsetMinutes": 188,
+              "distanceKm": 142
+            },
+            {
+              "station": "Narundi",
+              "arrivalOffsetMinutes": 226,
+              "departureOffsetMinutes": 228,
+              "distanceKm": 172
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 248,
+              "departureOffsetMinutes": 252,
+              "distanceKm": 188
+            },
+            {
+              "station": "Kendua Bazar",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 272,
+              "distanceKm": 202
+            },
+            {
+              "station": "Sarishabari",
+              "arrivalOffsetMinutes": 303,
+              "departureOffsetMinutes": 305,
+              "distanceKm": 227
+            },
+            {
+              "station": "Tarakandi",
+              "arrivalOffsetMinutes": 330,
+              "departureOffsetMinutes": 330,
+              "distanceKm": 247
+            }
+          ]
+        },
+        {
+          "number": "736",
+          "direction": "Tarakandi to Dhaka",
+          "departureTime": "17:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 325,
+          "stops": [
+            {
+              "station": "Tarakandi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Sarishabari",
+              "arrivalOffsetMinutes": 15,
+              "departureOffsetMinutes": 17,
+              "distanceKm": 12
+            },
+            {
+              "station": "Kendua Bazar",
+              "arrivalOffsetMinutes": 47,
+              "departureOffsetMinutes": 49,
+              "distanceKm": 36
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 68,
+              "departureOffsetMinutes": 71,
+              "distanceKm": 51
+            },
+            {
+              "station": "Narundi",
+              "arrivalOffsetMinutes": 93,
+              "departureOffsetMinutes": 95,
+              "distanceKm": 69
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 135,
+              "departureOffsetMinutes": 138,
+              "distanceKm": 101
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 184,
+              "departureOffsetMinutes": 187,
+              "distanceKm": 138
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 292,
+              "departureOffsetMinutes": 292,
+              "distanceKm": 222
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 325,
+              "departureOffsetMinutes": 325,
+              "distanceKm": 248
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BANALATA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/banalata-express",
+      "directions": [
+        {
+          "number": "791",
+          "direction": "Dhaka to Chapainawabganj",
+          "departureTime": "13:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 345,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 255,
+              "departureOffsetMinutes": 275,
+              "distanceKm": 200
+            },
+            {
+              "station": "Chapainawabganj",
+              "arrivalOffsetMinutes": 345,
+              "departureOffsetMinutes": 345,
+              "distanceKm": 256
+            }
+          ]
+        },
+        {
+          "number": "792",
+          "direction": "Chapainawabganj to Dhaka",
+          "departureTime": "06:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 335,
+          "stops": [
+            {
+              "station": "Chapainawabganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 50,
+              "departureOffsetMinutes": 60,
+              "distanceKm": 40
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 335,
+              "distanceKm": 260
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BANGLABANDHA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/banglabandha-express",
+      "directions": [
+        {
+          "number": "803",
+          "direction": "Rajshahi to Panchagarh",
+          "departureTime": "21:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 460,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 40,
+              "departureOffsetMinutes": 60,
+              "distanceKm": 32
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 77,
+              "departureOffsetMinutes": 80,
+              "distanceKm": 46
+            },
+            {
+              "station": "Madhnagar",
+              "arrivalOffsetMinutes": 106,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 67
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 117,
+              "departureOffsetMinutes": 119,
+              "distanceKm": 74
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 141,
+              "departureOffsetMinutes": 145,
+              "distanceKm": 92
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 165,
+              "departureOffsetMinutes": 167,
+              "distanceKm": 108
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 182,
+              "departureOffsetMinutes": 184,
+              "distanceKm": 120
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 197,
+              "distanceKm": 129
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 217,
+              "departureOffsetMinutes": 220,
+              "distanceKm": 145
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 238,
+              "departureOffsetMinutes": 241,
+              "distanceKm": 159
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 290,
+              "distanceKm": 182
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 305,
+              "departureOffsetMinutes": 307,
+              "distanceKm": 194
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 325,
+              "departureOffsetMinutes": 330,
+              "distanceKm": 208
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 361,
+              "departureOffsetMinutes": 363,
+              "distanceKm": 233
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 377,
+              "departureOffsetMinutes": 379,
+              "distanceKm": 244
+            },
+            {
+              "station": "Shibganj",
+              "arrivalOffsetMinutes": 394,
+              "departureOffsetMinutes": 396,
+              "distanceKm": 256
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 403,
+              "departureOffsetMinutes": 407,
+              "distanceKm": 262
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 422,
+              "departureOffsetMinutes": 424,
+              "distanceKm": 274
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 435,
+              "departureOffsetMinutes": 437,
+              "distanceKm": 283
+            },
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 460,
+              "departureOffsetMinutes": 460,
+              "distanceKm": 301
+            }
+          ]
+        },
+        {
+          "number": "804",
+          "direction": "Panchagarh to Rajshahi",
+          "departureTime": "09:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "durationMinutes": 495,
+          "stops": [
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 18,
+              "departureOffsetMinutes": 20,
+              "distanceKm": 14
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 29,
+              "departureOffsetMinutes": 31,
+              "distanceKm": 21
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 47,
+              "departureOffsetMinutes": 50,
+              "distanceKm": 34
+            },
+            {
+              "station": "Shibganj",
+              "arrivalOffsetMinutes": 57,
+              "departureOffsetMinutes": 59,
+              "distanceKm": 40
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 75,
+              "departureOffsetMinutes": 77,
+              "distanceKm": 53
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 94,
+              "departureOffsetMinutes": 96,
+              "distanceKm": 67
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 127,
+              "departureOffsetMinutes": 135,
+              "distanceKm": 92
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 154,
+              "departureOffsetMinutes": 156,
+              "distanceKm": 107
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 180,
+              "departureOffsetMinutes": 200,
+              "distanceKm": 126
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 218,
+              "departureOffsetMinutes": 221,
+              "distanceKm": 140
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 232,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 149
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 272,
+              "distanceKm": 177
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 283,
+              "departureOffsetMinutes": 286,
+              "distanceKm": 186
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 312,
+              "departureOffsetMinutes": 314,
+              "distanceKm": 207
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 340,
+              "departureOffsetMinutes": 345,
+              "distanceKm": 228
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 367,
+              "departureOffsetMinutes": 369,
+              "distanceKm": 246
+            },
+            {
+              "station": "Madhnagar",
+              "arrivalOffsetMinutes": 378,
+              "departureOffsetMinutes": 380,
+              "distanceKm": 253
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 395,
+              "departureOffsetMinutes": 397,
+              "distanceKm": 265
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 415,
+              "departureOffsetMinutes": 435,
+              "distanceKm": 279
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 495,
+              "departureOffsetMinutes": 495,
+              "distanceKm": 327
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BARENDRA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/barendra-express",
+      "directions": [
+        {
+          "number": "731",
+          "direction": "Rajshahi to Chilahati",
+          "departureTime": "15:00",
+          "daysOfWeek": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 390,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 40,
+              "departureOffsetMinutes": 60,
+              "distanceKm": 32
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 77,
+              "departureOffsetMinutes": 80,
+              "distanceKm": 46
+            },
+            {
+              "station": "Madhnagar",
+              "arrivalOffsetMinutes": 93,
+              "departureOffsetMinutes": 95,
+              "distanceKm": 56
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 104,
+              "departureOffsetMinutes": 106,
+              "distanceKm": 63
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 140,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 90
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 170,
+              "departureOffsetMinutes": 172,
+              "distanceKm": 106
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 187,
+              "departureOffsetMinutes": 190,
+              "distanceKm": 118
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 208,
+              "departureOffsetMinutes": 210,
+              "distanceKm": 132
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 230,
+              "departureOffsetMinutes": 233,
+              "distanceKm": 148
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 244,
+              "departureOffsetMinutes": 247,
+              "distanceKm": 157
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 265,
+              "departureOffsetMinutes": 285,
+              "distanceKm": 171
+            },
+            {
+              "station": "Saidpur",
+              "arrivalOffsetMinutes": 311,
+              "departureOffsetMinutes": 314,
+              "distanceKm": 192
+            },
+            {
+              "station": "Nilphamari",
+              "arrivalOffsetMinutes": 333,
+              "departureOffsetMinutes": 336,
+              "distanceKm": 207
+            },
+            {
+              "station": "Domar",
+              "arrivalOffsetMinutes": 358,
+              "departureOffsetMinutes": 361,
+              "distanceKm": 225
+            },
+            {
+              "station": "Chilahati",
+              "arrivalOffsetMinutes": 390,
+              "departureOffsetMinutes": 390,
+              "distanceKm": 248
+            }
+          ]
+        },
+        {
+          "number": "732",
+          "direction": "Chilahati to Rajshahi",
+          "departureTime": "05:00",
+          "daysOfWeek": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 370,
+          "stops": [
+            {
+              "station": "Chilahati",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Domar",
+              "arrivalOffsetMinutes": 18,
+              "departureOffsetMinutes": 21,
+              "distanceKm": 14
+            },
+            {
+              "station": "Nilphamari",
+              "arrivalOffsetMinutes": 36,
+              "departureOffsetMinutes": 39,
+              "distanceKm": 26
+            },
+            {
+              "station": "Saidpur",
+              "arrivalOffsetMinutes": 64,
+              "departureOffsetMinutes": 68,
+              "distanceKm": 46
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 85,
+              "departureOffsetMinutes": 105,
+              "distanceKm": 60
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 123,
+              "departureOffsetMinutes": 126,
+              "distanceKm": 74
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 137,
+              "departureOffsetMinutes": 140,
+              "distanceKm": 83
+            },
+            {
+              "station": "Hili",
+              "arrivalOffsetMinutes": 153,
+              "departureOffsetMinutes": 153,
+              "distanceKm": 93
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 165,
+              "departureOffsetMinutes": 167,
+              "distanceKm": 103
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 178,
+              "departureOffsetMinutes": 181,
+              "distanceKm": 112
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 197,
+              "distanceKm": 123
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 220,
+              "departureOffsetMinutes": 225,
+              "distanceKm": 141
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 247,
+              "departureOffsetMinutes": 250,
+              "distanceKm": 159
+            },
+            {
+              "station": "Madhnagar",
+              "arrivalOffsetMinutes": 259,
+              "departureOffsetMinutes": 261,
+              "distanceKm": 166
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 272,
+              "departureOffsetMinutes": 275,
+              "distanceKm": 175
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 315,
+              "distanceKm": 191
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 370,
+              "departureOffsetMinutes": 370,
+              "distanceKm": 235
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BHRAMMAPUTRA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/bhrammaputra-express",
+      "directions": [
+        {
+          "number": "743",
+          "direction": "Dhaka to Dewanganj_Bazar",
+          "departureTime": "18:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 335,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 59,
+              "departureOffsetMinutes": 63,
+              "distanceKm": 43
+            },
+            {
+              "station": "Sreepur",
+              "arrivalOffsetMinutes": 89,
+              "departureOffsetMinutes": 91,
+              "distanceKm": 64
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 140,
+              "departureOffsetMinutes": 142,
+              "distanceKm": 103
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 188,
+              "departureOffsetMinutes": 193,
+              "distanceKm": 140
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 223,
+              "departureOffsetMinutes": 225,
+              "distanceKm": 164
+            },
+            {
+              "station": "Nandina",
+              "arrivalOffsetMinutes": 247,
+              "departureOffsetMinutes": 249,
+              "distanceKm": 182
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 264,
+              "departureOffsetMinutes": 267,
+              "distanceKm": 194
+            },
+            {
+              "station": "Melandah Bazar",
+              "arrivalOffsetMinutes": 283,
+              "departureOffsetMinutes": 285,
+              "distanceKm": 207
+            },
+            {
+              "station": "Islampur Bazar",
+              "arrivalOffsetMinutes": 301,
+              "departureOffsetMinutes": 303,
+              "distanceKm": 220
+            },
+            {
+              "station": "Dewanganj Bazar",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 335,
+              "distanceKm": 246
+            }
+          ]
+        },
+        {
+          "number": "744",
+          "direction": "Dewanganj_Bazar to Dhaka",
+          "departureTime": "06:40",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 335,
+          "stops": [
+            {
+              "station": "Dewanganj Bazar",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Islampur Bazar",
+              "arrivalOffsetMinutes": 14,
+              "departureOffsetMinutes": 19,
+              "distanceKm": 11
+            },
+            {
+              "station": "Melandah Bazar",
+              "arrivalOffsetMinutes": 35,
+              "departureOffsetMinutes": 40,
+              "distanceKm": 24
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 56,
+              "departureOffsetMinutes": 61,
+              "distanceKm": 37
+            },
+            {
+              "station": "Nandina",
+              "arrivalOffsetMinutes": 74,
+              "departureOffsetMinutes": 76,
+              "distanceKm": 47
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 96,
+              "departureOffsetMinutes": 98,
+              "distanceKm": 63
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 130,
+              "departureOffsetMinutes": 135,
+              "distanceKm": 89
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 185,
+              "departureOffsetMinutes": 187,
+              "distanceKm": 129
+            },
+            {
+              "station": "Sreepur",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 237,
+              "distanceKm": 167
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 300,
+              "departureOffsetMinutes": 300,
+              "distanceKm": 217
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 335,
+              "distanceKm": 245
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BIJOY EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/bijoy-express",
+      "directions": [
+        {
+          "number": "785",
+          "direction": "Chattogram to Jamalpur_Town",
+          "departureTime": "09:15",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 525,
+          "stops": [
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Bhatiary",
+              "arrivalOffsetMinutes": 16,
+              "departureOffsetMinutes": 18,
+              "distanceKm": 13
+            },
+            {
+              "station": "Feni",
+              "arrivalOffsetMinutes": 84,
+              "departureOffsetMinutes": 86,
+              "distanceKm": 66
+            },
+            {
+              "station": "Laksam",
+              "arrivalOffsetMinutes": 123,
+              "departureOffsetMinutes": 125,
+              "distanceKm": 96
+            },
+            {
+              "station": "Cumilla",
+              "arrivalOffsetMinutes": 147,
+              "departureOffsetMinutes": 149,
+              "distanceKm": 114
+            },
+            {
+              "station": "Akhaura",
+              "arrivalOffsetMinutes": 200,
+              "departureOffsetMinutes": 205,
+              "distanceKm": 155
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 240,
+              "departureOffsetMinutes": 245,
+              "distanceKm": 183
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 277,
+              "departureOffsetMinutes": 279,
+              "distanceKm": 209
+            },
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 313,
+              "departureOffsetMinutes": 318,
+              "distanceKm": 236
+            },
+            {
+              "station": "Atharabari",
+              "arrivalOffsetMinutes": 350,
+              "departureOffsetMinutes": 350,
+              "distanceKm": 262
+            },
+            {
+              "station": "Gouripur Myn",
+              "arrivalOffsetMinutes": 380,
+              "departureOffsetMinutes": 400,
+              "distanceKm": 286
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 428,
+              "departureOffsetMinutes": 433,
+              "distanceKm": 308
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 471,
+              "departureOffsetMinutes": 473,
+              "distanceKm": 338
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 525,
+              "departureOffsetMinutes": 525,
+              "distanceKm": 380
+            }
+          ]
+        },
+        {
+          "number": "786",
+          "direction": "Jamalpur_Town to Chattogram",
+          "departureTime": "20:00",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 540,
+          "stops": [
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 30,
+              "departureOffsetMinutes": 32,
+              "distanceKm": 24
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 65,
+              "departureOffsetMinutes": 95,
+              "distanceKm": 50
+            },
+            {
+              "station": "Gouripur Myn",
+              "arrivalOffsetMinutes": 120,
+              "departureOffsetMinutes": 140,
+              "distanceKm": 70
+            },
+            {
+              "station": "Atharabari",
+              "arrivalOffsetMinutes": 167,
+              "departureOffsetMinutes": 167,
+              "distanceKm": 92
+            },
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 201,
+              "departureOffsetMinutes": 206,
+              "distanceKm": 119
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 239,
+              "departureOffsetMinutes": 241,
+              "distanceKm": 145
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 275,
+              "distanceKm": 168
+            },
+            {
+              "station": "Akhaura",
+              "arrivalOffsetMinutes": 320,
+              "departureOffsetMinutes": 325,
+              "distanceKm": 204
+            },
+            {
+              "station": "Cumilla",
+              "arrivalOffsetMinutes": 368,
+              "departureOffsetMinutes": 370,
+              "distanceKm": 238
+            },
+            {
+              "station": "Laksam",
+              "arrivalOffsetMinutes": 392,
+              "departureOffsetMinutes": 395,
+              "distanceKm": 256
+            },
+            {
+              "station": "Feni",
+              "arrivalOffsetMinutes": 435,
+              "departureOffsetMinutes": 437,
+              "distanceKm": 288
+            },
+            {
+              "station": "Bhatiary",
+              "arrivalOffsetMinutes": 505,
+              "departureOffsetMinutes": 507,
+              "distanceKm": 342
+            },
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 540,
+              "departureOffsetMinutes": 540,
+              "distanceKm": 368
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BURIMARI COMMUTER",
+      "type": "COMMUTER",
+      "sourceUrl": "https://www.trainjatri.com/trains/burimari-commuter",
+      "directions": [
+        {
+          "number": "65",
+          "direction": "Lalmonirhat to Burimari",
+          "departureTime": "08:10",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 135,
+          "stops": [
+            {
+              "station": "Lalmonirhat",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Aditmari",
+              "arrivalOffsetMinutes": 18,
+              "departureOffsetMinutes": 20,
+              "distanceKm": 14
+            },
+            {
+              "station": "Kankina",
+              "arrivalOffsetMinutes": 37,
+              "departureOffsetMinutes": 39,
+              "distanceKm": 28
+            },
+            {
+              "station": "Tushbhandar",
+              "arrivalOffsetMinutes": 45,
+              "departureOffsetMinutes": 47,
+              "distanceKm": 33
+            },
+            {
+              "station": "Bhotmari",
+              "arrivalOffsetMinutes": 57,
+              "departureOffsetMinutes": 59,
+              "distanceKm": 41
+            },
+            {
+              "station": "Hatibandha",
+              "arrivalOffsetMinutes": 74,
+              "departureOffsetMinutes": 78,
+              "distanceKm": 53
+            },
+            {
+              "station": "Barkhata",
+              "arrivalOffsetMinutes": 89,
+              "departureOffsetMinutes": 91,
+              "distanceKm": 62
+            },
+            {
+              "station": "Baura",
+              "arrivalOffsetMinutes": 99,
+              "departureOffsetMinutes": 101,
+              "distanceKm": 68
+            },
+            {
+              "station": "Patgram",
+              "arrivalOffsetMinutes": 118,
+              "departureOffsetMinutes": 120,
+              "distanceKm": 82
+            },
+            {
+              "station": "Burimari",
+              "arrivalOffsetMinutes": 135,
+              "departureOffsetMinutes": 135,
+              "distanceKm": 94
+            }
+          ]
+        },
+        {
+          "number": "66",
+          "direction": "Burimari to Lalmonirhat",
+          "departureTime": "10:45",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 130,
+          "stops": [
+            {
+              "station": "Burimari",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Patgram",
+              "arrivalOffsetMinutes": 12,
+              "departureOffsetMinutes": 14,
+              "distanceKm": 10
+            },
+            {
+              "station": "Baura",
+              "arrivalOffsetMinutes": 29,
+              "departureOffsetMinutes": 31,
+              "distanceKm": 22
+            },
+            {
+              "station": "Barkhata",
+              "arrivalOffsetMinutes": 39,
+              "departureOffsetMinutes": 41,
+              "distanceKm": 28
+            },
+            {
+              "station": "Hatibandha",
+              "arrivalOffsetMinutes": 52,
+              "departureOffsetMinutes": 55,
+              "distanceKm": 37
+            },
+            {
+              "station": "Bhotmari",
+              "arrivalOffsetMinutes": 72,
+              "departureOffsetMinutes": 74,
+              "distanceKm": 51
+            },
+            {
+              "station": "Tushbhandar",
+              "arrivalOffsetMinutes": 84,
+              "departureOffsetMinutes": 86,
+              "distanceKm": 59
+            },
+            {
+              "station": "Kankina",
+              "arrivalOffsetMinutes": 92,
+              "departureOffsetMinutes": 94,
+              "distanceKm": 64
+            },
+            {
+              "station": "Aditmari",
+              "arrivalOffsetMinutes": 111,
+              "departureOffsetMinutes": 113,
+              "distanceKm": 78
+            },
+            {
+              "station": "Lalmonirhat",
+              "arrivalOffsetMinutes": 130,
+              "departureOffsetMinutes": 130,
+              "distanceKm": 92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CHAPAINAWABGANJ SHUTTLE",
+      "type": "LOCAL",
+      "sourceUrl": "https://www.trainjatri.com/trains/chapainawabganj-shuttle",
+      "directions": [
+        {
+          "number": "109",
+          "direction": "Rajshahi to Chapainawabganj",
+          "departureTime": "10:35",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "durationMinutes": 75,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kakonhat",
+              "arrivalOffsetMinutes": 28,
+              "departureOffsetMinutes": 30,
+              "distanceKm": 22
+            },
+            {
+              "station": "Lolitnagar",
+              "arrivalOffsetMinutes": 38,
+              "departureOffsetMinutes": 40,
+              "distanceKm": 28
+            },
+            {
+              "station": "Amnura Bypass",
+              "arrivalOffsetMinutes": 49,
+              "departureOffsetMinutes": 51,
+              "distanceKm": 35
+            },
+            {
+              "station": "Chapainawabganj",
+              "arrivalOffsetMinutes": 75,
+              "departureOffsetMinutes": 75,
+              "distanceKm": 54
+            }
+          ]
+        },
+        {
+          "number": "110",
+          "direction": "Chapainawabganj to Rajshahi",
+          "departureTime": "14:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "durationMinutes": 85,
+          "stops": [
+            {
+              "station": "Chapainawabganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Amnura Bypass",
+              "arrivalOffsetMinutes": 17,
+              "departureOffsetMinutes": 20,
+              "distanceKm": 14
+            },
+            {
+              "station": "Lolitnagar",
+              "arrivalOffsetMinutes": 30,
+              "departureOffsetMinutes": 32,
+              "distanceKm": 22
+            },
+            {
+              "station": "Kakonhat",
+              "arrivalOffsetMinutes": 40,
+              "departureOffsetMinutes": 42,
+              "distanceKm": 28
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 85,
+              "departureOffsetMinutes": 85,
+              "distanceKm": 62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CHATTALA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/chattala-express",
+      "directions": [
+        {
+          "number": "801",
+          "direction": "Chattogram to Dhaka",
+          "departureTime": "06:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 400,
+          "stops": [
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kumira",
+              "arrivalOffsetMinutes": 26,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 21
+            },
+            {
+              "station": "Feni",
+              "arrivalOffsetMinutes": 88,
+              "departureOffsetMinutes": 91,
+              "distanceKm": 69
+            },
+            {
+              "station": "Hasanpur",
+              "arrivalOffsetMinutes": 112,
+              "departureOffsetMinutes": 114,
+              "distanceKm": 86
+            },
+            {
+              "station": "Nangolkot",
+              "arrivalOffsetMinutes": 122,
+              "departureOffsetMinutes": 124,
+              "distanceKm": 92
+            },
+            {
+              "station": "Laksam",
+              "arrivalOffsetMinutes": 137,
+              "departureOffsetMinutes": 140,
+              "distanceKm": 102
+            },
+            {
+              "station": "Cumilla",
+              "arrivalOffsetMinutes": 161,
+              "departureOffsetMinutes": 164,
+              "distanceKm": 119
+            },
+            {
+              "station": "Shashidal",
+              "arrivalOffsetMinutes": 185,
+              "departureOffsetMinutes": 187,
+              "distanceKm": 136
+            },
+            {
+              "station": "Quasba",
+              "arrivalOffsetMinutes": 219,
+              "departureOffsetMinutes": 221,
+              "distanceKm": 162
+            },
+            {
+              "station": "Akhaura",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 248,
+              "distanceKm": 181
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 266,
+              "departureOffsetMinutes": 269,
+              "distanceKm": 195
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 290,
+              "departureOffsetMinutes": 293,
+              "distanceKm": 212
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 308,
+              "departureOffsetMinutes": 310,
+              "distanceKm": 224
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 327,
+              "departureOffsetMinutes": 330,
+              "distanceKm": 238
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 370,
+              "departureOffsetMinutes": 373,
+              "distanceKm": 270
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 400,
+              "departureOffsetMinutes": 400,
+              "distanceKm": 292
+            }
+          ]
+        },
+        {
+          "number": "802",
+          "direction": "Dhaka to Chattogram",
+          "departureTime": "14:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 375,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 65,
+              "departureOffsetMinutes": 68,
+              "distanceKm": 48
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 86,
+              "departureOffsetMinutes": 88,
+              "distanceKm": 62
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 102,
+              "departureOffsetMinutes": 105,
+              "distanceKm": 73
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 124,
+              "departureOffsetMinutes": 128,
+              "distanceKm": 88
+            },
+            {
+              "station": "Akhaura",
+              "arrivalOffsetMinutes": 147,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 103
+            },
+            {
+              "station": "Quasba",
+              "arrivalOffsetMinutes": 166,
+              "departureOffsetMinutes": 168,
+              "distanceKm": 116
+            },
+            {
+              "station": "Shashidal",
+              "arrivalOffsetMinutes": 181,
+              "departureOffsetMinutes": 183,
+              "distanceKm": 126
+            },
+            {
+              "station": "Cumilla",
+              "arrivalOffsetMinutes": 205,
+              "departureOffsetMinutes": 207,
+              "distanceKm": 144
+            },
+            {
+              "station": "Laksam",
+              "arrivalOffsetMinutes": 229,
+              "departureOffsetMinutes": 232,
+              "distanceKm": 162
+            },
+            {
+              "station": "Nangolkot",
+              "arrivalOffsetMinutes": 246,
+              "departureOffsetMinutes": 248,
+              "distanceKm": 173
+            },
+            {
+              "station": "Hasanpur",
+              "arrivalOffsetMinutes": 255,
+              "departureOffsetMinutes": 257,
+              "distanceKm": 179
+            },
+            {
+              "station": "Feni",
+              "arrivalOffsetMinutes": 278,
+              "departureOffsetMinutes": 280,
+              "distanceKm": 196
+            },
+            {
+              "station": "Kumira",
+              "arrivalOffsetMinutes": 341,
+              "departureOffsetMinutes": 343,
+              "distanceKm": 245
+            },
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 375,
+              "departureOffsetMinutes": 375,
+              "distanceKm": 271
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CHILAHATI EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/chilahati-express",
+      "directions": [
+        {
+          "number": "805",
+          "direction": "Dhaka to Chilahati",
+          "departureTime": "17:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "durationMinutes": 585,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 54,
+              "distanceKm": 36
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 230,
+              "departureOffsetMinutes": 232,
+              "distanceKm": 177
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 241,
+              "departureOffsetMinutes": 243,
+              "distanceKm": 184
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 267,
+              "departureOffsetMinutes": 270,
+              "distanceKm": 203
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 330,
+              "departureOffsetMinutes": 335,
+              "distanceKm": 251
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 379,
+              "departureOffsetMinutes": 382,
+              "distanceKm": 286
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 411,
+              "departureOffsetMinutes": 413,
+              "distanceKm": 309
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 424,
+              "departureOffsetMinutes": 426,
+              "distanceKm": 318
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 460,
+              "departureOffsetMinutes": 480,
+              "distanceKm": 345
+            },
+            {
+              "station": "Saidpur",
+              "arrivalOffsetMinutes": 497,
+              "departureOffsetMinutes": 502,
+              "distanceKm": 359
+            },
+            {
+              "station": "Nilphamari",
+              "arrivalOffsetMinutes": 521,
+              "departureOffsetMinutes": 524,
+              "distanceKm": 374
+            },
+            {
+              "station": "Domar",
+              "arrivalOffsetMinutes": 540,
+              "departureOffsetMinutes": 543,
+              "distanceKm": 387
+            },
+            {
+              "station": "Chilahati",
+              "arrivalOffsetMinutes": 585,
+              "departureOffsetMinutes": 585,
+              "distanceKm": 421
+            }
+          ]
+        },
+        {
+          "number": "806",
+          "direction": "Chilahati to Dhaka",
+          "departureTime": "06:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "durationMinutes": 535,
+          "stops": [
+            {
+              "station": "Chilahati",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Domar",
+              "arrivalOffsetMinutes": 18,
+              "departureOffsetMinutes": 21,
+              "distanceKm": 14
+            },
+            {
+              "station": "Nilphamari",
+              "arrivalOffsetMinutes": 37,
+              "departureOffsetMinutes": 40,
+              "distanceKm": 27
+            },
+            {
+              "station": "Saidpur",
+              "arrivalOffsetMinutes": 59,
+              "departureOffsetMinutes": 64,
+              "distanceKm": 42
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 80,
+              "departureOffsetMinutes": 90,
+              "distanceKm": 55
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 108,
+              "departureOffsetMinutes": 110,
+              "distanceKm": 69
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 121,
+              "departureOffsetMinutes": 123,
+              "distanceKm": 78
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 152,
+              "departureOffsetMinutes": 155,
+              "distanceKm": 101
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 166,
+              "departureOffsetMinutes": 168,
+              "distanceKm": 110
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 200,
+              "distanceKm": 132
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 241,
+              "departureOffsetMinutes": 244,
+              "distanceKm": 165
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 268,
+              "departureOffsetMinutes": 270,
+              "distanceKm": 184
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 279,
+              "departureOffsetMinutes": 281,
+              "distanceKm": 191
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 472,
+              "departureOffsetMinutes": 475,
+              "distanceKm": 344
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 535,
+              "departureOffsetMinutes": 535,
+              "distanceKm": 392
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CHITRA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/chitra-express",
+      "directions": [
+        {
+          "number": "763",
+          "direction": "Khulna to Dhaka",
+          "departureTime": "09:00",
+          "daysOfWeek": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 545,
+          "stops": [
+            {
+              "station": "Khulna",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Noapara",
+              "arrivalOffsetMinutes": 33,
+              "departureOffsetMinutes": 36,
+              "distanceKm": 26
+            },
+            {
+              "station": "Jashore",
+              "arrivalOffsetMinutes": 64,
+              "departureOffsetMinutes": 68,
+              "distanceKm": 48
+            },
+            {
+              "station": "Mubarakganj",
+              "arrivalOffsetMinutes": 109,
+              "departureOffsetMinutes": 111,
+              "distanceKm": 81
+            },
+            {
+              "station": "Kotchandpur",
+              "arrivalOffsetMinutes": 122,
+              "departureOffsetMinutes": 124,
+              "distanceKm": 90
+            },
+            {
+              "station": "Darshana Halt",
+              "arrivalOffsetMinutes": 148,
+              "departureOffsetMinutes": 151,
+              "distanceKm": 109
+            },
+            {
+              "station": "Chuadanga",
+              "arrivalOffsetMinutes": 170,
+              "departureOffsetMinutes": 173,
+              "distanceKm": 124
+            },
+            {
+              "station": "Alamdanga",
+              "arrivalOffsetMinutes": 189,
+              "departureOffsetMinutes": 191,
+              "distanceKm": 137
+            },
+            {
+              "station": "Poradaha",
+              "arrivalOffsetMinutes": 207,
+              "departureOffsetMinutes": 210,
+              "distanceKm": 150
+            },
+            {
+              "station": "Mirpur",
+              "arrivalOffsetMinutes": 220,
+              "departureOffsetMinutes": 222,
+              "distanceKm": 158
+            },
+            {
+              "station": "Bheramara",
+              "arrivalOffsetMinutes": 232,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 166
+            },
+            {
+              "station": "Ishwardi",
+              "arrivalOffsetMinutes": 255,
+              "departureOffsetMinutes": 265,
+              "distanceKm": 182
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 288,
+              "departureOffsetMinutes": 291,
+              "distanceKm": 200
+            },
+            {
+              "station": "Boral Bridge",
+              "arrivalOffsetMinutes": 306,
+              "departureOffsetMinutes": 309,
+              "distanceKm": 212
+            },
+            {
+              "station": "Ullapara",
+              "arrivalOffsetMinutes": 327,
+              "departureOffsetMinutes": 330,
+              "distanceKm": 226
+            },
+            {
+              "station": "SH M Monsur Ali",
+              "arrivalOffsetMinutes": 345,
+              "departureOffsetMinutes": 348,
+              "distanceKm": 238
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 389,
+              "departureOffsetMinutes": 392,
+              "distanceKm": 271
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 412,
+              "departureOffsetMinutes": 414,
+              "distanceKm": 287
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 484,
+              "departureOffsetMinutes": 487,
+              "distanceKm": 343
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 513,
+              "departureOffsetMinutes": 516,
+              "distanceKm": 364
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 545,
+              "departureOffsetMinutes": 545,
+              "distanceKm": 387
+            }
+          ]
+        },
+        {
+          "number": "764",
+          "direction": "Dhaka to Khulna",
+          "departureTime": "19:30",
+          "daysOfWeek": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 550,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 53,
+              "distanceKm": 36
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 116,
+              "departureOffsetMinutes": 118,
+              "distanceKm": 86
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 138,
+              "departureOffsetMinutes": 140,
+              "distanceKm": 102
+            },
+            {
+              "station": "SH M Monsur Ali",
+              "arrivalOffsetMinutes": 156,
+              "departureOffsetMinutes": 159,
+              "distanceKm": 115
+            },
+            {
+              "station": "Ullapara",
+              "arrivalOffsetMinutes": 176,
+              "departureOffsetMinutes": 179,
+              "distanceKm": 129
+            },
+            {
+              "station": "Boral Bridge",
+              "arrivalOffsetMinutes": 197,
+              "departureOffsetMinutes": 200,
+              "distanceKm": 143
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 214,
+              "departureOffsetMinutes": 217,
+              "distanceKm": 154
+            },
+            {
+              "station": "Ishwardi",
+              "arrivalOffsetMinutes": 255,
+              "departureOffsetMinutes": 265,
+              "distanceKm": 184
+            },
+            {
+              "station": "Bheramara",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 208
+            },
+            {
+              "station": "Poradaha",
+              "arrivalOffsetMinutes": 316,
+              "departureOffsetMinutes": 319,
+              "distanceKm": 222
+            },
+            {
+              "station": "Alamdanga",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 337,
+              "distanceKm": 235
+            },
+            {
+              "station": "Chuadanga",
+              "arrivalOffsetMinutes": 354,
+              "departureOffsetMinutes": 357,
+              "distanceKm": 249
+            },
+            {
+              "station": "Kotchandpur",
+              "arrivalOffsetMinutes": 406,
+              "departureOffsetMinutes": 408,
+              "distanceKm": 288
+            },
+            {
+              "station": "Mubarakganj",
+              "arrivalOffsetMinutes": 420,
+              "departureOffsetMinutes": 422,
+              "distanceKm": 298
+            },
+            {
+              "station": "Jashore",
+              "arrivalOffsetMinutes": 457,
+              "departureOffsetMinutes": 462,
+              "distanceKm": 326
+            },
+            {
+              "station": "Noapara",
+              "arrivalOffsetMinutes": 490,
+              "departureOffsetMinutes": 493,
+              "distanceKm": 348
+            },
+            {
+              "station": "Khulna",
+              "arrivalOffsetMinutes": 550,
+              "departureOffsetMinutes": 550,
+              "distanceKm": 394
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "COXS BAZAR EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/coxs-bazar-express",
+      "directions": [
+        {
+          "number": "813",
+          "direction": "Cox's Bazar to Dhaka",
+          "departureTime": "12:30",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 510,
+          "stops": [
+            {
+              "station": "Cox's Bazar",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 190,
+              "departureOffsetMinutes": 210,
+              "distanceKm": 152
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 510,
+              "departureOffsetMinutes": 510,
+              "distanceKm": 392
+            }
+          ]
+        },
+        {
+          "number": "814",
+          "direction": "Dhaka to Cox's Bazar",
+          "departureTime": "23:00",
+          "daysOfWeek": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 500,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Chattogram",
+              "arrivalOffsetMinutes": 280,
+              "departureOffsetMinutes": 320,
+              "distanceKm": 220
+            },
+            {
+              "station": "Cox's Bazar",
+              "arrivalOffsetMinutes": 500,
+              "departureOffsetMinutes": 500,
+              "distanceKm": 364
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DHALARCHAR EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/dhalarchar-express",
+      "directions": [
+        {
+          "number": "779",
+          "direction": "Dhalarchar to Rajshahi",
+          "departureTime": "06:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "durationMinutes": 235,
+          "stops": [
+            {
+              "station": "Dhalarchar",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Badherhat",
+              "arrivalOffsetMinutes": 11,
+              "departureOffsetMinutes": 11,
+              "distanceKm": 9
+            },
+            {
+              "station": "Kashinathpur",
+              "arrivalOffsetMinutes": 27,
+              "departureOffsetMinutes": 27,
+              "distanceKm": 22
+            },
+            {
+              "station": "Sathia Rajapur",
+              "arrivalOffsetMinutes": 43,
+              "departureOffsetMinutes": 43,
+              "distanceKm": 35
+            },
+            {
+              "station": "Tantibandha",
+              "arrivalOffsetMinutes": 56,
+              "departureOffsetMinutes": 56,
+              "distanceKm": 45
+            },
+            {
+              "station": "Dublia",
+              "arrivalOffsetMinutes": 66,
+              "departureOffsetMinutes": 66,
+              "distanceKm": 53
+            },
+            {
+              "station": "Raghabpur",
+              "arrivalOffsetMinutes": 77,
+              "departureOffsetMinutes": 77,
+              "distanceKm": 62
+            },
+            {
+              "station": "Pabna",
+              "arrivalOffsetMinutes": 91,
+              "departureOffsetMinutes": 94,
+              "distanceKm": 73
+            },
+            {
+              "station": "Tebunia",
+              "arrivalOffsetMinutes": 106,
+              "departureOffsetMinutes": 106,
+              "distanceKm": 83
+            },
+            {
+              "station": "Dashuria",
+              "arrivalOffsetMinutes": 120,
+              "departureOffsetMinutes": 120,
+              "distanceKm": 94
+            },
+            {
+              "station": "Majhgram",
+              "arrivalOffsetMinutes": 133,
+              "departureOffsetMinutes": 133,
+              "distanceKm": 104
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 150,
+              "departureOffsetMinutes": 153,
+              "distanceKm": 118
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 162,
+              "departureOffsetMinutes": 165,
+              "distanceKm": 125
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 174,
+              "departureOffsetMinutes": 177,
+              "distanceKm": 132
+            },
+            {
+              "station": "Arani",
+              "arrivalOffsetMinutes": 188,
+              "departureOffsetMinutes": 188,
+              "distanceKm": 141
+            },
+            {
+              "station": "Sardah Road",
+              "arrivalOffsetMinutes": 206,
+              "departureOffsetMinutes": 208,
+              "distanceKm": 155
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 177
+            }
+          ]
+        },
+        {
+          "number": "780",
+          "direction": "Rajshahi to Dhalarchar",
+          "departureTime": "17:20",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 235,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Sardah Road",
+              "arrivalOffsetMinutes": 17,
+              "departureOffsetMinutes": 19,
+              "distanceKm": 14
+            },
+            {
+              "station": "Arani",
+              "arrivalOffsetMinutes": 35,
+              "departureOffsetMinutes": 35,
+              "distanceKm": 27
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 49,
+              "departureOffsetMinutes": 51,
+              "distanceKm": 38
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 59,
+              "departureOffsetMinutes": 61,
+              "distanceKm": 44
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 70,
+              "departureOffsetMinutes": 72,
+              "distanceKm": 51
+            },
+            {
+              "station": "Majhgram",
+              "arrivalOffsetMinutes": 78,
+              "departureOffsetMinutes": 78,
+              "distanceKm": 56
+            },
+            {
+              "station": "Dashuria",
+              "arrivalOffsetMinutes": 92,
+              "departureOffsetMinutes": 92,
+              "distanceKm": 67
+            },
+            {
+              "station": "Tebunia",
+              "arrivalOffsetMinutes": 108,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 80
+            },
+            {
+              "station": "Pabna",
+              "arrivalOffsetMinutes": 123,
+              "departureOffsetMinutes": 125,
+              "distanceKm": 92
+            },
+            {
+              "station": "Raghabpur",
+              "arrivalOffsetMinutes": 135,
+              "departureOffsetMinutes": 135,
+              "distanceKm": 100
+            },
+            {
+              "station": "Dublia",
+              "arrivalOffsetMinutes": 149,
+              "departureOffsetMinutes": 149,
+              "distanceKm": 111
+            },
+            {
+              "station": "Tantibandha",
+              "arrivalOffsetMinutes": 158,
+              "departureOffsetMinutes": 158,
+              "distanceKm": 118
+            },
+            {
+              "station": "Sathia Rajapur",
+              "arrivalOffsetMinutes": 172,
+              "departureOffsetMinutes": 172,
+              "distanceKm": 129
+            },
+            {
+              "station": "Kashinathpur",
+              "arrivalOffsetMinutes": 190,
+              "departureOffsetMinutes": 190,
+              "distanceKm": 143
+            },
+            {
+              "station": "Badherhat",
+              "arrivalOffsetMinutes": 208,
+              "departureOffsetMinutes": 208,
+              "distanceKm": 157
+            },
+            {
+              "station": "Dhalarchar",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 179
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DHUMKETU EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/dhumketu-express",
+      "directions": [
+        {
+          "number": "769",
+          "direction": "Dhaka to Rajshahi",
+          "departureTime": "06:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "durationMinutes": 340,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 53,
+              "distanceKm": 36
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 107,
+              "departureOffsetMinutes": 109,
+              "distanceKm": 79
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 129,
+              "departureOffsetMinutes": 131,
+              "distanceKm": 95
+            },
+            {
+              "station": "SH M Monsur Ali",
+              "arrivalOffsetMinutes": 147,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 108
+            },
+            {
+              "station": "Jamtail",
+              "arrivalOffsetMinutes": 158,
+              "departureOffsetMinutes": 164,
+              "distanceKm": 114
+            },
+            {
+              "station": "Ullapara",
+              "arrivalOffsetMinutes": 176,
+              "departureOffsetMinutes": 179,
+              "distanceKm": 124
+            },
+            {
+              "station": "Boral Bridge",
+              "arrivalOffsetMinutes": 208,
+              "departureOffsetMinutes": 211,
+              "distanceKm": 147
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 224,
+              "departureOffsetMinutes": 227,
+              "distanceKm": 157
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 252,
+              "departureOffsetMinutes": 255,
+              "distanceKm": 177
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 273,
+              "departureOffsetMinutes": 276,
+              "distanceKm": 191
+            },
+            {
+              "station": "Arani",
+              "arrivalOffsetMinutes": 287,
+              "departureOffsetMinutes": 289,
+              "distanceKm": 200
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 340,
+              "departureOffsetMinutes": 340,
+              "distanceKm": 241
+            }
+          ]
+        },
+        {
+          "number": "770",
+          "direction": "Rajshahi to Dhaka",
+          "departureTime": "23:20",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 320,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Arani",
+              "arrivalOffsetMinutes": 31,
+              "departureOffsetMinutes": 31,
+              "distanceKm": 25
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 45,
+              "departureOffsetMinutes": 47,
+              "distanceKm": 36
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 62,
+              "departureOffsetMinutes": 65,
+              "distanceKm": 48
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 85,
+              "departureOffsetMinutes": 88,
+              "distanceKm": 64
+            },
+            {
+              "station": "Boral Bridge",
+              "arrivalOffsetMinutes": 105,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 78
+            },
+            {
+              "station": "SH M Monsur Ali",
+              "arrivalOffsetMinutes": 157,
+              "departureOffsetMinutes": 159,
+              "distanceKm": 117
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 176,
+              "departureOffsetMinutes": 178,
+              "distanceKm": 131
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 252,
+              "departureOffsetMinutes": 255,
+              "distanceKm": 190
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 320,
+              "departureOffsetMinutes": 320,
+              "distanceKm": 242
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DOLONCHAPA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/dolonchapa-express",
+      "directions": [
+        {
+          "number": "767",
+          "direction": "Santahar to Panchagarh",
+          "departureTime": "11:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 580,
+          "stops": [
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Talora",
+              "arrivalOffsetMinutes": 28,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 22
+            },
+            {
+              "station": "Bogura",
+              "arrivalOffsetMinutes": 53,
+              "departureOffsetMinutes": 61,
+              "distanceKm": 42
+            },
+            {
+              "station": "Sonatola",
+              "arrivalOffsetMinutes": 110,
+              "departureOffsetMinutes": 112,
+              "distanceKm": 81
+            },
+            {
+              "station": "Mahimaganj",
+              "arrivalOffsetMinutes": 122,
+              "departureOffsetMinutes": 122,
+              "distanceKm": 89
+            },
+            {
+              "station": "Bonar Para",
+              "arrivalOffsetMinutes": 133,
+              "departureOffsetMinutes": 138,
+              "distanceKm": 98
+            },
+            {
+              "station": "Badiakhali",
+              "arrivalOffsetMinutes": 148,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 106
+            },
+            {
+              "station": "Gaibandha",
+              "arrivalOffsetMinutes": 165,
+              "departureOffsetMinutes": 170,
+              "distanceKm": 118
+            },
+            {
+              "station": "Bamondanga",
+              "arrivalOffsetMinutes": 201,
+              "departureOffsetMinutes": 204,
+              "distanceKm": 143
+            },
+            {
+              "station": "Pirgacha",
+              "arrivalOffsetMinutes": 222,
+              "departureOffsetMinutes": 225,
+              "distanceKm": 157
+            },
+            {
+              "station": "Kaunia",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 265,
+              "distanceKm": 173
+            },
+            {
+              "station": "Rangpur",
+              "arrivalOffsetMinutes": 288,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 191
+            },
+            {
+              "station": "Badarganj",
+              "arrivalOffsetMinutes": 326,
+              "departureOffsetMinutes": 329,
+              "distanceKm": 213
+            },
+            {
+              "station": "Kholahati",
+              "arrivalOffsetMinutes": 340,
+              "departureOffsetMinutes": 340,
+              "distanceKm": 222
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 355,
+              "departureOffsetMinutes": 380,
+              "distanceKm": 234
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 400,
+              "departureOffsetMinutes": 403,
+              "distanceKm": 250
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 425,
+              "departureOffsetMinutes": 433,
+              "distanceKm": 268
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 468,
+              "departureOffsetMinutes": 470,
+              "distanceKm": 296
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 486,
+              "departureOffsetMinutes": 488,
+              "distanceKm": 309
+            },
+            {
+              "station": "Bhomradah",
+              "arrivalOffsetMinutes": 498,
+              "departureOffsetMinutes": 500,
+              "distanceKm": 317
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 518,
+              "departureOffsetMinutes": 521,
+              "distanceKm": 331
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 540,
+              "departureOffsetMinutes": 542,
+              "distanceKm": 346
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 552,
+              "departureOffsetMinutes": 552,
+              "distanceKm": 354
+            },
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 580,
+              "departureOffsetMinutes": 580,
+              "distanceKm": 376
+            }
+          ]
+        },
+        {
+          "number": "768",
+          "direction": "Panchagarh to Santahar",
+          "departureTime": "06:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 615,
+          "stops": [
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 21,
+              "departureOffsetMinutes": 21,
+              "distanceKm": 17
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 33,
+              "departureOffsetMinutes": 35,
+              "distanceKm": 27
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 54,
+              "distanceKm": 40
+            },
+            {
+              "station": "Bhomradah",
+              "arrivalOffsetMinutes": 73,
+              "departureOffsetMinutes": 75,
+              "distanceKm": 55
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 85,
+              "departureOffsetMinutes": 87,
+              "distanceKm": 63
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 103,
+              "departureOffsetMinutes": 106,
+              "distanceKm": 76
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 141,
+              "departureOffsetMinutes": 151,
+              "distanceKm": 104
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 170,
+              "departureOffsetMinutes": 172,
+              "distanceKm": 119
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 220,
+              "distanceKm": 137
+            },
+            {
+              "station": "Kholahati",
+              "arrivalOffsetMinutes": 232,
+              "departureOffsetMinutes": 232,
+              "distanceKm": 147
+            },
+            {
+              "station": "Badarganj",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 248,
+              "distanceKm": 157
+            },
+            {
+              "station": "Rangpur",
+              "arrivalOffsetMinutes": 275,
+              "departureOffsetMinutes": 280,
+              "distanceKm": 179
+            },
+            {
+              "station": "Kaunia",
+              "arrivalOffsetMinutes": 305,
+              "departureOffsetMinutes": 325,
+              "distanceKm": 199
+            },
+            {
+              "station": "Pirgacha",
+              "arrivalOffsetMinutes": 342,
+              "departureOffsetMinutes": 345,
+              "distanceKm": 213
+            },
+            {
+              "station": "Bamondanga",
+              "arrivalOffsetMinutes": 364,
+              "departureOffsetMinutes": 367,
+              "distanceKm": 228
+            },
+            {
+              "station": "Gaibandha",
+              "arrivalOffsetMinutes": 412,
+              "departureOffsetMinutes": 417,
+              "distanceKm": 264
+            },
+            {
+              "station": "Badiakhali",
+              "arrivalOffsetMinutes": 433,
+              "departureOffsetMinutes": 453,
+              "distanceKm": 277
+            },
+            {
+              "station": "Bonar Para",
+              "arrivalOffsetMinutes": 463,
+              "departureOffsetMinutes": 468,
+              "distanceKm": 285
+            },
+            {
+              "station": "Mahimaganj",
+              "arrivalOffsetMinutes": 477,
+              "departureOffsetMinutes": 477,
+              "distanceKm": 292
+            },
+            {
+              "station": "Sonatola",
+              "arrivalOffsetMinutes": 490,
+              "departureOffsetMinutes": 492,
+              "distanceKm": 302
+            },
+            {
+              "station": "Bogura",
+              "arrivalOffsetMinutes": 529,
+              "departureOffsetMinutes": 545,
+              "distanceKm": 332
+            },
+            {
+              "station": "Talora",
+              "arrivalOffsetMinutes": 583,
+              "departureOffsetMinutes": 583,
+              "distanceKm": 362
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 615,
+              "departureOffsetMinutes": 615,
+              "distanceKm": 388
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DRUTOJAN EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/drutojan-express",
+      "directions": [
+        {
+          "number": "757",
+          "direction": "Dhaka to Panchagarh",
+          "departureTime": "20:45",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 625,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 53,
+              "distanceKm": 36
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 107,
+              "departureOffsetMinutes": 109,
+              "distanceKm": 79
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 129,
+              "departureOffsetMinutes": 131,
+              "distanceKm": 95
+            },
+            {
+              "station": "Jamtail",
+              "arrivalOffsetMinutes": 152,
+              "departureOffsetMinutes": 154,
+              "distanceKm": 112
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 191,
+              "departureOffsetMinutes": 193,
+              "distanceKm": 142
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 244,
+              "departureOffsetMinutes": 247,
+              "distanceKm": 183
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 268,
+              "departureOffsetMinutes": 271,
+              "distanceKm": 200
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 310,
+              "departureOffsetMinutes": 315,
+              "distanceKm": 231
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 337,
+              "distanceKm": 247
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 352,
+              "departureOffsetMinutes": 354,
+              "distanceKm": 259
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 365,
+              "departureOffsetMinutes": 367,
+              "distanceKm": 268
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 387,
+              "departureOffsetMinutes": 389,
+              "distanceKm": 284
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 400,
+              "departureOffsetMinutes": 402,
+              "distanceKm": 293
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 425,
+              "departureOffsetMinutes": 445,
+              "distanceKm": 311
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 460,
+              "departureOffsetMinutes": 462,
+              "distanceKm": 323
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 480,
+              "departureOffsetMinutes": 485,
+              "distanceKm": 337
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 515,
+              "departureOffsetMinutes": 517,
+              "distanceKm": 361
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 531,
+              "departureOffsetMinutes": 534,
+              "distanceKm": 372
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 557,
+              "departureOffsetMinutes": 560,
+              "distanceKm": 390
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 577,
+              "departureOffsetMinutes": 593,
+              "distanceKm": 404
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 602,
+              "departureOffsetMinutes": 604,
+              "distanceKm": 411
+            },
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 625,
+              "departureOffsetMinutes": 625,
+              "distanceKm": 428
+            }
+          ]
+        },
+        {
+          "number": "758",
+          "direction": "Panchagarh to Dhaka",
+          "departureTime": "07:20",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 695,
+          "stops": [
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 16,
+              "departureOffsetMinutes": 18,
+              "distanceKm": 13
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 26,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 19
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 42,
+              "departureOffsetMinutes": 45,
+              "distanceKm": 30
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 86,
+              "departureOffsetMinutes": 88,
+              "distanceKm": 63
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 102,
+              "departureOffsetMinutes": 104,
+              "distanceKm": 74
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 136,
+              "departureOffsetMinutes": 146,
+              "distanceKm": 100
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 165,
+              "departureOffsetMinutes": 167,
+              "distanceKm": 115
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 185,
+              "departureOffsetMinutes": 205,
+              "distanceKm": 129
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 223,
+              "departureOffsetMinutes": 226,
+              "distanceKm": 143
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 237,
+              "departureOffsetMinutes": 240,
+              "distanceKm": 152
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 260,
+              "departureOffsetMinutes": 262,
+              "distanceKm": 168
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 273,
+              "departureOffsetMinutes": 276,
+              "distanceKm": 177
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 289,
+              "departureOffsetMinutes": 291,
+              "distanceKm": 187
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 315,
+              "departureOffsetMinutes": 320,
+              "distanceKm": 206
+            },
+            {
+              "station": "Ahsanganj",
+              "arrivalOffsetMinutes": 354,
+              "departureOffsetMinutes": 356,
+              "distanceKm": 233
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 378,
+              "departureOffsetMinutes": 381,
+              "distanceKm": 251
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 426,
+              "departureOffsetMinutes": 428,
+              "distanceKm": 287
+            },
+            {
+              "station": "Chatmohar",
+              "arrivalOffsetMinutes": 448,
+              "departureOffsetMinutes": 451,
+              "distanceKm": 303
+            },
+            {
+              "station": "Jamtail",
+              "arrivalOffsetMinutes": 488,
+              "departureOffsetMinutes": 490,
+              "distanceKm": 333
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 516,
+              "departureOffsetMinutes": 518,
+              "distanceKm": 354
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 538,
+              "departureOffsetMinutes": 548,
+              "distanceKm": 370
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 628,
+              "departureOffsetMinutes": 633,
+              "distanceKm": 434
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 695,
+              "departureOffsetMinutes": 695,
+              "distanceKm": 484
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EGAROSINDHUR GODHULI",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/egarosindhur-godhuli",
+      "directions": [
+        {
+          "number": "749",
+          "direction": "Dhaka to Kishorganj",
+          "departureTime": "18:45",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 235,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 68,
+              "departureOffsetMinutes": 70,
+              "distanceKm": 50
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 87,
+              "departureOffsetMinutes": 89,
+              "distanceKm": 64
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 105,
+              "departureOffsetMinutes": 125,
+              "distanceKm": 77
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 144,
+              "departureOffsetMinutes": 146,
+              "distanceKm": 92
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 155,
+              "departureOffsetMinutes": 157,
+              "distanceKm": 99
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 165,
+              "departureOffsetMinutes": 167,
+              "distanceKm": 105
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 183,
+              "departureOffsetMinutes": 185,
+              "distanceKm": 118
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 197,
+              "distanceKm": 126
+            },
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 156
+            }
+          ]
+        },
+        {
+          "number": "750",
+          "direction": "Kishorganj to Dhaka",
+          "departureTime": "12:50",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 235,
+          "stops": [
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 16,
+              "departureOffsetMinutes": 18,
+              "distanceKm": 13
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 41,
+              "departureOffsetMinutes": 43,
+              "distanceKm": 31
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 62,
+              "departureOffsetMinutes": 64,
+              "distanceKm": 46
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 73,
+              "departureOffsetMinutes": 75,
+              "distanceKm": 53
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 83,
+              "departureOffsetMinutes": 85,
+              "distanceKm": 59
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 110,
+              "departureOffsetMinutes": 130,
+              "distanceKm": 79
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 143,
+              "departureOffsetMinutes": 145,
+              "distanceKm": 89
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 159,
+              "departureOffsetMinutes": 161,
+              "distanceKm": 100
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 202,
+              "departureOffsetMinutes": 202,
+              "distanceKm": 133
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EGAROSINDHUR PROVATI",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/egarosindhur-provati",
+      "directions": [
+        {
+          "number": "737",
+          "direction": "Dhaka to Kishorganj",
+          "departureTime": "07:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 235,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 67,
+              "departureOffsetMinutes": 69,
+              "distanceKm": 49
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 83,
+              "departureOffsetMinutes": 85,
+              "distanceKm": 60
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 98,
+              "departureOffsetMinutes": 118,
+              "distanceKm": 70
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 137,
+              "departureOffsetMinutes": 139,
+              "distanceKm": 85
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 147,
+              "departureOffsetMinutes": 149,
+              "distanceKm": 91
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 157,
+              "departureOffsetMinutes": 159,
+              "distanceKm": 97
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 175,
+              "departureOffsetMinutes": 177,
+              "distanceKm": 110
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 187,
+              "departureOffsetMinutes": 189,
+              "distanceKm": 118
+            },
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 235,
+              "distanceKm": 155
+            }
+          ]
+        },
+        {
+          "number": "738",
+          "direction": "Kishorganj to Dhaka",
+          "departureTime": "06:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 245,
+          "stops": [
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 15,
+              "departureOffsetMinutes": 17,
+              "distanceKm": 12
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 27,
+              "departureOffsetMinutes": 29,
+              "distanceKm": 20
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 45,
+              "departureOffsetMinutes": 47,
+              "distanceKm": 33
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 55,
+              "departureOffsetMinutes": 57,
+              "distanceKm": 39
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 65,
+              "departureOffsetMinutes": 67,
+              "distanceKm": 45
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 90,
+              "departureOffsetMinutes": 110,
+              "distanceKm": 63
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 128,
+              "departureOffsetMinutes": 130,
+              "distanceKm": 77
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 152,
+              "departureOffsetMinutes": 154,
+              "distanceKm": 95
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 203,
+              "departureOffsetMinutes": 203,
+              "distanceKm": 134
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 245,
+              "distanceKm": 168
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EKOTA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/ekota-express",
+      "directions": [
+        {
+          "number": "705",
+          "direction": "Dhaka to Panchagarh",
+          "departureTime": "10:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 645,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 51,
+              "departureOffsetMinutes": 54,
+              "distanceKm": 36
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 108,
+              "departureOffsetMinutes": 110,
+              "distanceKm": 79
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 130,
+              "departureOffsetMinutes": 132,
+              "distanceKm": 95
+            },
+            {
+              "station": "SH M Monsur Ali",
+              "arrivalOffsetMinutes": 148,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 108
+            },
+            {
+              "station": "Ullapara",
+              "arrivalOffsetMinutes": 166,
+              "departureOffsetMinutes": 169,
+              "distanceKm": 121
+            },
+            {
+              "station": "Ishwardi Bypass",
+              "arrivalOffsetMinutes": 234,
+              "departureOffsetMinutes": 236,
+              "distanceKm": 173
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 278,
+              "departureOffsetMinutes": 282,
+              "distanceKm": 207
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 345,
+              "departureOffsetMinutes": 350,
+              "distanceKm": 257
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 370,
+              "departureOffsetMinutes": 372,
+              "distanceKm": 273
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 395,
+              "departureOffsetMinutes": 398,
+              "distanceKm": 291
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 417,
+              "departureOffsetMinutes": 419,
+              "distanceKm": 306
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 439,
+              "departureOffsetMinutes": 442,
+              "distanceKm": 322
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 453,
+              "departureOffsetMinutes": 456,
+              "distanceKm": 331
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 480,
+              "departureOffsetMinutes": 490,
+              "distanceKm": 350
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 505,
+              "departureOffsetMinutes": 507,
+              "distanceKm": 362
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 525,
+              "departureOffsetMinutes": 530,
+              "distanceKm": 376
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 560,
+              "departureOffsetMinutes": 562,
+              "distanceKm": 400
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 576,
+              "departureOffsetMinutes": 578,
+              "distanceKm": 411
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 600,
+              "departureOffsetMinutes": 603,
+              "distanceKm": 429
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 618,
+              "departureOffsetMinutes": 620,
+              "distanceKm": 441
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 627,
+              "departureOffsetMinutes": 629,
+              "distanceKm": 447
+            },
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 645,
+              "departureOffsetMinutes": 645,
+              "distanceKm": 460
+            }
+          ]
+        },
+        {
+          "number": "706",
+          "direction": "Panchagarh to Dhaka",
+          "departureTime": "21:10",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 610,
+          "stops": [
+            {
+              "station": "Panchagarh",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Kismat",
+              "arrivalOffsetMinutes": 15,
+              "departureOffsetMinutes": 17,
+              "distanceKm": 12
+            },
+            {
+              "station": "Ruhia",
+              "arrivalOffsetMinutes": 24,
+              "departureOffsetMinutes": 26,
+              "distanceKm": 18
+            },
+            {
+              "station": "Thakurgaon Road",
+              "arrivalOffsetMinutes": 41,
+              "departureOffsetMinutes": 44,
+              "distanceKm": 30
+            },
+            {
+              "station": "Pirganj",
+              "arrivalOffsetMinutes": 66,
+              "departureOffsetMinutes": 68,
+              "distanceKm": 48
+            },
+            {
+              "station": "Setabganj",
+              "arrivalOffsetMinutes": 82,
+              "departureOffsetMinutes": 84,
+              "distanceKm": 59
+            },
+            {
+              "station": "Dinajpur",
+              "arrivalOffsetMinutes": 115,
+              "departureOffsetMinutes": 123,
+              "distanceKm": 84
+            },
+            {
+              "station": "Chirirbandar",
+              "arrivalOffsetMinutes": 140,
+              "departureOffsetMinutes": 142,
+              "distanceKm": 98
+            },
+            {
+              "station": "Parbatipur",
+              "arrivalOffsetMinutes": 160,
+              "departureOffsetMinutes": 165,
+              "distanceKm": 112
+            },
+            {
+              "station": "Fulbari",
+              "arrivalOffsetMinutes": 198,
+              "departureOffsetMinutes": 201,
+              "distanceKm": 138
+            },
+            {
+              "station": "Birampur",
+              "arrivalOffsetMinutes": 212,
+              "departureOffsetMinutes": 215,
+              "distanceKm": 147
+            },
+            {
+              "station": "Panchbibi",
+              "arrivalOffsetMinutes": 235,
+              "departureOffsetMinutes": 237,
+              "distanceKm": 163
+            },
+            {
+              "station": "Joypurhat",
+              "arrivalOffsetMinutes": 248,
+              "departureOffsetMinutes": 251,
+              "distanceKm": 172
+            },
+            {
+              "station": "Akkelpur",
+              "arrivalOffsetMinutes": 265,
+              "departureOffsetMinutes": 267,
+              "distanceKm": 183
+            },
+            {
+              "station": "Santahar",
+              "arrivalOffsetMinutes": 285,
+              "departureOffsetMinutes": 290,
+              "distanceKm": 197
+            },
+            {
+              "station": "Natore",
+              "arrivalOffsetMinutes": 331,
+              "departureOffsetMinutes": 334,
+              "distanceKm": 230
+            },
+            {
+              "station": "Ullapara",
+              "arrivalOffsetMinutes": 422,
+              "departureOffsetMinutes": 425,
+              "distanceKm": 300
+            },
+            {
+              "station": "Ibrahimabad",
+              "arrivalOffsetMinutes": 460,
+              "departureOffsetMinutes": 462,
+              "distanceKm": 328
+            },
+            {
+              "station": "Tangail",
+              "arrivalOffsetMinutes": 482,
+              "departureOffsetMinutes": 484,
+              "distanceKm": 344
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 548,
+              "departureOffsetMinutes": 551,
+              "distanceKm": 395
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 610,
+              "departureOffsetMinutes": 610,
+              "distanceKm": 442
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HAWR EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/hawr-express",
+      "directions": [
+        {
+          "number": "777",
+          "direction": "Dhaka to Mohanganj",
+          "departureTime": "22:15",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 355,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 53,
+              "departureOffsetMinutes": 55,
+              "distanceKm": 38
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 132,
+              "departureOffsetMinutes": 134,
+              "distanceKm": 100
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 180,
+              "departureOffsetMinutes": 200,
+              "distanceKm": 137
+            },
+            {
+              "station": "Gouripur Myn",
+              "arrivalOffsetMinutes": 225,
+              "departureOffsetMinutes": 230,
+              "distanceKm": 157
+            },
+            {
+              "station": "Shyamgonj",
+              "arrivalOffsetMinutes": 243,
+              "departureOffsetMinutes": 246,
+              "distanceKm": 167
+            },
+            {
+              "station": "Netrakona",
+              "arrivalOffsetMinutes": 265,
+              "departureOffsetMinutes": 268,
+              "distanceKm": 182
+            },
+            {
+              "station": "Thakrokona",
+              "arrivalOffsetMinutes": 282,
+              "departureOffsetMinutes": 282,
+              "distanceKm": 193
+            },
+            {
+              "station": "Barhatta",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 203
+            },
+            {
+              "station": "Mohanganj",
+              "arrivalOffsetMinutes": 355,
+              "departureOffsetMinutes": 355,
+              "distanceKm": 249
+            }
+          ]
+        },
+        {
+          "number": "778",
+          "direction": "Mohanganj to Dhaka",
+          "departureTime": "08:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "durationMinutes": 355,
+          "stops": [
+            {
+              "station": "Mohanganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Barhatta",
+              "arrivalOffsetMinutes": 14,
+              "departureOffsetMinutes": 16,
+              "distanceKm": 11
+            },
+            {
+              "station": "Thakrokona",
+              "arrivalOffsetMinutes": 26,
+              "departureOffsetMinutes": 26,
+              "distanceKm": 19
+            },
+            {
+              "station": "Netrakona",
+              "arrivalOffsetMinutes": 47,
+              "departureOffsetMinutes": 52,
+              "distanceKm": 36
+            },
+            {
+              "station": "Shyamgonj",
+              "arrivalOffsetMinutes": 75,
+              "departureOffsetMinutes": 78,
+              "distanceKm": 54
+            },
+            {
+              "station": "Gouripur Myn",
+              "arrivalOffsetMinutes": 91,
+              "departureOffsetMinutes": 94,
+              "distanceKm": 64
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 134,
+              "departureOffsetMinutes": 154,
+              "distanceKm": 96
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 199,
+              "departureOffsetMinutes": 202,
+              "distanceKm": 132
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 293,
+              "departureOffsetMinutes": 295,
+              "distanceKm": 205
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 322,
+              "departureOffsetMinutes": 325,
+              "distanceKm": 227
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 355,
+              "departureOffsetMinutes": 355,
+              "distanceKm": 251
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JAMUNA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/jamuna-express",
+      "directions": [
+        {
+          "number": "745",
+          "direction": "Dhaka to Tarakandi",
+          "departureTime": "16:45",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 405,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 53,
+              "departureOffsetMinutes": 56,
+              "distanceKm": 38
+            },
+            {
+              "station": "Sreepur",
+              "arrivalOffsetMinutes": 92,
+              "departureOffsetMinutes": 92,
+              "distanceKm": 67
+            },
+            {
+              "station": "Kaoraid",
+              "arrivalOffsetMinutes": 131,
+              "departureOffsetMinutes": 131,
+              "distanceKm": 98
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 157,
+              "departureOffsetMinutes": 160,
+              "distanceKm": 119
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 227,
+              "departureOffsetMinutes": 232,
+              "distanceKm": 173
+            },
+            {
+              "station": "Bidyaganj",
+              "arrivalOffsetMinutes": 268,
+              "departureOffsetMinutes": 270,
+              "distanceKm": 202
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 283,
+              "departureOffsetMinutes": 285,
+              "distanceKm": 212
+            },
+            {
+              "station": "Narundi",
+              "arrivalOffsetMinutes": 296,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 221
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 320,
+              "departureOffsetMinutes": 324,
+              "distanceKm": 239
+            },
+            {
+              "station": "Sarishabari",
+              "arrivalOffsetMinutes": 373,
+              "departureOffsetMinutes": 376,
+              "distanceKm": 278
+            },
+            {
+              "station": "Tarakandi",
+              "arrivalOffsetMinutes": 405,
+              "departureOffsetMinutes": 405,
+              "distanceKm": 301
+            }
+          ]
+        },
+        {
+          "number": "746",
+          "direction": "Tarakandi to Dhaka",
+          "departureTime": "02:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 360,
+          "stops": [
+            {
+              "station": "Tarakandi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Sarishabari",
+              "arrivalOffsetMinutes": 15,
+              "departureOffsetMinutes": 18,
+              "distanceKm": 12
+            },
+            {
+              "station": "Jamalpur Town",
+              "arrivalOffsetMinutes": 66,
+              "departureOffsetMinutes": 71,
+              "distanceKm": 50
+            },
+            {
+              "station": "Narundi",
+              "arrivalOffsetMinutes": 93,
+              "departureOffsetMinutes": 95,
+              "distanceKm": 68
+            },
+            {
+              "station": "Piyarpur",
+              "arrivalOffsetMinutes": 106,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 77
+            },
+            {
+              "station": "Bidyaganj",
+              "arrivalOffsetMinutes": 121,
+              "departureOffsetMinutes": 123,
+              "distanceKm": 87
+            },
+            {
+              "station": "Mymensingh",
+              "arrivalOffsetMinutes": 145,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 105
+            },
+            {
+              "station": "Gafargaon",
+              "arrivalOffsetMinutes": 196,
+              "departureOffsetMinutes": 198,
+              "distanceKm": 142
+            },
+            {
+              "station": "Kaoraid",
+              "arrivalOffsetMinutes": 222,
+              "departureOffsetMinutes": 222,
+              "distanceKm": 161
+            },
+            {
+              "station": "Sreepur",
+              "arrivalOffsetMinutes": 255,
+              "departureOffsetMinutes": 255,
+              "distanceKm": 187
+            },
+            {
+              "station": "Joydebpur",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 297,
+              "distanceKm": 219
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 323,
+              "departureOffsetMinutes": 323,
+              "distanceKm": 240
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 360,
+              "departureOffsetMinutes": 360,
+              "distanceKm": 270
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JAYENTIKA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/jayentika-express",
+      "directions": [
+        {
+          "number": "717",
+          "direction": "Dhaka to Sylhet",
+          "departureTime": "11:15",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 465,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Ashuganj",
+              "arrivalOffsetMinutes": 100,
+              "departureOffsetMinutes": 102,
+              "distanceKm": 76
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 116,
+              "departureOffsetMinutes": 120,
+              "distanceKm": 87
+            },
+            {
+              "station": "Azampur",
+              "arrivalOffsetMinutes": 142,
+              "departureOffsetMinutes": 144,
+              "distanceKm": 105
+            },
+            {
+              "station": "Mukundapur",
+              "arrivalOffsetMinutes": 157,
+              "departureOffsetMinutes": 159,
+              "distanceKm": 115
+            },
+            {
+              "station": "Harashpur",
+              "arrivalOffsetMinutes": 169,
+              "departureOffsetMinutes": 171,
+              "distanceKm": 123
+            },
+            {
+              "station": "Montola",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 198,
+              "distanceKm": 142
+            },
+            {
+              "station": "Nayapara",
+              "arrivalOffsetMinutes": 212,
+              "departureOffsetMinutes": 214,
+              "distanceKm": 153
+            },
+            {
+              "station": "Shahaji Bazar",
+              "arrivalOffsetMinutes": 225,
+              "departureOffsetMinutes": 227,
+              "distanceKm": 162
+            },
+            {
+              "station": "Shaistaganj",
+              "arrivalOffsetMinutes": 246,
+              "departureOffsetMinutes": 249,
+              "distanceKm": 177
+            },
+            {
+              "station": "Sreemangal",
+              "arrivalOffsetMinutes": 286,
+              "departureOffsetMinutes": 289,
+              "distanceKm": 207
+            },
+            {
+              "station": "Bhanugach",
+              "arrivalOffsetMinutes": 308,
+              "departureOffsetMinutes": 310,
+              "distanceKm": 222
+            },
+            {
+              "station": "Kulaura",
+              "arrivalOffsetMinutes": 350,
+              "departureOffsetMinutes": 354,
+              "distanceKm": 254
+            },
+            {
+              "station": "Maijgaon",
+              "arrivalOffsetMinutes": 378,
+              "departureOffsetMinutes": 380,
+              "distanceKm": 273
+            },
+            {
+              "station": "Sylhet",
+              "arrivalOffsetMinutes": 465,
+              "departureOffsetMinutes": 465,
+              "distanceKm": 341
+            }
+          ]
+        },
+        {
+          "number": "718",
+          "direction": "Sylhet to Dhaka",
+          "departureTime": "12:00",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "durationMinutes": 435,
+          "stops": [
+            {
+              "station": "Sylhet",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Maijgaon",
+              "arrivalOffsetMinutes": 48,
+              "departureOffsetMinutes": 50,
+              "distanceKm": 38
+            },
+            {
+              "station": "Kulaura",
+              "arrivalOffsetMinutes": 77,
+              "departureOffsetMinutes": 80,
+              "distanceKm": 60
+            },
+            {
+              "station": "Bhanugach",
+              "arrivalOffsetMinutes": 139,
+              "departureOffsetMinutes": 141,
+              "distanceKm": 107
+            },
+            {
+              "station": "Sreemangal",
+              "arrivalOffsetMinutes": 160,
+              "departureOffsetMinutes": 165,
+              "distanceKm": 122
+            },
+            {
+              "station": "Shaistaganj",
+              "arrivalOffsetMinutes": 202,
+              "departureOffsetMinutes": 205,
+              "distanceKm": 152
+            },
+            {
+              "station": "Shahaji Bazar",
+              "arrivalOffsetMinutes": 217,
+              "departureOffsetMinutes": 219,
+              "distanceKm": 162
+            },
+            {
+              "station": "Nayapara",
+              "arrivalOffsetMinutes": 230,
+              "departureOffsetMinutes": 232,
+              "distanceKm": 171
+            },
+            {
+              "station": "Montola",
+              "arrivalOffsetMinutes": 247,
+              "departureOffsetMinutes": 249,
+              "distanceKm": 183
+            },
+            {
+              "station": "Harashpur",
+              "arrivalOffsetMinutes": 258,
+              "departureOffsetMinutes": 260,
+              "distanceKm": 190
+            },
+            {
+              "station": "Mukundapur",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 272,
+              "distanceKm": 198
+            },
+            {
+              "station": "Azampur",
+              "arrivalOffsetMinutes": 286,
+              "departureOffsetMinutes": 288,
+              "distanceKm": 209
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 309,
+              "departureOffsetMinutes": 313,
+              "distanceKm": 226
+            },
+            {
+              "station": "Ashuganj",
+              "arrivalOffsetMinutes": 328,
+              "departureOffsetMinutes": 330,
+              "distanceKm": 238
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 400,
+              "departureOffsetMinutes": 400,
+              "distanceKm": 294
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 435,
+              "departureOffsetMinutes": 435,
+              "distanceKm": 322
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KAPOTAKSHA EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/kapotaksha-express",
+      "directions": [
+        {
+          "number": "715",
+          "direction": "Khulna to Rajshahi",
+          "departureTime": "06:45",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 335,
+          "stops": [
+            {
+              "station": "Khulna",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Noapara",
+              "arrivalOffsetMinutes": 33,
+              "departureOffsetMinutes": 35,
+              "distanceKm": 26
+            },
+            {
+              "station": "Jashore",
+              "arrivalOffsetMinutes": 63,
+              "departureOffsetMinutes": 66,
+              "distanceKm": 48
+            },
+            {
+              "station": "Mubarakganj",
+              "arrivalOffsetMinutes": 93,
+              "departureOffsetMinutes": 95,
+              "distanceKm": 70
+            },
+            {
+              "station": "Kotchandpur",
+              "arrivalOffsetMinutes": 106,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 79
+            },
+            {
+              "station": "Safdarpur",
+              "arrivalOffsetMinutes": 117,
+              "departureOffsetMinutes": 117,
+              "distanceKm": 86
+            },
+            {
+              "station": "Darshana Halt",
+              "arrivalOffsetMinutes": 137,
+              "departureOffsetMinutes": 140,
+              "distanceKm": 102
+            },
+            {
+              "station": "Chuadanga",
+              "arrivalOffsetMinutes": 159,
+              "departureOffsetMinutes": 162,
+              "distanceKm": 117
+            },
+            {
+              "station": "Alamdanga",
+              "arrivalOffsetMinutes": 177,
+              "departureOffsetMinutes": 179,
+              "distanceKm": 129
+            },
+            {
+              "station": "Poradaha",
+              "arrivalOffsetMinutes": 195,
+              "departureOffsetMinutes": 198,
+              "distanceKm": 142
+            },
+            {
+              "station": "Mirpur",
+              "arrivalOffsetMinutes": 208,
+              "departureOffsetMinutes": 210,
+              "distanceKm": 150
+            },
+            {
+              "station": "Bheramara",
+              "arrivalOffsetMinutes": 220,
+              "departureOffsetMinutes": 222,
+              "distanceKm": 158
+            },
+            {
+              "station": "Paksey",
+              "arrivalOffsetMinutes": 234,
+              "departureOffsetMinutes": 236,
+              "distanceKm": 168
+            },
+            {
+              "station": "Ishwardi",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 265,
+              "distanceKm": 175
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 277,
+              "departureOffsetMinutes": 279,
+              "distanceKm": 185
+            },
+            {
+              "station": "Abdulpur",
+              "arrivalOffsetMinutes": 300,
+              "departureOffsetMinutes": 300,
+              "distanceKm": 202
+            },
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 335,
+              "departureOffsetMinutes": 335,
+              "distanceKm": 230
+            }
+          ]
+        },
+        {
+          "number": "716",
+          "direction": "Rajshahi to Khulna",
+          "departureTime": "14:30",
+          "daysOfWeek": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "durationMinutes": 355,
+          "stops": [
+            {
+              "station": "Rajshahi",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Azim Nagar",
+              "arrivalOffsetMinutes": 46,
+              "departureOffsetMinutes": 48,
+              "distanceKm": 37
+            },
+            {
+              "station": "Ishwardi",
+              "arrivalOffsetMinutes": 60,
+              "departureOffsetMinutes": 75,
+              "distanceKm": 47
+            },
+            {
+              "station": "Paksey",
+              "arrivalOffsetMinutes": 85,
+              "departureOffsetMinutes": 87,
+              "distanceKm": 55
+            },
+            {
+              "station": "Bheramara",
+              "arrivalOffsetMinutes": 99,
+              "departureOffsetMinutes": 102,
+              "distanceKm": 65
+            },
+            {
+              "station": "Mirpur",
+              "arrivalOffsetMinutes": 112,
+              "departureOffsetMinutes": 114,
+              "distanceKm": 73
+            },
+            {
+              "station": "Poradaha",
+              "arrivalOffsetMinutes": 124,
+              "departureOffsetMinutes": 127,
+              "distanceKm": 81
+            },
+            {
+              "station": "Alamdanga",
+              "arrivalOffsetMinutes": 143,
+              "departureOffsetMinutes": 145,
+              "distanceKm": 94
+            },
+            {
+              "station": "Chuadanga",
+              "arrivalOffsetMinutes": 161,
+              "departureOffsetMinutes": 164,
+              "distanceKm": 107
+            },
+            {
+              "station": "Darshana Halt",
+              "arrivalOffsetMinutes": 184,
+              "departureOffsetMinutes": 187,
+              "distanceKm": 123
+            },
+            {
+              "station": "Safdarpur",
+              "arrivalOffsetMinutes": 205,
+              "departureOffsetMinutes": 208,
+              "distanceKm": 137
+            },
+            {
+              "station": "Kotchandpur",
+              "arrivalOffsetMinutes": 224,
+              "departureOffsetMinutes": 226,
+              "distanceKm": 150
+            },
+            {
+              "station": "Mubarakganj",
+              "arrivalOffsetMinutes": 238,
+              "departureOffsetMinutes": 240,
+              "distanceKm": 160
+            },
+            {
+              "station": "Jashore",
+              "arrivalOffsetMinutes": 275,
+              "departureOffsetMinutes": 280,
+              "distanceKm": 188
+            },
+            {
+              "station": "Noapara",
+              "arrivalOffsetMinutes": 308,
+              "departureOffsetMinutes": 311,
+              "distanceKm": 210
+            },
+            {
+              "station": "Khulna",
+              "arrivalOffsetMinutes": 355,
+              "departureOffsetMinutes": 355,
+              "distanceKm": 245
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KISHORGANJ EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/kishorganj-express",
+      "directions": [
+        {
+          "number": "781",
+          "direction": "Dhaka to Kishorganj",
+          "departureTime": "10:30",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 220,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 22,
+              "departureOffsetMinutes": 27,
+              "distanceKm": 18
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 66,
+              "departureOffsetMinutes": 69,
+              "distanceKm": 49
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 87,
+              "departureOffsetMinutes": 89,
+              "distanceKm": 63
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 105,
+              "departureOffsetMinutes": 125,
+              "distanceKm": 76
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 144,
+              "departureOffsetMinutes": 146,
+              "distanceKm": 91
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 154,
+              "departureOffsetMinutes": 156,
+              "distanceKm": 97
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 164,
+              "departureOffsetMinutes": 166,
+              "distanceKm": 103
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 181,
+              "departureOffsetMinutes": 183,
+              "distanceKm": 115
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 190,
+              "departureOffsetMinutes": 192,
+              "distanceKm": 121
+            },
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 220,
+              "departureOffsetMinutes": 220,
+              "distanceKm": 143
+            }
+          ]
+        },
+        {
+          "number": "782",
+          "direction": "Kishorganj to Dhaka",
+          "departureTime": "16:00",
+          "daysOfWeek": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 240,
+          "stops": [
+            {
+              "station": "Kishorganj",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Gachihata",
+              "arrivalOffsetMinutes": 15,
+              "departureOffsetMinutes": 17,
+              "distanceKm": 12
+            },
+            {
+              "station": "Manikkhali",
+              "arrivalOffsetMinutes": 27,
+              "departureOffsetMinutes": 29,
+              "distanceKm": 20
+            },
+            {
+              "station": "Sararchar",
+              "arrivalOffsetMinutes": 45,
+              "departureOffsetMinutes": 47,
+              "distanceKm": 33
+            },
+            {
+              "station": "Bajitpur",
+              "arrivalOffsetMinutes": 55,
+              "departureOffsetMinutes": 57,
+              "distanceKm": 39
+            },
+            {
+              "station": "Kuliarchar",
+              "arrivalOffsetMinutes": 65,
+              "departureOffsetMinutes": 67,
+              "distanceKm": 45
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 88,
+              "departureOffsetMinutes": 108,
+              "distanceKm": 62
+            },
+            {
+              "station": "Methikanda",
+              "arrivalOffsetMinutes": 124,
+              "departureOffsetMinutes": 126,
+              "distanceKm": 75
+            },
+            {
+              "station": "Narsingdi",
+              "arrivalOffsetMinutes": 147,
+              "departureOffsetMinutes": 150,
+              "distanceKm": 92
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 200,
+              "departureOffsetMinutes": 200,
+              "distanceKm": 132
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 240,
+              "departureOffsetMinutes": 240,
+              "distanceKm": 164
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PARABAT EXPRESS",
+      "type": "INTERCITY",
+      "sourceUrl": "https://www.trainjatri.com/trains/parabat-express",
+      "directions": [
+        {
+          "number": "709",
+          "direction": "Dhaka to Sylhet",
+          "departureTime": "06:30",
+          "daysOfWeek": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 390,
+          "stops": [
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 23,
+              "departureOffsetMinutes": 28,
+              "distanceKm": 18
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 93,
+              "departureOffsetMinutes": 96,
+              "distanceKm": 70
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 116,
+              "departureOffsetMinutes": 119,
+              "distanceKm": 86
+            },
+            {
+              "station": "Azampur",
+              "arrivalOffsetMinutes": 140,
+              "departureOffsetMinutes": 142,
+              "distanceKm": 103
+            },
+            {
+              "station": "Nayapara",
+              "arrivalOffsetMinutes": 180,
+              "departureOffsetMinutes": 182,
+              "distanceKm": 133
+            },
+            {
+              "station": "Shaistaganj",
+              "arrivalOffsetMinutes": 202,
+              "departureOffsetMinutes": 205,
+              "distanceKm": 149
+            },
+            {
+              "station": "Sreemangal",
+              "arrivalOffsetMinutes": 242,
+              "departureOffsetMinutes": 245,
+              "distanceKm": 179
+            },
+            {
+              "station": "Bhanugach",
+              "arrivalOffsetMinutes": 264,
+              "departureOffsetMinutes": 266,
+              "distanceKm": 194
+            },
+            {
+              "station": "Kulaura",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 217
+            },
+            {
+              "station": "Maijgaon",
+              "arrivalOffsetMinutes": 325,
+              "departureOffsetMinutes": 327,
+              "distanceKm": 239
+            },
+            {
+              "station": "Sylhet",
+              "arrivalOffsetMinutes": 390,
+              "departureOffsetMinutes": 390,
+              "distanceKm": 289
+            }
+          ]
+        },
+        {
+          "number": "710",
+          "direction": "Sylhet to Dhaka",
+          "departureTime": "16:00",
+          "daysOfWeek": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "durationMinutes": 400,
+          "stops": [
+            {
+              "station": "Sylhet",
+              "arrivalOffsetMinutes": 0,
+              "departureOffsetMinutes": 0,
+              "distanceKm": 0
+            },
+            {
+              "station": "Maijgaon",
+              "arrivalOffsetMinutes": 39,
+              "departureOffsetMinutes": 41,
+              "distanceKm": 31
+            },
+            {
+              "station": "Kulaura",
+              "arrivalOffsetMinutes": 66,
+              "departureOffsetMinutes": 69,
+              "distanceKm": 51
+            },
+            {
+              "station": "Bhanugach",
+              "arrivalOffsetMinutes": 99,
+              "departureOffsetMinutes": 101,
+              "distanceKm": 75
+            },
+            {
+              "station": "Sreemangal",
+              "arrivalOffsetMinutes": 119,
+              "departureOffsetMinutes": 122,
+              "distanceKm": 89
+            },
+            {
+              "station": "Shaistaganj",
+              "arrivalOffsetMinutes": 166,
+              "departureOffsetMinutes": 169,
+              "distanceKm": 124
+            },
+            {
+              "station": "Nayapara",
+              "arrivalOffsetMinutes": 190,
+              "departureOffsetMinutes": 192,
+              "distanceKm": 141
+            },
+            {
+              "station": "Azampur",
+              "arrivalOffsetMinutes": 245,
+              "departureOffsetMinutes": 247,
+              "distanceKm": 183
+            },
+            {
+              "station": "Brahmanbaria",
+              "arrivalOffsetMinutes": 270,
+              "departureOffsetMinutes": 274,
+              "distanceKm": 201
+            },
+            {
+              "station": "Bhairab Bazar",
+              "arrivalOffsetMinutes": 295,
+              "departureOffsetMinutes": 298,
+              "distanceKm": 218
+            },
+            {
+              "station": "Biman Bandar",
+              "arrivalOffsetMinutes": 372,
+              "departureOffsetMinutes": 372,
+              "distanceKm": 277
+            },
+            {
+              "station": "Dhaka",
+              "arrivalOffsetMinutes": 400,
+              "departureOffsetMinutes": 400,
+              "distanceKm": 299
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

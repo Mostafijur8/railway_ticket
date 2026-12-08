@@ -34,9 +34,11 @@ export function MobileNavigation() {
 
   return (
     <div className="mobile-navigation" ref={navigationRef}>
-      <Link className="mobile-home-link" href="/" aria-label="Go to homepage" title="Home">
+
+      {/* <Link className="mobile-home-link" href="/" aria-label="Go to homepage" title="Home">
         <House size={17} />
-      </Link>
+      </Link> */}
+
       <NavbarAuth layout="compact" />
       {isAdministrator && (
         <Link
@@ -63,7 +65,7 @@ export function MobileNavigation() {
         <nav className="mobile-nav-menu" id="mobile-navigation-menu" aria-label="Mobile navigation">
           <a className="nav-active" href="#home" onClick={() => setMenuOpen(false)}>Home</a>
           <a href="#search" onClick={() => setMenuOpen(false)}>Find a train</a>
-          <a href="/#active-trains" onClick={() => setMenuOpen(false)}>See all active trains</a>
+          <Link href="/#active-trains" onClick={() => setMenuOpen(false)}>See all active trains</Link>
           <Link href="/my-bookings" onClick={() => setMenuOpen(false)}>My bookings</Link>
           {isAdministrator && (
             <Link href="/admin" onClick={() => setMenuOpen(false)}>
