@@ -1,21 +1,33 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { fromNodeHeaders } from 'better-auth/node';
+import { APIError } from 'better-auth/api';
 import { environment } from '../../config/environment.js';
 import { validateRequest } from '../../middleware/validate-request.js';
+import { ServiceError } from '../../utils/service-error.js';
 import { User } from '../users/user.model.js';
 import { betterAuthInstance } from './auth.better.js';
 import { AUTH_COOKIE, limitAuthAttempts, requireAuth, requireSameOrigin } from './auth.middleware.js';
 import { signToken, verifyPassword, verifyUnknownAccountPassword } from './auth.security.js';
-import { loginSchema, profileUpdateSchema } from './auth.validation.js';
+import { forgotPasswordSchema, loginSchema, profileUpdateSchema, resetPasswordSchema } from './auth.validation.js';
+import { canSendPasswordResetEmail } from './password-reset-email.js';
 
 export const authRouter = Router();
 
 authRouter.post('/login', requireSameOrigin, limitAuthAttempts(10, 15 * 60 * 1000), validateRequest(loginSchema), async (request, response) => {
   const { email, password } = request.body as z.infer<typeof loginSchema>;
   const user = await User.findOne({ email }).select('+passwordHash +tokenVersion');
-  const passwordMatches = user && typeof user.passwordHash === 'string'
-    ? await verifyPassword(password, user.passwordHash)
+  // Legacy scrypt passwords stay valid only until the account gains a Better
+  // Auth credential (sign-up or password reset). Otherwise an old password
+  // would keep working after a reset.
+  const legacyPasswordUsable = user && typeof user.passwordHash === 'string'
+    ? !(await User.db.collection('account').findOne(
+        { userId: user._id, providerId: 'credential' },
+        { projection: { _id: 1 } },
+      ))
+    : false;
+  const passwordMatches = legacyPasswordUsable
+    ? await verifyPassword(password, user!.passwordHash!)
     : await verifyUnknownAccountPassword(password).then(() => false);
   if (!user || user.status !== 'ACTIVE' || !passwordMatches) {
     response.status(401).json({
@@ -29,6 +41,73 @@ authRouter.post('/login', requireSameOrigin, limitAuthAttempts(10, 15 * 60 * 100
   response.json({
     status: 'ok',
     data: { user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role, image: user.image ?? null } },
+  });
+});
+
+authRouter.post('/password/forgot', requireSameOrigin, limitAuthAttempts(5, 15 * 60 * 1000), validateRequest(forgotPasswordSchema), async (request, response) => {
+  const { email } = request.body as z.infer<typeof forgotPasswordSchema>;
+
+  // Without an email provider, production must not pretend a link was sent.
+  if (environment.NODE_ENV === 'production' && !canSendPasswordResetEmail()) {
+    throw new ServiceError(
+      503,
+      'PASSWORD_RESET_UNAVAILABLE',
+      'Password recovery is not available right now. Please contact support.',
+    );
+  }
+
+  const clientBaseUrl = (environment.CLIENT_PUBLIC_URL ?? environment.CLIENT_ORIGINS[0]).replace(/\/$/, '');
+
+  try {
+    await betterAuthInstance.api.requestPasswordReset({
+      body: { email, redirectTo: `${clientBaseUrl}/reset-password` },
+      headers: fromNodeHeaders(request.headers),
+    });
+  } catch (error) {
+    request.log.error({ err: error }, 'Password reset request failed');
+    throw new ServiceError(
+      503,
+      'PASSWORD_RESET_UNAVAILABLE',
+      'Password recovery is not available right now. Please try again later.',
+    );
+  }
+
+  // Always return the same message so the response does not reveal whether an
+  // account exists for this email address.
+  response.json({
+    status: 'ok',
+    message: 'If an account matches that email, a password reset link has been sent.',
+  });
+});
+
+authRouter.post('/password/reset', requireSameOrigin, limitAuthAttempts(10, 15 * 60 * 1000), validateRequest(resetPasswordSchema), async (request, response) => {
+  const { token, newPassword } = request.body as z.infer<typeof resetPasswordSchema>;
+
+  try {
+    await betterAuthInstance.api.resetPassword({
+      body: { token, newPassword },
+      headers: fromNodeHeaders(request.headers),
+    });
+  } catch (error) {
+    if (error instanceof APIError && error.statusCode < 500) {
+      request.log.warn({ code: error.body?.code, status: error.statusCode }, 'Password reset rejected');
+      throw new ServiceError(
+        400,
+        'INVALID_RESET_TOKEN',
+        'This password reset link is invalid or has expired. Request a new link.',
+      );
+    }
+    request.log.error({ err: error }, 'Password reset failed');
+    throw new ServiceError(
+      503,
+      'PASSWORD_RESET_UNAVAILABLE',
+      'Password recovery is not available right now. Please try again later.',
+    );
+  }
+
+  response.json({
+    status: 'ok',
+    message: 'Your password has been updated. You can now sign in with your new password.',
   });
 });
 

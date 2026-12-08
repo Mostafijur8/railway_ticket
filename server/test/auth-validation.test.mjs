@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loginSchema, profileUpdateSchema, registerSchema } from '../dist/modules/auth/auth.validation.js';
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  profileUpdateSchema,
+  registerSchema,
+  resetPasswordSchema,
+} from '../dist/modules/auth/auth.validation.js';
 
 test('registration normalizes email and Bangladesh phone number', () => {
   const result = registerSchema.parse({
@@ -39,6 +45,20 @@ test('profile update accepts URL images and explicit image removal', () => {
     image: 'https://example.com/avatar.png',
   });
   assert.equal(profileUpdateSchema.parse({ ...base, image: null }).image, null);
+});
+
+test('password recovery normalizes email and rejects malformed addresses', () => {
+  assert.equal(forgotPasswordSchema.parse({ email: ' DEMO@EXAMPLE.COM ' }).email, 'demo@example.com');
+  assert.equal(forgotPasswordSchema.safeParse({ email: 'not-an-email' }).success, false);
+});
+
+test('password reset requires a token and a valid new password', () => {
+  assert.deepEqual(resetPasswordSchema.parse({ token: ' token ', newPassword: 'valid-password' }), {
+    token: 'token',
+    newPassword: 'valid-password',
+  });
+  assert.equal(resetPasswordSchema.safeParse({ token: '   ', newPassword: 'valid-password' }).success, false);
+  assert.equal(resetPasswordSchema.safeParse({ token: 'token', newPassword: 'short' }).success, false);
 });
 
 test('profile update rejects non-HTTP image URLs', () => {

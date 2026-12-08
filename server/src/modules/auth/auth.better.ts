@@ -3,6 +3,7 @@ import { betterAuth } from 'better-auth/minimal';
 import { APIError } from 'better-auth/api';
 import { mongodbAdapter } from '@better-auth/mongo-adapter';
 import { environment } from '../../config/environment.js';
+import { sendPasswordResetEmail } from './password-reset-email.js';
 
 const mongoClient = new MongoClient(environment.MONGODB_URI);
 const database = mongoClient.db();
@@ -18,6 +19,11 @@ export const betterAuthInstance = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 1024,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      await sendPasswordResetEmail({ to: user.email, name: user.name, resetUrl: url });
+    },
   },
   user: {
     modelName: 'users',

@@ -24,11 +24,14 @@ export default function ForgotPasswordPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      const result = await response.json() as { message?: string; error?: { message?: string } };
-      if (!response.ok) throw new Error(result.error?.message || 'Password recovery is not available right now.');
-      setMessage(result.message || 'If an account matches, recovery instructions will be sent.');
-    } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : 'Password recovery is unavailable.');
+      const result = await response.json().catch(() => null) as { message?: string; error?: { message?: string } } | null;
+      if (!response.ok) {
+        setError(result?.error?.message || 'Password recovery is not available right now. Please try again later.');
+        return;
+      }
+      setMessage(result?.message || 'If an account matches that email, a password reset link has been sent.');
+    } catch {
+      setError('We could not reach the account service. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
@@ -36,7 +39,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthShell>
-      <div className="auth-form-head"><span className="auth-kicker"><Mail size={14} /> ACCOUNT RECOVERY</span><h1>Reset your <em>password.</em></h1><p>Enter the email address linked to your account. We’ll only show a result after the recovery service responds.</p></div>
+      <div className="auth-form-head"><span className="auth-kicker"><Mail size={14} /> ACCOUNT RECOVERY</span><h1>Reset your <em>password.</em></h1><p>Enter the email address linked to your account. If an account matches, we’ll send a one-time reset link that expires in one hour.</p></div>
       <form className="auth-form" onSubmit={submit}>
         <div className="auth-field"><label htmlFor="recovery-email">Email address</label><div className="auth-input-wrap"><Input id="recovery-email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" /></div></div>
         {error && <p className="auth-field-error" role="alert">{error}</p>}

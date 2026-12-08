@@ -1,13 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { LoaderCircle, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/toast-provider';
 
 export function CancelBookingButton({ bookingId }: { bookingId: string }) {
   const router = useRouter();
+  const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const [refreshing, startTransition] = useTransition();
   const [error, setError] = useState('');
 
   async function cancel() {
@@ -29,7 +32,8 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
         return;
       }
       if (!response.ok) throw new Error(result.error?.message || 'The booking could not be cancelled.');
-      router.refresh();
+      toast('success', 'Booking cancelled. Seats were released and your payment was refunded.');
+      startTransition(() => router.refresh());
     } catch (cancelError) {
       setError(cancelError instanceof Error ? cancelError.message : 'The cancellation service is unavailable.');
     } finally {
@@ -39,8 +43,8 @@ export function CancelBookingButton({ bookingId }: { bookingId: string }) {
 
   return (
     <span className="cancel-booking-action">
-      <Button variant="outline" onClick={cancel} disabled={busy}>
-        {busy ? <><LoaderCircle className="is-spinning" size={14} /> Cancelling</> : <><XCircle size={14} /> Cancel booking</>}
+      <Button variant="outline" onClick={cancel} disabled={busy || refreshing}>
+        {busy || refreshing ? <><LoaderCircle className="is-spinning" size={14} /> Cancelling</> : <><XCircle size={14} /> Cancel booking</>}
       </Button>
       {error && <small className="inline-error" role="alert">{error}</small>}
     </span>

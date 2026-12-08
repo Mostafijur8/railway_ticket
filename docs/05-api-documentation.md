@@ -1151,6 +1151,26 @@ Error responses:
 
 Protected endpoints use the application session cookie (Better Auth session or the signed `railway_access` cookie). Mutating passenger endpoints also validate the request origin.
 
+#### Password recovery
+
+```http
+POST /api/v1/auth/password/forgot
+Content-Type: application/json
+
+{ "email": "passenger@example.com" }
+```
+
+Always returns the same generic success message for a valid email address so account existence is not disclosed. When Resend is configured (`RESEND_API_KEY` and `EMAIL_FROM`), the account service emails a one-time reset link that expires after one hour. Production returns `PASSWORD_RESET_UNAVAILABLE` when email delivery is not configured.
+
+```http
+POST /api/v1/auth/password/reset
+Content-Type: application/json
+
+{ "token": "<one-time-token>", "newPassword": "new-password" }
+```
+
+The token is single-use. An expired or already-used token returns `INVALID_RESET_TOKEN`.
+
 ### 22.1 Public railway search
 
 #### List stations

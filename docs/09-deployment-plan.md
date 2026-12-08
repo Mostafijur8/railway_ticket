@@ -326,7 +326,12 @@ BETTER_AUTH_URL=http://localhost:5000
 JWT_EXPIRES_IN=900
 JWT_SECRET=<random-secret-at-least-32-characters>
 BETTER_AUTH_SECRET=<different-random-secret-at-least-32-characters>
+RESEND_API_KEY=<optional-resend-api-key>
+EMAIL_FROM="Railway <no-reply@example.com>"
+CLIENT_PUBLIC_URL=https://<public-client-host>
 ```
+
+Password reset emails are sent through Resend when `RESEND_API_KEY` and `EMAIL_FROM` are configured. The sender domain in `EMAIL_FROM` must be verified in Resend. `CLIENT_PUBLIC_URL` controls the public reset-password page origin and is also used by SSLCommerz callbacks.
 
 For SSLCommerz, configure the following only in the backend environment:
 

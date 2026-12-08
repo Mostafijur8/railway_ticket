@@ -20,6 +20,8 @@ const environmentSchema = z
     SSLCOMMERZ_STORE_PASSWORD: z.string().trim().min(1).max(30).optional(),
     SSLCOMMERZ_CALLBACK_BASE_URL: z.string().url().optional(),
     CLIENT_PUBLIC_URL: z.string().url().optional(),
+    RESEND_API_KEY: z.string().trim().min(1).optional(),
+    EMAIL_FROM: z.string().trim().min(3).optional(),
   })
   .superRefine((value, context) => {
     if (value.NODE_ENV === 'production' && !value.JWT_SECRET && !value.BETTER_AUTH_SECRET) {
@@ -60,7 +62,14 @@ const environmentSchema = z
   });
 
 const parsedEnvironment = environmentSchema.parse(process.env);
-const clientOrigins = parseClientOrigins(parsedEnvironment.CLIENT_ORIGIN);
+const clientOrigins = [
+  ...new Set([
+    ...parseClientOrigins(parsedEnvironment.CLIENT_ORIGIN),
+    // The public client origin also serves password reset pages, so it must be
+    // trusted by CORS and the same-origin checks as well.
+    ...(parsedEnvironment.CLIENT_PUBLIC_URL ? [new URL(parsedEnvironment.CLIENT_PUBLIC_URL).origin] : []),
+  ]),
+];
 
 export const environment = {
   ...parsedEnvironment,

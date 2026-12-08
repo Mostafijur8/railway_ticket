@@ -14,6 +14,7 @@
 - [x] Initialized the Next.js + TypeScript frontend in `client/` and the Express + TypeScript backend in `server/`.
 - [x] Configured MongoDB, environment validation, request validation, centralized API errors, request logging, and a health endpoint.
 - [x] Implemented passenger registration/login/logout, password hashing, signed access cookies, current-user lookup, and role middleware.
+- [x] Implemented password reset with Better Auth one-time tokens, a reset-password page, rate-limited recovery endpoints, and Resend email delivery. Local development logs the reset link when `RESEND_API_KEY` and `EMAIL_FROM` are not configured; production returns a friendly unavailable message instead of exposing a raw API error.
 - [x] Connected the registration/login forms and profile page through a same-origin Next.js API proxy.
 - [x] Implemented profile updates for name, phone, and profile image by URL or resized local upload.
 - [x] Implemented admin authorization, the management dashboard, account status/role controls, and administrative audit logging.
@@ -37,7 +38,7 @@
 
 ### Accounts and administration
 
-- [ ] Add password reset and optional refresh-token/session renewal.
+- [ ] Add optional refresh-token/session renewal.
 - [ ] Add richer admin detail/edit actions for booking, payment, cancellation, and refund records.
 
 ### Payments and operations
@@ -73,6 +74,7 @@
 - Add the searchable demo trains with `cd server` then `npm run seed:demo-trains`; it requires the base `npm run seed:demo` data and is safe to rerun.
 - Set the Bangladesh train names with `cd server` then `npm run seed:bangladesh-train-names`; this changes train display names only, not train codes or test schedules.
 - Public timetable records can be checked without writes using `cd server` then `npm run seed:bangladesh-public-trains -- --dry-run`; import into the configured non-production database with `npm run seed:bangladesh-public-trains`. Production requires the explicit `--allow-production` option. The importer uses TrainJatri schedule references, approximate distances, and app-managed default fares (Shovan BDT 500; Snigdha BDT 800), and will not overwrite conflicting train/route/coach/fare data.
+- Password reset emails use Resend. Set `RESEND_API_KEY` and `EMAIL_FROM` in the backend environment, and set `CLIENT_PUBLIC_URL` when the public client origin differs from `CLIENT_ORIGIN`. Without email credentials, development logs the reset link and production returns a friendly unavailable message.
 - Backend validation tests run with `cd server` then `npm test`; this command also performs the TypeScript build.
 - “Completed” above means the feature is implemented and, where noted, verified against the configured database. It does not imply production readiness.
 - No official Bangladesh Railway API or data source is part of the project direction.

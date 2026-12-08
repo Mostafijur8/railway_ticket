@@ -35,3 +35,12 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email()),
   password: z.string().min(1),
 });
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email()),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string().trim().min(1, 'The reset token is missing'),
+  newPassword: passwordSchema,
+});
