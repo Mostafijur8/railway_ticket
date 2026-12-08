@@ -106,12 +106,21 @@ function BookingForm() {
           })),
         }),
       });
-      const result = await response.json() as { data?: { bookingId?: string; id?: string }; error?: { message?: string } };
+      const result = await response.json() as {
+        data?: { bookingId?: string; id?: string };
+        error?: { code?: string; message?: string; issues?: Array<{ message?: string }> };
+      };
       if (response.status === 401) {
         router.push(`/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
         return;
       }
-      if (!response.ok) throw new Error(result.error?.message || 'We could not create this booking request.');
+      if (!response.ok) {
+        if (response.status === 403) {
+          throw new Error('This account cannot create bookings. Sign in with an active Passenger, Admin, or Super Admin account.');
+        }
+        const issueMessage = result.error?.issues?.find((issue) => issue.message)?.message;
+        throw new Error(issueMessage || result.error?.message || 'We could not create this booking request.');
+      }
       const bookingId = result.data?.bookingId || result.data?.id;
       if (!bookingId) throw new Error('The booking service did not return a booking reference.');
       router.push(`/checkout/${encodeURIComponent(bookingId)}`);

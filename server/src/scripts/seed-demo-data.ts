@@ -47,6 +47,10 @@ async function seedDemoData(): Promise<void> {
       isActive: true,
     }),
   );
+  if (!route.isActive) {
+    route.isActive = true;
+    await route.save();
+  }
 
   const schedule = await ensure(
     () => Schedule.findOne({ train: train._id, route: route._id, departureTime: '06:00' }).exec(),

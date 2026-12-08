@@ -17,7 +17,7 @@ bookingRouter.post(
   '/',
   requireSameOrigin,
   requireAuth,
-  requireRole('PASSENGER'),
+  requireRole('PASSENGER', 'ADMIN', 'SUPER_ADMIN'),
   validateRequest(createBookingSchema),
   async (request, response) => {
     const idempotencyKey = request.get('idempotency-key')?.trim();

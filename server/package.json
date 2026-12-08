@@ -9,6 +9,7 @@
     "test": "npm run build && node --test",
     "seed:demo": "tsx src/scripts/seed-demo-data.ts",
     "seed:demo-trains": "tsx src/scripts/seed-searchable-demo-trains.ts",
+    "seed:five-live-trains": "tsx src/scripts/seed-five-live-demo-trains.ts",
     "seed:bangladesh-train-names": "tsx src/scripts/seed-bangladesh-train-names.ts",
     "provision:demo-admin": "tsx src/scripts/provision-demo-admin.ts",
     "provision:super-admin": "tsx src/scripts/provision-super-admin.ts",
