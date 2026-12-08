@@ -14,6 +14,12 @@ const environmentSchema = z
       .optional(),
     BETTER_AUTH_URL: z.string().url().default('http://localhost:5000'),
     JWT_EXPIRES_IN: z.coerce.number().int().positive().max(86_400).default(900),
+    PAYMENT_PROVIDER: z.enum(['DEMO', 'SSLCOMMERZ']).default('DEMO'),
+    SSLCOMMERZ_MODE: z.enum(['sandbox', 'live']).default('sandbox'),
+    SSLCOMMERZ_STORE_ID: z.string().trim().min(1).optional(),
+    SSLCOMMERZ_STORE_PASSWORD: z.string().trim().min(1).optional(),
+    SSLCOMMERZ_CALLBACK_BASE_URL: z.string().url().optional(),
+    CLIENT_PUBLIC_URL: z.string().url().optional(),
   })
   .superRefine((value, context) => {
     if (value.NODE_ENV === 'production' && !value.JWT_SECRET && !value.BETTER_AUTH_SECRET) {
@@ -22,6 +28,22 @@ const environmentSchema = z
         path: ['BETTER_AUTH_SECRET'],
         message: 'BETTER_AUTH_SECRET is required in production',
       });
+    }
+    if (value.PAYMENT_PROVIDER === 'SSLCOMMERZ') {
+      for (const key of [
+        'SSLCOMMERZ_STORE_ID',
+        'SSLCOMMERZ_STORE_PASSWORD',
+        'SSLCOMMERZ_CALLBACK_BASE_URL',
+        'CLIENT_PUBLIC_URL',
+      ] as const) {
+        if (!value[key]) {
+          context.addIssue({
+            code: 'custom',
+            path: [key],
+            message: `${key} is required when PAYMENT_PROVIDER is SSLCOMMERZ`,
+          });
+        }
+      }
     }
   });
 

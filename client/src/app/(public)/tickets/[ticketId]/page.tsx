@@ -40,7 +40,7 @@ export default async function TicketPage({ params }: PageProps<'/tickets/[ticket
   const result = await getServerApi<TicketDetails>(`tickets/${ticketId}`);
   const ticket = result.data;
   return (
-    <AppPage eyebrow="JOURNEY DOCUMENT" title="Application ticket" description="Issued by this application from a verified booking and demo payment.">
+    <AppPage eyebrow="JOURNEY DOCUMENT" title="Application ticket" description="Issued by this application from a verified booking and payment.">
       {result.status === 401 ? (
         <EmptyState title="Sign in to view this ticket" detail="Ticket information is private to the booking owner." actionHref={`/login?next=${encodeURIComponent(`/tickets/${ticketId}`)}`} actionLabel="Sign in" />
       ) : result.unavailable ? (
@@ -83,11 +83,11 @@ export default async function TicketPage({ params }: PageProps<'/tickets/[ticket
           ) : <p>Passenger information was not provided by the booking service.</p>}
 
           <div className="ticket-payment-row">
-            <span><CreditCard size={15} /> Payment: {formatLabel(ticket.status === 'CANCELLED' ? 'Refunded' : 'Demo payment verified')}</span>
+            <span><CreditCard size={15} /> Payment: {formatLabel(ticket.status === 'CANCELLED' ? 'Refunded' : 'Payment verified')}</span>
             <strong>{typeof ticket.totalAmount === 'number' ? `${ticket.currency || 'BDT'} ${ticket.totalAmount.toLocaleString()}` : 'Amount unavailable'}</strong>
           </div>
 
-          <p className="ticket-disclaimer">This is an application-issued demo ticket, not an official Bangladesh Railway ticket. It is valid only for the booking recorded by this application. Demo payments involve no real money.</p>
+          <p className="ticket-disclaimer">This is an application-issued ticket, not an official Bangladesh Railway ticket. It is valid only for the booking recorded by this application.</p>
           <div className="detail-actions"><Button asChild variant="outline"><Link href="/my-bookings"><ArrowLeft size={15} /> My bookings</Link></Button><PrintButton /></div>
         </article>
       )}

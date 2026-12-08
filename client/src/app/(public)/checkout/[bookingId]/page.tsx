@@ -22,8 +22,10 @@ type PaymentRecord = {
   amount?: number;
   currency?: string;
   provider?: string;
+  mode?: string;
   createdAt?: string;
 };
+type PaymentProviderConfig = { provider: 'DEMO' | 'SSLCOMMERZ'; mode: 'DEMO' | 'SANDBOX' | 'LIVE' };
 
 type CancellationRecord = {
   cancellationReference?: string;
@@ -58,7 +60,10 @@ type CheckoutBooking = {
 
 export default async function CheckoutPage({ params }: PageProps<'/checkout/[bookingId]'>) {
   const { bookingId } = await params;
-  const result = await getServerApi<CheckoutBooking>(`bookings/${bookingId}`);
+  const [result, providerResult] = await Promise.all([
+    getServerApi<CheckoutBooking>(`bookings/${bookingId}`),
+    getServerApi<PaymentProviderConfig>('payments/config'),
+  ]);
   const booking = result.data;
   const pendingPayment = booking?.payments?.find((payment) =>
     ['INITIATED', 'PENDING', 'PROCESSING'].includes(payment.status ?? ''),
@@ -66,7 +71,7 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
   const ticketId = booking?.ticketId ?? booking?.ticket?.id ?? null;
 
   return (
-    <AppPage eyebrow="BOOKING CHECKOUT" title="Review and pay" description="Your seats are held temporarily while the demo payment is completed.">
+    <AppPage eyebrow="BOOKING CHECKOUT" title="Review and pay" description="Your seats are held temporarily while you complete the configured payment.">
       {result.status === 401 ? (
         <EmptyState title="Sign in to continue" detail="Booking and payment details are private to your account." actionHref={`/login?next=${encodeURIComponent(`/checkout/${bookingId}`)}`} actionLabel="Sign in" />
       ) : result.unavailable ? (
@@ -127,7 +132,7 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
                 <h3 className="checkout-section-title">Cancellation</h3>
                 <p>{booking.cancellation.cancellationReference || 'Cancellation recorded'} · {formatLabel(booking.cancellation.status)}</p>
                 <p>Refund: {typeof booking.cancellation.refundAmount === 'number' ? `${booking.currency || 'BDT'} ${booking.cancellation.refundAmount.toLocaleString()}` : 'Not available'}</p>
-                <small>Demo payment refunds are processed immediately by this application.</small>
+                <small>Refund availability depends on the payment provider and its configured refund process.</small>
               </div>
             )}
 
@@ -145,15 +150,24 @@ export default async function CheckoutPage({ params }: PageProps<'/checkout/[boo
                 {ticketId ? <Button asChild variant="green"><Link href={`/tickets/${encodeURIComponent(ticketId)}`}>Open ticket</Link></Button> : null}
                 <CancelBookingButton bookingId={bookingId} />
               </aside>
-            ) : (
+            ) : providerResult.data ? (
               <DemoPaymentPanel
                 bookingId={bookingId}
                 status={booking.status || 'PENDING'}
                 amount={booking.totalAmount ?? 0}
                 currency={booking.currency || 'BDT'}
-                paymentId={pendingPayment?.id ?? null}
+                paymentId={providerResult.data?.provider === 'DEMO' ? pendingPayment?.id ?? null : null}
                 ticketId={ticketId}
+                provider={providerResult.data?.provider}
+                mode={providerResult.data?.mode}
               />
+            ) : (
+              <aside className="payment-provider-card">
+                <span className="detail-icon"><CreditCard size={20} /></span>
+                <span className="section-kicker">PAYMENT UNAVAILABLE</span>
+                <h2>Payment options are unavailable</h2>
+                <p>No payment has been started. Please try again later or contact support.</p>
+              </aside>
             )}
             <Button asChild variant="outline"><Link href="/my-bookings"><ArrowLeft size={15} /> My bookings</Link></Button>
           </div>

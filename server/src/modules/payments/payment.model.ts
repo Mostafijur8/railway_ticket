@@ -14,6 +14,8 @@ export const PAYMENT_STATUSES = [
   'RECONCILIATION_REQUIRED',
 ] as const;
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+export const PAYMENT_MODES = ['DEMO', 'SANDBOX', 'LIVE'] as const;
+export type PaymentMode = (typeof PAYMENT_MODES)[number];
 
 export const PAYMENT_VERIFICATION_STATUSES = ['NOT_VERIFIED', 'VERIFIED', 'REJECTED'] as const;
 export type PaymentVerificationStatus = (typeof PAYMENT_VERIFICATION_STATUSES)[number];
@@ -26,12 +28,15 @@ const paymentSchema = new Schema(
     bookingReference: { type: String, required: true },
     userId: { type: String, required: true, index: true },
     provider: { type: String, enum: PAYMENT_PROVIDERS, required: true },
-    mode: { type: String, enum: ['DEMO', 'LIVE'], default: 'DEMO' },
+    mode: { type: String, enum: PAYMENT_MODES, default: 'DEMO' },
     amount: { type: Number, required: true, min: 0 },
     currency: { type: String, enum: ['BDT'], default: 'BDT' },
     status: { type: String, enum: PAYMENT_STATUSES, default: 'PENDING', index: true },
     verificationStatus: { type: String, enum: PAYMENT_VERIFICATION_STATUSES, default: 'NOT_VERIFIED' },
     providerTransactionId: { type: String, default: '' },
+    providerSessionId: { type: String, default: '' },
+    gatewayPageUrl: { type: String, default: '' },
+    validationId: { type: String, default: '' },
     failureReason: { type: String, default: '' },
     initiatedAt: { type: Date, default: Date.now },
     completedAt: { type: Date },

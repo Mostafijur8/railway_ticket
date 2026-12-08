@@ -91,7 +91,7 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/railway/trains/active', { cache: 'no-store' })
+    fetch('/api/railway/railway/trains/active', { cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Active train service unavailable');
         const result = await response.json() as { data?: ActiveTrain[] };

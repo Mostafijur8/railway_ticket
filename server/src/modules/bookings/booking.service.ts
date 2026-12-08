@@ -160,8 +160,17 @@ export async function expireStaleBookings(now = new Date()): Promise<number> {
     expired += 1;
     await releaseSeats(booking._id);
     await Payment.updateMany(
-      { booking: booking._id, status: { $in: ['INITIATED', 'PENDING', 'PROCESSING'] } },
+      { booking: booking._id, provider: 'DEMO', status: { $in: ['INITIATED', 'PENDING', 'PROCESSING'] } },
       { $set: { status: 'CANCELLED', failureReason: 'Booking payment window expired' } },
+    );
+    await Payment.updateMany(
+      { booking: booking._id, provider: 'SSLCOMMERZ', status: { $in: ['INITIATED', 'PENDING', 'PROCESSING'] } },
+      {
+        $set: {
+          status: 'RECONCILIATION_REQUIRED',
+          failureReason: 'Booking hold expired before SSLCommerz payment could be confirmed',
+        },
+      },
     );
   }
 

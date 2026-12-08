@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BadgeCheck, CircleAlert, CreditCard, LoaderCircle, ShieldCheck, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 type Props = {
   bookingId: string;
@@ -13,15 +14,31 @@ type Props = {
   currency: string;
   paymentId?: string | null;
   ticketId?: string | null;
+  provider: 'DEMO' | 'SSLCOMMERZ';
+  mode: 'DEMO' | 'SANDBOX' | 'LIVE';
 };
 
-export function DemoPaymentPanel({ bookingId, status, amount, currency, paymentId: initialPaymentId, ticketId }: Props) {
+export function DemoPaymentPanel({
+  bookingId,
+  status,
+  amount,
+  currency,
+  paymentId: initialPaymentId,
+  ticketId,
+  provider,
+  mode,
+}: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const [paymentId, setPaymentId] = useState(initialPaymentId ?? '');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [postcode, setPostcode] = useState('');
   const [busy, setBusy] = useState<'start' | 'confirm' | 'fail' | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const isDemo = provider === 'DEMO';
+  const isSandbox = mode === 'SANDBOX';
 
   if (status === 'CONFIRMED') {
     return (
@@ -29,7 +46,7 @@ export function DemoPaymentPanel({ bookingId, status, amount, currency, paymentI
         <span className="detail-icon"><BadgeCheck size={20} /></span>
         <span className="section-kicker">BOOKING CONFIRMED</span>
         <h2>Your ticket is ready</h2>
-        <p>The demo payment was verified by this application and the booking is confirmed.</p>
+        <p>The payment was verified by this application and the booking is confirmed.</p>
         <div className="payment-security"><ShieldCheck size={14} /> Application-issued ticket</div>
         {ticketId ? <Button asChild variant="green"><Link href={`/tickets/${encodeURIComponent(ticketId)}`}>Open ticket</Link></Button> : <Button asChild variant="green"><Link href="/my-bookings">View my bookings</Link></Button>}
       </aside>
@@ -50,19 +67,34 @@ export function DemoPaymentPanel({ bookingId, status, amount, currency, paymentI
   async function start() {
     setError('');
     setMessage('');
+    if (!isDemo && (!address.trim() || !city.trim() || !postcode.trim())) {
+      setError('Enter your billing address, city, and postcode to continue.');
+      return;
+    }
     setBusy('start');
     try {
       const response = await fetch('/api/railway/payments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bookingId }),
+        body: JSON.stringify({
+          bookingId,
+          ...(isDemo ? {} : { billing: { address, city, postcode } }),
+        }),
       });
-      const result = await response.json() as { data?: { paymentId?: string; payment?: { id?: string } }; error?: { message?: string } };
+      const result = await response.json() as {
+        data?: { paymentId?: string; payment?: { id?: string }; mode?: string; gatewayUrl?: string };
+        error?: { message?: string };
+      };
       if (response.status === 401) {
         router.push(`/login?next=${encodeURIComponent(pathname)}`);
         return;
       }
-      if (!response.ok) throw new Error(result.error?.message || 'The demo payment could not be started.');
+      if (!response.ok) throw new Error(result.error?.message || 'The payment could not be started.');
+      if (result.data?.mode === 'LIVE' || result.data?.mode === 'SANDBOX') {
+        if (!result.data.gatewayUrl) throw new Error('SSLCommerz did not return a checkout URL.');
+        window.location.assign(result.data.gatewayUrl);
+        return;
+      }
       const nextPaymentId = result.data?.paymentId || result.data?.payment?.id;
       if (!nextPaymentId) throw new Error('The payment service did not return a payment reference.');
       setPaymentId(nextPaymentId);
@@ -132,10 +164,21 @@ export function DemoPaymentPanel({ bookingId, status, amount, currency, paymentI
   return (
     <aside className="payment-provider-card demo-payment-card">
       <span className="detail-icon"><CreditCard size={20} /></span>
-      <span className="section-kicker">DEMO PAYMENT</span>
-      <h2>{paymentId ? 'Confirm your demo payment' : 'Ready to simulate payment'}</h2>
-      <p>This is a demonstration payment. No real card, mobile wallet, or bank transfer is processed.</p>
-      <div className="demo-payment-notice"><CircleAlert size={15} /> Demo only — not an official Bangladesh Railway payment.</div>
+      <span className="section-kicker">{isDemo ? 'DEMO PAYMENT' : isSandbox ? 'SSLCOMMERZ SANDBOX' : 'SECURE PAYMENT'}</span>
+      <h2>{paymentId ? 'Confirm your demo payment' : isDemo ? 'Ready to simulate payment' : 'Continue to SSLCommerz'}</h2>
+      <p>{isDemo
+        ? 'This is a demonstration payment. No real card, mobile wallet, or bank transfer is processed.'
+        : isSandbox
+          ? 'Sandbox checkout uses test transactions only; no real money is transferred.'
+          : 'You will complete payment on SSLCommerz hosted checkout. The application confirms payment only after server-side verification.'}</p>
+      {isDemo && <div className="demo-payment-notice"><CircleAlert size={15} /> Demo only — not an official Bangladesh Railway payment.</div>}
+      {!isDemo && !paymentId && (
+        <div className="payment-billing-fields">
+          <label>Billing address<Input autoComplete="street-address" required maxLength={50} value={address} onChange={(event) => setAddress(event.target.value)} /></label>
+          <label>City<Input autoComplete="address-level2" required maxLength={50} value={city} onChange={(event) => setCity(event.target.value)} /></label>
+          <label>Postcode<Input autoComplete="postal-code" required maxLength={30} value={postcode} onChange={(event) => setPostcode(event.target.value)} /></label>
+        </div>
+      )}
       <div className="checkout-total"><span>Amount</span><strong>{currency} {amount.toLocaleString()}</strong></div>
       {paymentId && <p className="demo-payment-reference">Payment reference: <code>{paymentId}</code></p>}
       {error && <p className="app-form-error" role="alert">{error}</p>}
@@ -147,7 +190,7 @@ export function DemoPaymentPanel({ bookingId, status, amount, currency, paymentI
             <Button variant="outline" onClick={fail} disabled={busy !== null}>{busy === 'fail' ? <><LoaderCircle className="is-spinning" size={16} /> Updating</> : <><XCircle size={16} /> Mark demo payment failed</>}</Button>
           </>
         ) : (
-          <Button variant="green" onClick={start} disabled={busy !== null}>{busy === 'start' ? <><LoaderCircle className="is-spinning" size={16} /> Starting</> : <><CreditCard size={16} /> Start demo payment</>}</Button>
+          <Button variant="green" onClick={start} disabled={busy !== null}>{busy === 'start' ? <><LoaderCircle className="is-spinning" size={16} /> Starting</> : <><CreditCard size={16} /> {isDemo ? 'Start demo payment' : 'Continue to SSLCommerz'}</>}</Button>
         )}
       </div>
       <div className="payment-security"><ShieldCheck size={14} /> Only the application server can confirm this payment</div>

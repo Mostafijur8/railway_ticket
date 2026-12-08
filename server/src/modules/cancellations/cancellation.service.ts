@@ -10,7 +10,7 @@ import { Cancellation } from './cancellation.model.js';
 import { Refund } from '../refunds/refund.model.js';
 
 export const CANCELLATION_POLICY =
-  'Cancellation is available until the scheduled departure time. Demo payments are refunded in full immediately; live payment refunds are not available in this demo application.';
+  'Cancellation is available until the scheduled departure time. Demo payments are refunded in full immediately. SSLCommerz refunds are not configured, so bookings paid through SSLCommerz cannot currently be cancelled in-app.';
 
 export async function cancelBooking(
   userId: string,
@@ -28,6 +28,16 @@ export async function cancelBooking(
 
   if (booking.status !== 'CONFIRMED') {
     throw new ServiceError(409, 'BOOKING_NOT_CANCELLABLE', `Bookings with status ${booking.status} cannot be cancelled`);
+  }
+  const successfulPayment = await Payment.findOne({ booking: booking._id, status: 'SUCCESS' })
+    .sort({ createdAt: -1 })
+    .lean();
+  if (successfulPayment?.provider === 'SSLCOMMERZ') {
+    throw new ServiceError(
+      409,
+      'LIVE_REFUND_NOT_CONFIGURED',
+      'SSLCommerz refunds are not configured. Contact support before cancelling this booking.',
+    );
   }
 
   const departure = journeyDateTime(
@@ -91,9 +101,7 @@ export async function cancelBooking(
   ).lean();
   if (ticket) cancellation.ticket = ticket._id;
 
-  const payment = await Payment.findOne({ booking: booking._id, status: 'SUCCESS' })
-    .sort({ createdAt: -1 })
-    .lean();
+  const payment = successfulPayment;
 
   let refund = null;
   if (payment) {
