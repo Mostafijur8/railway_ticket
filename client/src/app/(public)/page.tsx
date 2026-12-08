@@ -86,8 +86,10 @@ export default function Home() {
   const [fromText, setFromText] = useState('');
   const [toText, setToText] = useState('');
   const [activeTrains, setActiveTrains] = useState<ActiveTrain[]>([]);
+  const [showAllActiveTrains, setShowAllActiveTrains] = useState(false);
   const [activeTrainsLoading, setActiveTrainsLoading] = useState(true);
   const [activeTrainsUnavailable, setActiveTrainsUnavailable] = useState(false);
+  const visibleActiveTrains = showAllActiveTrains ? activeTrains : activeTrains.slice(0, 6);
 
   useEffect(() => {
     let active = true;
@@ -275,18 +277,31 @@ export default function Home() {
         ) : activeTrains.length === 0 ? (
           <div className="active-trains-empty">No active trains are available right now.</div>
         ) : (
-          <div className="active-trains-grid">
-            {activeTrains.map((train) => (
-              <article className="active-train-card" key={train.id ?? train._id}>
-                <span className="active-train-icon"><TrainFront size={18} /></span>
-                <div>
-                  <strong>{train.name}</strong>
-                  <small>Train {train.number}</small>
-                </div>
-                <span className="active-train-type">{formatTrainType(train.type)}</span>
-              </article>
-            ))}
-          </div>
+          <>
+            <div className="active-trains-grid" id="active-trains-list">
+              {visibleActiveTrains.map((train) => (
+                <article className="active-train-card" key={train.id ?? train._id}>
+                  <span className="active-train-icon"><TrainFront size={18} /></span>
+                  <div>
+                    <strong>{train.name}</strong>
+                    <small>Train {train.number}</small>
+                  </div>
+                  <span className="active-train-type">{formatTrainType(train.type)}</span>
+                </article>
+              ))}
+            </div>
+            {activeTrains.length > 6 && (
+              <button
+                className="active-trains-toggle"
+                type="button"
+                aria-controls="active-trains-list"
+                aria-expanded={showAllActiveTrains}
+                onClick={() => setShowAllActiveTrains((showAll) => !showAll)}
+              >
+                {showAllActiveTrains ? 'Show fewer trains' : 'Show more trains'}
+              </button>
+            )}
+          </>
         )}
       </section>
 
